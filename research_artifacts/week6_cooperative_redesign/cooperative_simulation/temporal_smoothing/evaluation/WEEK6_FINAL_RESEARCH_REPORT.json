@@ -1,0 +1,55 @@
+{
+  "experiment": "Week 6 Cooperative Localization",
+  "dataset": "EuRoC MH_01_easy",
+  "agents": 5,
+  "simulation_type": "Synthetic multi-agent simulation",
+  "holdout_protocol": "First 25% calibration, remaining 75% evaluation",
+  "methods": [
+    {
+      "method": "Independent odometry",
+      "ATE_mean_m": 4.374818726127704,
+      "ATE_RMSE_m": 4.598226160445406,
+      "ATE_median_m": 4.575312724111111,
+      "RPE_1_RMSE_m": 0.0170349546020053,
+      "RPE_5_RMSE_m": 0.0764449341580195,
+      "RPE_10_RMSE_m": 0.1442422165273292,
+      "RPE_20_RMSE_m": 0.2628986692784203
+    },
+    {
+      "method": "Frame-wise fusion",
+      "ATE_mean_m": 4.425559804212576,
+      "ATE_RMSE_m": 4.668986623094118,
+      "ATE_median_m": 4.5925923744268085,
+      "RPE_1_RMSE_m": 0.023737697073516,
+      "RPE_5_RMSE_m": 0.0735592375793307,
+      "RPE_10_RMSE_m": 0.1345479028655157,
+      "RPE_20_RMSE_m": 0.2419185112347727
+    },
+    {
+      "method": "Batch temporal smoothing",
+      "ATE_mean_m": 5.00189618545835,
+      "ATE_RMSE_m": 5.43203046923371,
+      "ATE_median_m": 4.482065209619707,
+      "RPE_1_RMSE_m": 0.0245395317778487,
+      "RPE_5_RMSE_m": 0.1135584380398263,
+      "RPE_10_RMSE_m": 0.2174659559665457,
+      "RPE_20_RMSE_m": 0.4165713758415786
+    }
+  ],
+  "main_findings": [
+    "Independent odometry achieved the lowest holdout ATE RMSE.",
+    "Frame-wise fusion improved 5, 10 and 20-frame RPE but worsened ATE and 1-frame RPE.",
+    "Batch temporal smoothing did not improve the evaluated metrics.",
+    "No overall cooperative localization improvement was established."
+  ],
+  "limitations": [
+    "Agents were synthetically generated from one EuRoC trajectory.",
+    "Relative-position measurements were generated from ground truth with Gaussian noise.",
+    "Communication range decisions used ground truth.",
+    "The simulation is oracle-assisted and is not real multi-UAV experimental validation.",
+    "Batch smoothing is offline, not a real-time method.",
+    "Results from one EuRoC sequence do not establish generalization."
+  ],
+  "decision": "Retain independent odometry as the strongest evaluated baseline; report cooperative fusion and batch smoothing as investigated methods with mixed or negative results.",
+  "evaluation_directory": "/content/gdrive/MyDrive/academic_research_results/week6_cooperative_redesign/cooperative_simulation/temporal_smoothing/evaluation"
+}

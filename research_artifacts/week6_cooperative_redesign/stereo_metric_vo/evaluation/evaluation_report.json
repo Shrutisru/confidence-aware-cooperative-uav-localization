@@ -1,0 +1,71 @@
+{
+  "experiment": "WEEK6_STEREO_METRIC_VO_HOLDOUT_EVALUATION",
+  "timestamp_matched_frames": 3638,
+  "unmatched_vo_frames": 44,
+  "unmatched_gt_frames": 0,
+  "calibration_frames": 909,
+  "holdout_frames": 2729,
+  "alignment": "Rigid SE3, calibration segment only; scale fixed to 1",
+  "holdout_used_for_alignment": false,
+  "holdout_ate": {
+    "count": 2729,
+    "mean_m": 4.329035150196446,
+    "median_m": 4.548014899099868,
+    "rmse_m": 4.568023600444147,
+    "p90_m": 5.72662540352506,
+    "p95_m": 6.232715584496794,
+    "max_m": 6.601127897303796
+  },
+  "translation_rpe": {
+    "1": {
+      "count": 2728,
+      "mean_m": 0.013005096597048469,
+      "median_m": 0.009934166646623246,
+      "rmse_m": 0.016632199884600993,
+      "p90_m": 0.024860698344318106,
+      "p95_m": 0.03182245995048206,
+      "max_m": 0.08654010913218302,
+      "relative_translation_error_median": 0.42953446380798466,
+      "relative_translation_error_mean": 0.552221103473618
+    },
+    "5": {
+      "count": 2724,
+      "mean_m": 0.05683345515585037,
+      "median_m": 0.042633624278521076,
+      "rmse_m": 0.07436674945469753,
+      "p90_m": 0.10839280298768693,
+      "p95_m": 0.14437643643177112,
+      "max_m": 0.36059206174121294,
+      "relative_translation_error_median": 0.3708546157417387,
+      "relative_translation_error_mean": 0.46941435883056704
+    },
+    "10": {
+      "count": 2719,
+      "mean_m": 0.10676290769510796,
+      "median_m": 0.08129809679180705,
+      "rmse_m": 0.14004157374993445,
+      "p90_m": 0.2061446692614693,
+      "p95_m": 0.2598948872383272,
+      "max_m": 0.6152419090044767,
+      "relative_translation_error_median": 0.35718642828419006,
+      "relative_translation_error_mean": 0.4381201995143542
+    },
+    "20": {
+      "count": 2709,
+      "mean_m": 0.1970353869072116,
+      "median_m": 0.15374750562494216,
+      "rmse_m": 0.254621523032848,
+      "p90_m": 0.3896769145143332,
+      "p95_m": 0.4838363325110003,
+      "max_m": 1.017740700726048,
+      "relative_translation_error_median": 0.3451441788113924,
+      "relative_translation_error_mean": 0.4060400967380354
+    }
+  },
+  "path_length": {
+    "gt_holdout_path_length_m": 72.59517232136656,
+    "estimated_holdout_path_length_m": 71.15980266024044,
+    "estimated_to_gt_path_length_ratio": 0.980227753234444
+  },
+  "rotation_rpe_available": false
+}

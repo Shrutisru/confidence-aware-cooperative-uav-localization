@@ -1,0 +1,24 @@
+{
+  "camera_start_index": 22,
+  "camera_end_index_exclusive": 3660,
+  "aligned_frames": 3638,
+  "first_timestamp_ns": 1403636580863555584,
+  "last_timestamp_ns": 1403636762713555456,
+  "ground_truth_motion": {
+    "frames": 3638,
+    "valid_gt_positions": 3638,
+    "path_length_m": 80.55074983981345,
+    "step_median_m": 0.022265571358027116,
+    "step_mean_m": 0.022147580379382307,
+    "step_p95_m": 0.04416238984278688,
+    "step_min_m": 8.375346413288902e-06,
+    "step_max_m": 0.10143368945195728
+  },
+  "branches": [
+    "rgb_clean",
+    "rgb_fog",
+    "rgb_smoke",
+    "rgb_low_light",
+    "pseudo_thermal"
+  ]
+}

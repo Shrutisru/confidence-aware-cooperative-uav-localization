@@ -1,0 +1,48 @@
+{
+  "created": "2026-12-23T12:03:36.104542",
+  "files": [
+    {
+      "filename": "week3_4_improved.ipynb",
+      "original_path": "/content/gdrive/MyDrive/Colab Notebooks/week3_4_improved.ipynb",
+      "archive_path": "/content/gdrive/MyDrive/academic_research_results/source_archive/original_notebooks/week3_4_improved.ipynb",
+      "size_bytes": 4549160,
+      "sha256": "c632e66c6162ae05fd781720f2505a60d2d0cf5200774cff20f9798c67766dc4"
+    },
+    {
+      "filename": "week6_improved.ipynb",
+      "original_path": "/content/gdrive/MyDrive/Colab Notebooks/week6_improved.ipynb",
+      "archive_path": "/content/gdrive/MyDrive/academic_research_results/source_archive/original_notebooks/week6_improved.ipynb",
+      "size_bytes": 11846553,
+      "sha256": "3c3c5e43aa386b864b5c1c448885dfe76ac0a11f53e5100a0cc288214d1c962d"
+    },
+    {
+      "filename": "week3_original.ipynb",
+      "original_path": "/content/source_recovery/academic_research/week_3.ipynb",
+      "archive_path": "/content/gdrive/MyDrive/academic_research_results/source_archive/original_notebooks/week3_original.ipynb",
+      "size_bytes": 678726,
+      "sha256": "fb0996255be87e40339f4e8704ac03ca5e927078ee3801500ef76f5a36559281"
+    },
+    {
+      "filename": "week4_original.ipynb",
+      "original_path": "/content/source_recovery/academic_research/week4(A).ipynb",
+      "archive_path": "/content/gdrive/MyDrive/academic_research_results/source_archive/original_notebooks/week4_original.ipynb",
+      "size_bytes": 661758,
+      "sha256": "baee21eb16338aa070c380205b1f7ee785e13478b162c3366b9a22ab1edb1719"
+    },
+    {
+      "filename": "week5_original.ipynb",
+      "original_path": "/content/source_recovery/academic_research/week5.ipynb",
+      "archive_path": "/content/gdrive/MyDrive/academic_research_results/source_archive/original_notebooks/week5_original.ipynb",
+      "size_bytes": 1799142,
+      "sha256": "cd509be251d475dcddd8fa4427d58b259eca24f7e642a113b2c07a345987015c"
+    },
+    {
+      "filename": "week6_original.ipynb",
+      "original_path": "/content/source_recovery/academic_research/week6.ipynb",
+      "archive_path": "/content/gdrive/MyDrive/academic_research_results/source_archive/original_notebooks/week6_original.ipynb",
+      "size_bytes": 1799142,
+      "sha256": "ee16af28212cd847ce814c468652879de5f00a17ca193469f1eb918bf2cf184f"
+    }
+  ],
+  "updated": "2026-12-23T12:04:06.309344"
+}

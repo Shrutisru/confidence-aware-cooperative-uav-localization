@@ -1,0 +1,11 @@
+{
+  "experiment": "WEEK2_RGB_MONOCULAR_VO",
+  "dataset": "EuRoC MH_01_easy",
+  "method": "ORB features + Essential Matrix + Monocular Pose Recovery",
+  "camera": "cam0",
+  "ground_truth_use": "Calibration-only alignment; holdout evaluation",
+  "calibration_fraction": 0.25,
+  "evaluation_fraction": 0.75,
+  "metric_scale": "Monocular scale estimated from calibration segment only",
+  "created": "2026-12-23T11:22:01.016549"
+}

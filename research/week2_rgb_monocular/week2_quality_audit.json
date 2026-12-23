@@ -1,0 +1,37 @@
+{
+  "total_frames": 3638,
+  "successful_frames": 2815,
+  "failed_frames": 823,
+  "success_rate_percent": 77.3776800439802,
+  "failure_segments": 315,
+  "longest_consecutive_failure": 125,
+  "median_failure_segment": 1.0,
+  "calibration": {
+    "ground_truth_path_m": 7.941029911993034,
+    "estimated_path_m": 5.681628303571825,
+    "estimated_to_gt_path_ratio": 0.7154775094085818
+  },
+  "holdout": {
+    "ground_truth_path_m": 72.59517234153306,
+    "estimated_path_m": 29.690278878399365,
+    "estimated_to_gt_path_ratio": 0.40898420543335495
+  },
+  "relative_translation_rpe": {
+    "1": {
+      "mean_percent": 88.47090142165158,
+      "median_percent": 77.46166801253717
+    },
+    "5": {
+      "mean_percent": 79.79391272350334,
+      "median_percent": 78.45291466520932
+    },
+    "10": {
+      "mean_percent": 78.14134023412561,
+      "median_percent": 77.88738725171271
+    },
+    "20": {
+      "mean_percent": 77.10262802353088,
+      "median_percent": 77.0915414158363
+    }
+  }
+}

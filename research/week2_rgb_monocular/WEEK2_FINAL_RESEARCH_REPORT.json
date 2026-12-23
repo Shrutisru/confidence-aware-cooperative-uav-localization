@@ -1,0 +1,138 @@
+{
+  "experiment": "Week2 RGB-only Monocular Visual Odometry",
+  "dataset": "EuRoC MH_01_easy",
+  "status": "Completed with substantial localization limitations",
+  "method": {
+    "camera": "cam0 only",
+    "feature_detector": "ORB",
+    "motion_estimation": "Essential Matrix + recoverPose",
+    "alignment": "Calibration-only Umeyama Sim3",
+    "calibration_fraction": 0.25,
+    "holdout_fraction": 0.75
+  },
+  "evaluation": {
+    "experiment": "Week2 RGB-only Monocular VO",
+    "dataset": "EuRoC MH_01_easy",
+    "total_frames": 3638,
+    "calibration_frames": 909,
+    "holdout_frames": 2729,
+    "alignment": "Umeyama Sim3 fitted on first 25% only",
+    "scale": 0.012569974122959097,
+    "ATE_holdout": {
+      "mean_m": 3.9058459270611263,
+      "median_m": 3.796562514898934,
+      "rmse_m": 4.415128839988361,
+      "p90_m": 6.907987082887859,
+      "p95_m": 7.2468064013110824,
+      "max_m": 7.709224120520292
+    },
+    "RPE_translation_holdout": {
+      "1": {
+        "mean_m": 0.02216101399872686,
+        "median_m": 0.021000357747490622,
+        "rmse_m": 0.02484194816516051,
+        "count": 2728
+      },
+      "5": {
+        "mean_m": 0.10488243075782212,
+        "median_m": 0.09983985468463469,
+        "rmse_m": 0.11788101377046173,
+        "count": 2724
+      },
+      "10": {
+        "mean_m": 0.2059858011653679,
+        "median_m": 0.1957943696975019,
+        "rmse_m": 0.23173477576361157,
+        "count": 2719
+      },
+      "20": {
+        "mean_m": 0.4003967788417274,
+        "median_m": 0.3751572967490308,
+        "rmse_m": 0.44930373658562694,
+        "count": 2709
+      }
+    }
+  },
+  "quality_audit": {
+    "total_frames": 3638,
+    "successful_frames": 2815,
+    "failed_frames": 823,
+    "success_rate_percent": 77.3776800439802,
+    "failure_segments": 315,
+    "longest_consecutive_failure": 125,
+    "median_failure_segment": 1.0,
+    "calibration": {
+      "ground_truth_path_m": 7.941029911993034,
+      "estimated_path_m": 5.681628303571825,
+      "estimated_to_gt_path_ratio": 0.7154775094085818
+    },
+    "holdout": {
+      "ground_truth_path_m": 72.59517234153306,
+      "estimated_path_m": 29.690278878399365,
+      "estimated_to_gt_path_ratio": 0.40898420543335495
+    },
+    "relative_translation_rpe": {
+      "1": {
+        "mean_percent": 88.47090142165158,
+        "median_percent": 77.46166801253717
+      },
+      "5": {
+        "mean_percent": 79.79391272350334,
+        "median_percent": 78.45291466520932
+      },
+      "10": {
+        "mean_percent": 78.14134023412561,
+        "median_percent": 77.88738725171271
+      },
+      "20": {
+        "mean_percent": 77.10262802353088,
+        "median_percent": 77.0915414158363
+      }
+    }
+  },
+  "corrected_motion_audit": {
+    "all_successful": {
+      "transitions": 2801,
+      "median_direction_error_deg": 30.944148458317336,
+      "mean_direction_error_deg": 45.90170136283973,
+      "within_30deg_percent": 48.91110317743663,
+      "within_60deg_percent": 72.29560871117458,
+      "median_aligned_step_ratio": 0.49829997312897983
+    },
+    "calibration": {
+      "transitions": 438,
+      "median_direction_error_deg": 15.893801272690991,
+      "mean_direction_error_deg": 34.749853560770504,
+      "within_30deg_percent": 71.46118721461188,
+      "within_60deg_percent": 80.82191780821918,
+      "median_aligned_step_ratio": 0.6810260766475105
+    },
+    "holdout": {
+      "transitions": 2363,
+      "median_direction_error_deg": 34.265957779692876,
+      "mean_direction_error_deg": 47.96878106546619,
+      "within_30deg_percent": 44.731273804485824,
+      "within_60deg_percent": 70.71519255184087,
+      "median_aligned_step_ratio": 0.4715047070267215
+    }
+  },
+  "scientific_conclusions": [
+    "RGB-only monocular VO completed on the clean EuRoC MH_01_easy sequence.",
+    "Tracking succeeded for 77.38 percent of frames.",
+    "Holdout ATE RMSE was 4.415 metres.",
+    "Holdout trajectory showed substantial drift.",
+    "Holdout motion direction accuracy was weaker than calibration performance.",
+    "Estimated translation magnitude was systematically lower than ground-truth displacement.",
+    "This experiment does not establish accurate monocular localization."
+  ],
+  "limitations": [
+    "823 frame transitions failed.",
+    "315 failure segments were observed.",
+    "The longest consecutive failure segment contained 125 frames.",
+    "Monocular translation has no directly observable metric scale.",
+    "A single EuRoC sequence does not establish generalization.",
+    "Calibration-only scale and alignment do not eliminate holdout drift."
+  ],
+  "interpretation": "Retain as the RGB-only monocular baseline with explicit performance limitations. Do not describe it as a high-accuracy localization method.",
+  "created": "2026-12-23T11:39:15.510457"
+}

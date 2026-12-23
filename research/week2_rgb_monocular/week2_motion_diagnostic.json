@@ -1,0 +1,32 @@
+{
+  "all_successful": {
+    "transitions": 2801,
+    "mean_vo_step": 0.9999999999989897,
+    "mean_gt_step": 0.025966650678360542,
+    "median_vo_gt_step_ratio": 39.64208424413759,
+    "median_direction_error_deg": 107.23678476297495,
+    "mean_direction_error_deg": 101.78304528583102,
+    "within_30deg_percent": 3.4273473759371655,
+    "within_60deg_percent": 12.03141735094609
+  },
+  "calibration_successful": {
+    "transitions": 438,
+    "mean_vo_step": 0.9999999999989985,
+    "mean_gt_step": 0.017779326107734857,
+    "median_vo_gt_step_ratio": 54.17879702740136,
+    "median_direction_error_deg": 92.26198479231968,
+    "mean_direction_error_deg": 88.49076644333543,
+    "within_30deg_percent": 3.65296803652968,
+    "within_60deg_percent": 15.52511415525114
+  },
+  "holdout_successful": {
+    "transitions": 2363,
+    "mean_vo_step": 0.9999999999989881,
+    "mean_gt_step": 0.02748423348070251,
+    "median_vo_gt_step_ratio": 37.510395997198245,
+    "median_direction_error_deg": 110.65663050744321,
+    "mean_direction_error_deg": 104.24687014110526,
+    "within_30deg_percent": 3.3855268726195513,
+    "within_60deg_percent": 11.38383410918324
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "all_successful": {
+    "transitions": 2801,
+    "median_direction_error_deg": 30.944148458317336,
+    "mean_direction_error_deg": 45.90170136283973,
+    "within_30deg_percent": 48.91110317743663,
+    "within_60deg_percent": 72.29560871117458,
+    "median_aligned_step_ratio": 0.49829997312897983
+  },
+  "calibration": {
+    "transitions": 438,
+    "median_direction_error_deg": 15.893801272690991,
+    "mean_direction_error_deg": 34.749853560770504,
+    "within_30deg_percent": 71.46118721461188,
+    "within_60deg_percent": 80.82191780821918,
+    "median_aligned_step_ratio": 0.6810260766475105
+  },
+  "holdout": {
+    "transitions": 2363,
+    "median_direction_error_deg": 34.265957779692876,
+    "mean_direction_error_deg": 47.96878106546619,
+    "within_30deg_percent": 44.731273804485824,
+    "within_60deg_percent": 70.71519255184087,
+    "median_aligned_step_ratio": 0.4715047070267215
+  }
+}

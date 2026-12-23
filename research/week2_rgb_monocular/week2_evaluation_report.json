@@ -1,0 +1,43 @@
+{
+  "experiment": "Week2 RGB-only Monocular VO",
+  "dataset": "EuRoC MH_01_easy",
+  "total_frames": 3638,
+  "calibration_frames": 909,
+  "holdout_frames": 2729,
+  "alignment": "Umeyama Sim3 fitted on first 25% only",
+  "scale": 0.012569974122959097,
+  "ATE_holdout": {
+    "mean_m": 3.9058459270611263,
+    "median_m": 3.796562514898934,
+    "rmse_m": 4.415128839988361,
+    "p90_m": 6.907987082887859,
+    "p95_m": 7.2468064013110824,
+    "max_m": 7.709224120520292
+  },
+  "RPE_translation_holdout": {
+    "1": {
+      "mean_m": 0.02216101399872686,
+      "median_m": 0.021000357747490622,
+      "rmse_m": 0.02484194816516051,
+      "count": 2728
+    },
+    "5": {
+      "mean_m": 0.10488243075782212,
+      "median_m": 0.09983985468463469,
+      "rmse_m": 0.11788101377046173,
+      "count": 2724
+    },
+    "10": {
+      "mean_m": 0.2059858011653679,
+      "median_m": 0.1957943696975019,
+      "rmse_m": 0.23173477576361157,
+      "count": 2719
+    },
+    "20": {
+      "mean_m": 0.4003967788417274,
+      "median_m": 0.3751572967490308,
+      "rmse_m": 0.44930373658562694,
+      "count": 2709
+    }
+  }
+}

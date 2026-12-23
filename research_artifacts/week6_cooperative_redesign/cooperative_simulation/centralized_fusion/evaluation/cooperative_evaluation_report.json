@@ -1,0 +1,102 @@
+{
+  "experiment": "WEEK6_COOPERATIVE_VS_INDEPENDENT_HOLDOUT",
+  "agents": 5,
+  "total_frames": 3558,
+  "calibration_frames": 889,
+  "holdout_frames": 2669,
+  "evaluation": "Direct comparison; no holdout alignment",
+  "independent_baseline": "Same initial positions + local stereo VO odometry",
+  "cooperative_method": "Local odometry + oracle-assisted relative measurements",
+  "aggregate_holdout_ate": {
+    "independent": {
+      "count": 13345,
+      "mean_m": 4.495034182476388,
+      "median_m": 4.687073198068683,
+      "rmse_m": 4.729098634921155,
+      "p95_m": 6.5380979725635395,
+      "max_m": 7.807724014645625
+    },
+    "cooperative": {
+      "count": 13345,
+      "mean_m": 4.338267133708482,
+      "median_m": 4.572080862449732,
+      "rmse_m": 4.562515002529976,
+      "p95_m": 6.22459601155448,
+      "max_m": 6.645635751856813
+    },
+    "rmse_improvement_percent": 3.5225239575481364
+  },
+  "translation_rpe": {
+    "1": {
+      "independent_mean_agent_rmse_m": 0.0167963119407583,
+      "cooperative_mean_agent_rmse_m": 0.023191489582946614,
+      "rmse_improvement_percent": -38.07489206407054,
+      "independent_mean_relative_error": 0.5521165721912268,
+      "cooperative_mean_relative_error": 0.755108002916424
+    },
+    "5": {
+      "independent_mean_agent_rmse_m": 0.07512865726547252,
+      "cooperative_mean_agent_rmse_m": 0.06944434196625464,
+      "rmse_improvement_percent": 7.566107935527111,
+      "independent_mean_relative_error": 0.47078105998897835,
+      "cooperative_mean_relative_error": 0.4978170289034708
+    },
+    "10": {
+      "independent_mean_agent_rmse_m": 0.14152719166147584,
+      "cooperative_mean_agent_rmse_m": 0.12568608907343004,
+      "rmse_improvement_percent": 11.192974581122705,
+      "independent_mean_relative_error": 0.4406524531761023,
+      "cooperative_mean_relative_error": 0.4391271664847972
+    },
+    "20": {
+      "independent_mean_agent_rmse_m": 0.2573455589600999,
+      "cooperative_mean_agent_rmse_m": 0.2230340730163111,
+      "rmse_improvement_percent": 13.332845564709608,
+      "independent_mean_relative_error": 0.40983865400747616,
+      "cooperative_mean_relative_error": 0.39648252868124134
+    }
+  },
+  "per_agent_results": [
+    {
+      "agent": 0,
+      "independent_ate_rmse_m": 4.558053222598262,
+      "cooperative_ate_rmse_m": 4.573760757297805,
+      "independent_ate_mean_m": 4.297107489458401,
+      "cooperative_ate_mean_m": 4.344689474590436,
+      "rmse_improvement_percent": -0.3446106030896528
+    },
+    {
+      "agent": 1,
+      "independent_ate_rmse_m": 3.678304529387352,
+      "cooperative_ate_rmse_m": 4.56811315100196,
+      "independent_ate_mean_m": 3.4964893494331903,
+      "cooperative_ate_mean_m": 4.341739979710871,
+      "rmse_improvement_percent": -24.190727399147992
+    },
+    {
+      "agent": 2,
+      "independent_ate_rmse_m": 4.97594975262064,
+      "cooperative_ate_rmse_m": 4.561892890844907,
+      "independent_ate_mean_m": 4.829520310635481,
+      "cooperative_ate_mean_m": 4.337556805234981,
+      "rmse_improvement_percent": 8.321162438540826
+    },
+    {
+      "agent": 3,
+      "independent_ate_rmse_m": 5.6852077716353335,
+      "cooperative_ate_rmse_m": 4.557463598645437,
+      "independent_ate_mean_m": 5.519352042948451,
+      "cooperative_ate_mean_m": 4.335586697367971,
+      "rmse_improvement_percent": 19.836463648988232
+    },
+    {
+      "agent": 4,
+      "independent_ate_rmse_m": 4.520446079298762,
+      "cooperative_ate_rmse_m": 4.551310725019941,
+      "independent_ate_mean_m": 4.332701719906419,
+      "cooperative_ate_mean_m": 4.331762711638148,
+      "rmse_improvement_percent": -0.6827787607626298
+    }
+  ],
+  "oracle_assisted": true
+}

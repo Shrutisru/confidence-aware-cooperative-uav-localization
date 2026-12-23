@@ -1,0 +1,38 @@
+{
+    "experiment": "Week 5 Deterministic Five-Branch Evaluation",
+    "saved_at": "2026-12-22T17:00:07.310203",
+    "dataset": "EuRoC MH_01_easy",
+    "frames": 3638,
+    "severity": "moderate",
+    "seed": 0,
+    "frame_seed_rule": "SEED + frame_index",
+    "pseudo_thermal_seed_rule": "SEED + 100000 + frame_index",
+    "ransac_seed_rule": "SEED + frame_index",
+    "branches": {
+        "rgb_clean": {
+            "valid_poses": 2557,
+            "valid_ratios": 904,
+            "valid_percentage": 70.30519659059664
+        },
+        "rgb_fog": {
+            "valid_poses": 2524,
+            "valid_ratios": 899,
+            "valid_percentage": 69.39785537530932
+        },
+        "rgb_smoke": {
+            "valid_poses": 2388,
+            "valid_ratios": 799,
+            "valid_percentage": 65.65850976079186
+        },
+        "rgb_low_light": {
+            "valid_poses": 2457,
+            "valid_ratios": 613,
+            "valid_percentage": 67.55567775639263
+        },
+        "pseudo_thermal": {
+            "valid_poses": 2740,
+            "valid_ratios": 875,
+            "valid_percentage": 75.33681605718999
+        }
+    }
+}

@@ -1,0 +1,25 @@
+metric,comparison,raw_p,adjusted_p,significant
+good_match_count,clean vs fog,1.1688215236143276e-15,7.012929141685966e-15,True
+good_match_count,clean vs smoke,2.29076586370476e-15,9.16306345481904e-15,True
+good_match_count,clean vs low_light,1.6501751238847329e-12,4.950525371654198e-12,True
+good_match_count,fog vs smoke,1.3954737336046866e-15,7.012929141685966e-15,True
+good_match_count,fog vs low_light,0.650177419944042,0.650177419944042,False
+good_match_count,smoke vs low_light,5.352439020397112e-06,1.0704878040794224e-05,True
+inlier_count,clean vs fog,0.0025725032666484714,0.012862516333242357,True
+inlier_count,clean vs smoke,0.017675994223065403,0.07070397689226161,False
+inlier_count,clean vs low_light,0.5596040004153986,0.5596040004153986,False
+inlier_count,fog vs smoke,0.20196587890119277,0.40393175780238555,False
+inlier_count,fog vs low_light,0.0020071234178469857,0.012042740507081914,True
+inlier_count,smoke vs low_light,0.05346827166945412,0.16040481500836237,False
+inlier_ratio,clean vs fog,0.09621301195393955,0.3848520478157582,False
+inlier_ratio,clean vs smoke,0.20526348896060664,0.6157904668818199,False
+inlier_ratio,clean vs low_light,0.7279433579426395,1.0,False
+inlier_ratio,fog vs smoke,0.8204185221533454,1.0,False
+inlier_ratio,fog vs low_light,0.008183735152737783,0.0491024109164267,True
+inlier_ratio,smoke vs low_light,0.0766386338290526,0.383193169145263,False
+image_entropy,clean vs fog,1.169004136580968e-15,7.014024819485809e-15,True
+image_entropy,clean vs smoke,1.921227475183245e-15,7.014024819485809e-15,True
+image_entropy,clean vs low_light,1.169004136580968e-15,7.014024819485809e-15,True
+image_entropy,fog vs smoke,1.169004136580968e-15,7.014024819485809e-15,True
+image_entropy,fog vs low_light,1.3007281094725898e-15,7.014024819485809e-15,True
+image_entropy,smoke vs low_light,1.169004136580968e-15,7.014024819485809e-15,True

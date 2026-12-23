@@ -1,0 +1,665 @@
+EXACT WEEK 6 FUNCTION DEFINITIONS
+==========================================================================================
+
+
+FUNCTION: fuse_rotations
+CELL: 358
+LINES: 38-46
+--------------------------------------------------------------------------------
+def fuse_rotations(Ra, Rb, w_b):
+
+    delta = SciRot.from_matrix(
+        Ra.T @ Rb
+    ).as_rotvec()
+
+    return Ra @ SciRot.from_rotvec(
+        w_b * delta
+    ).as_matrix()
+
+
+FUNCTION: fuse_observed_scale_only
+CELL: 189
+LINES: 3-106
+--------------------------------------------------------------------------------
+def fuse_observed_scale_only(rgb, th, method, power=None):
+
+    power = WEIGHT_POWER if power is None else power
+    n = len(cam_df)
+    ts_all = cam_df[cam_time_col].to_numpy(dtype=np.int64)
+
+    R_wc = np.eye(3)
+    t_wc = np.zeros((3, 1))
+
+    positions = [t_wc.reshape(3)]
+    rotations = [R_wc.copy()]
+    timestamps = [int(ts_all[0])]
+
+    step_scale = 1.0
+    previous_ratio_index = None
+
+    n_both = n_single = 0
+    n_integrated = 0
+    n_skipped = 0
+    n_segment_starts = 0
+
+    for i in range(1, n):
+
+        use_r = bool(rgb["valid"][i]) and method != "thermal_only"
+        use_t = bool(th["valid"][i]) and method != "rgb_only"
+
+        if not (use_r or use_t):
+            continue
+
+        if use_r and use_t:
+
+            if method == "naive":
+                w_r = w_t = 0.5
+            else:
+                c_r = max(float(np.nan_to_num(rgb["conf"][i], nan=0.5)), 1e-3)
+                c_t = max(float(np.nan_to_num(th["conf"][i], nan=0.5)), 1e-3)
+
+                w_r, w_t = c_r ** power, c_t ** power
+                total = w_r + w_t
+                w_r, w_t = w_r / total, w_t / total
+
+            n_both += 1
+
+            R_rel = fuse_rotations(rgb["R"][i], th["R"][i], w_t)
+            d = w_r * rgb["t"][i] + w_t * th["t"][i]
+
+            if np.dot(rgb["t"][i], th["t"][i]) < 0 or np.linalg.norm(d) < 1e-6:
+                d = rgb["t"][i] if w_r >= w_t else th["t"][i]
+
+            t_dir = d / np.linalg.norm(d)
+
+        elif use_r:
+            w_r, w_t = 1.0, 0.0
+            R_rel, t_dir = rgb["R"][i], rgb["t"][i]
+            n_single += 1
+
+        else:
+            w_r, w_t = 0.0, 1.0
+            R_rel, t_dir = th["R"][i], th["t"][i]
+            n_single += 1
+
+        r_rgb = float(rgb["ratio"][i]) if use_r else np.nan
+        r_th = float(th["ratio"][i]) if use_t else np.nan
+
+        valid_rgb = np.isfinite(r_rgb) and r_rgb > 0
+        valid_th = np.isfinite(r_th) and r_th > 0
+        has_ratio = valid_rgb or valid_th
+
+        if not has_ratio:
+            n_skipped += 1
+            continue
+
+        ratio = fuse_ratio(r_rgb, r_th, w_r, w_t)
+
+        # Start a new local scale segment after a gap.
+        if previous_ratio_index is None or i - previous_ratio_index != 1:
+            step_scale = 1.0
+            n_segment_starts += 1
+        else:
+            step_scale *= float(np.clip(
+                ratio, RATIO_CLIP[0], RATIO_CLIP[1]
+            ))
+
+        previous_ratio_index = i
+
+        R_wc = R_wc @ R_rel.T
+        t_wc = t_wc - R_wc @ (t_dir * step_scale).reshape(3, 1)
+
+        positions.append(t_wc.reshape(3))
+        rotations.append(R_wc.copy())
+        timestamps.append(int(ts_all[i]))
+
+        n_integrated += 1
+
+    return {
+        "method": method,
+        "positions": np.asarray(positions, dtype=np.float64),
+        "rotations": np.asarray(rotations, dtype=np.float64),
+        "timestamps": np.asarray(timestamps, dtype=np.int64),
+        "integrated_updates": n_integrated,
+        "skipped_updates": n_skipped,
+        "segment_starts": n_segment_starts,
+        "coverage_pct": 100.0 * n_integrated / (n - 1)
+    }
+
+
+FUNCTION: fuse_segment_aware
+CELL: 180
+LINES: 3-168
+--------------------------------------------------------------------------------
+def fuse_segment_aware(rgb, th, method, power=None):
+
+    power = WEIGHT_POWER if power is None else power
+
+    n = len(cam_df)
+    ts_all = cam_df[cam_time_col].to_numpy(dtype=np.int64)
+
+    R_wc = np.eye(3)
+    t_wc = np.zeros((3, 1))
+
+    positions = [t_wc.reshape(3)]
+    rotations = [R_wc.copy()]
+    timestamps = [int(ts_all[0])]
+
+    step_scale = 1.0
+    previous_ratio_index = None
+
+    n_both = n_single = 0
+    n_scale_updates = 0
+    n_skipped_gap = 0
+    n_missing_ratio = 0
+
+    for i in range(1, n):
+
+        use_r = bool(rgb["valid"][i]) and method != "thermal_only"
+        use_t = bool(th["valid"][i]) and method != "rgb_only"
+
+        if not (use_r or use_t):
+            continue
+
+        if use_r and use_t:
+
+            if method == "naive":
+                w_r = w_t = 0.5
+
+            else:
+                c_r = max(
+                    float(np.nan_to_num(rgb["conf"][i], nan=0.5)),
+                    1e-3
+                )
+                c_t = max(
+                    float(np.nan_to_num(th["conf"][i], nan=0.5)),
+                    1e-3
+                )
+
+                w_r = c_r ** power
+                w_t = c_t ** power
+
+                total = w_r + w_t
+                w_r, w_t = w_r / total, w_t / total
+
+            n_both += 1
+
+            R_rel = fuse_rotations(
+                rgb["R"][i],
+                th["R"][i],
+                w_t
+            )
+
+            d = (
+                w_r * rgb["t"][i]
+                + w_t * th["t"][i]
+            )
+
+            if (
+                np.dot(rgb["t"][i], th["t"][i]) < 0
+                or np.linalg.norm(d) < 1e-6
+            ):
+                d = (
+                    rgb["t"][i]
+                    if w_r >= w_t
+                    else th["t"][i]
+                )
+
+            t_dir = d / np.linalg.norm(d)
+
+        elif use_r:
+
+            w_r, w_t = 1.0, 0.0
+            R_rel = rgb["R"][i]
+            t_dir = rgb["t"][i]
+            n_single += 1
+
+        else:
+
+            w_r, w_t = 0.0, 1.0
+            R_rel = th["R"][i]
+            t_dir = th["t"][i]
+            n_single += 1
+
+        # Check actual ratio availability
+        r_rgb = (
+            float(rgb["ratio"][i])
+            if use_r else np.nan
+        )
+
+        r_th = (
+            float(th["ratio"][i])
+            if use_t else np.nan
+        )
+
+        valid_rgb_ratio = np.isfinite(r_rgb) and r_rgb > 0
+        valid_th_ratio = np.isfinite(r_th) and r_th > 0
+
+        has_ratio = valid_rgb_ratio or valid_th_ratio
+
+        if has_ratio:
+
+            ratio = fuse_ratio(
+                r_rgb,
+                r_th,
+                w_r,
+                w_t
+            )
+
+            if previous_ratio_index is None:
+
+                # First ratio establishes the segment.
+                n_skipped_gap += 1
+
+            elif i - previous_ratio_index == 1:
+
+                # Update only for consecutive ratio measurements.
+                step_scale *= float(
+                    np.clip(
+                        ratio,
+                        RATIO_CLIP[0],
+                        RATIO_CLIP[1]
+                    )
+                )
+
+                n_scale_updates += 1
+
+            else:
+
+                # New segment: skip first ratio after the gap.
+                n_skipped_gap += 1
+
+            previous_ratio_index = i
+
+        else:
+            n_missing_ratio += 1
+
+        R_wc = R_wc @ R_rel.T
+
+        t_wc = (
+            t_wc
+            - R_wc @ (t_dir * step_scale).reshape(3, 1)
+        )
+
+        positions.append(t_wc.reshape(3))
+        rotations.append(R_wc.copy())
+        timestamps.append(int(ts_all[i]))
+
+    return {
+        "method": method,
+        "positions": np.asarray(positions, dtype=np.float64),
+        "rotations": np.asarray(rotations, dtype=np.float64),
+        "timestamps": np.asarray(timestamps, dtype=np.int64),
+        "scale_updates": n_scale_updates,
+        "skipped_segment_starts": n_skipped_gap,
+        "missing_ratios": n_missing_ratio,
+        "coverage_pct": (
+            100.0 * (len(positions) - 1) / (n - 1)
+        )
+    }
+
+
+FUNCTION: umeyama_alignment
+CELL: 28
+LINES: 27-58
+--------------------------------------------------------------------------------
+def umeyama_alignment(source, target, with_scale=True):
+    source = np.asarray(source)
+    target = np.asarray(target)
+
+    n = source.shape[0]
+
+    mu_s = source.mean(axis=0)
+    mu_t = target.mean(axis=0)
+
+    sc = source - mu_s
+    tc = target - mu_t
+
+    U, D, Vt = np.linalg.svd((tc.T @ sc) / n)
+
+    S = np.eye(3)
+
+    if np.linalg.det(U @ Vt) < 0:
+        S[-1, -1] = -1
+
+    R = U @ S @ Vt
+
+    var = np.sum(sc ** 2) / n
+
+    scale = (
+        np.sum(D * np.diag(S)) / var
+        if with_scale and var > 1e-12
+        else 1.0
+    )
+
+    t = mu_t - scale * (R @ mu_s)
+
+    return scale * (R @ source.T).T + t, scale
+
+
+FUNCTION: fuse_anchored_ratio_propagation
+CELL: 194
+LINES: 3-136
+--------------------------------------------------------------------------------
+def fuse_anchored_ratio_propagation(
+    rgb, th, method="confidence", power=None, calib_frac=0.25
+):
+    power = WEIGHT_POWER if power is None else power
+
+    n = len(cam_df)
+    ts_all = cam_df[cam_time_col].to_numpy(dtype=np.int64)
+    calib_end = int(calib_frac * n)
+
+    gt_positions = interpolate_gt(ts_all.astype(np.float64))
+
+    # Step 1: Estimate metric scale using calibration GT only.
+    calibration_scales = []
+
+    for i in range(1, calib_end):
+
+        use_r = bool(rgb["valid"][i])
+        use_t = bool(th["valid"][i])
+
+        if method == "rgb_only":
+            use_t = False
+        elif method == "thermal_only":
+            use_r = False
+
+        if not (use_r or use_t):
+            continue
+
+        gt_step = np.linalg.norm(
+            gt_positions[i] - gt_positions[i - 1]
+        )
+
+        if np.isfinite(gt_step) and gt_step > 1e-6:
+            calibration_scales.append(gt_step)
+
+    if len(calibration_scales) < 10:
+        raise ValueError("Insufficient calibration samples.")
+
+    step_scale = float(np.median(calibration_scales))
+
+    # Step 2: Initialize trajectory.
+    R_wc = np.eye(3)
+    t_wc = np.zeros((3, 1))
+
+    positions = [t_wc.reshape(3)]
+    rotations = [R_wc.copy()]
+    timestamps = [int(ts_all[0])]
+    frame_indices = [0]
+
+    previous_ratio_index = None
+    n_ratio_updates = 0
+    n_missing = 0
+    n_gap_starts = 0
+
+    # Step 3: Propagate scale using valid consecutive ratios.
+    for i in range(1, n):
+
+        use_r = bool(rgb["valid"][i]) and method != "thermal_only"
+        use_t = bool(th["valid"][i]) and method != "rgb_only"
+
+        if not (use_r or use_t):
+            continue
+
+        if use_r and use_t:
+
+            if method == "naive":
+                w_r = w_t = 0.5
+            else:
+                c_r = max(float(np.nan_to_num(rgb["conf"][i], nan=0.5)), 1e-3)
+                c_t = max(float(np.nan_to_num(th["conf"][i], nan=0.5)), 1e-3)
+
+                w_r, w_t = c_r ** power, c_t ** power
+                total = w_r + w_t
+                w_r, w_t = w_r / total, w_t / total
+
+            R_rel = fuse_rotations(rgb["R"][i], th["R"][i], w_t)
+
+            d = w_r * rgb["t"][i] + w_t * th["t"][i]
+
+            if np.dot(rgb["t"][i], th["t"][i]) < 0 or np.linalg.norm(d) < 1e-6:
+                d = rgb["t"][i] if w_r >= w_t else th["t"][i]
+
+            t_dir = d / np.linalg.norm(d)
+
+        elif use_r:
+            R_rel = rgb["R"][i]
+            t_dir = rgb["t"][i] / np.linalg.norm(rgb["t"][i])
+
+        else:
+            R_rel = th["R"][i]
+            t_dir = th["t"][i] / np.linalg.norm(th["t"][i])
+
+        r_rgb = float(rgb["ratio"][i]) if use_r else np.nan
+        r_th = float(th["ratio"][i]) if use_t else np.nan
+
+        valid_rgb = np.isfinite(r_rgb) and r_rgb > 0
+        valid_th = np.isfinite(r_th) and r_th > 0
+
+        if not (valid_rgb or valid_th):
+            n_missing += 1
+            continue
+
+        ratio = fuse_ratio(r_rgb, r_th, w_r, w_t)
+
+        if previous_ratio_index is None or i - previous_ratio_index != 1:
+            n_gap_starts += 1
+            previous_ratio_index = i
+            continue
+
+        step_scale *= float(np.clip(
+            ratio, RATIO_CLIP[0], RATIO_CLIP[1]
+        ))
+
+        previous_ratio_index = i
+        n_ratio_updates += 1
+
+        R_wc = R_wc @ R_rel.T
+        t_wc = t_wc - R_wc @ (t_dir * step_scale).reshape(3, 1)
+
+        positions.append(t_wc.reshape(3))
+        rotations.append(R_wc.copy())
+        timestamps.append(int(ts_all[i]))
+        frame_indices.append(i)
+
+    return {
+        "positions": np.asarray(positions),
+        "rotations": np.asarray(rotations),
+        "timestamps": np.asarray(timestamps, dtype=np.int64),
+        "frame_indices": np.asarray(frame_indices, dtype=int),
+        "initial_scale": float(np.median(calibration_scales)),
+        "calibration_samples": len(calibration_scales),
+        "ratio_updates": n_ratio_updates,
+        "missing_ratios": n_missing,
+        "gap_starts": n_gap_starts
+    }
+
+
+FUNCTION: fuse_anchored_ratio_propagation
+CELL: 195
+LINES: 1-134
+--------------------------------------------------------------------------------
+def fuse_anchored_ratio_propagation(
+    rgb, th, method="confidence", power=None, calib_frac=0.25
+):
+    power = WEIGHT_POWER if power is None else power
+
+    n = len(cam_df)
+    ts_all = cam_df[cam_time_col].to_numpy(dtype=np.int64)
+    calib_end = int(calib_frac * n)
+
+    gt_positions = interpolate_gt(ts_all.astype(np.float64))
+
+    # Calibration-only metric scale anchor
+    calibration_scales = []
+
+    for i in range(1, calib_end):
+        use_r = bool(rgb["valid"][i]) and method != "thermal_only"
+        use_t = bool(th["valid"][i]) and method != "rgb_only"
+
+        if not (use_r or use_t):
+            continue
+
+        gt_step = np.linalg.norm(
+            gt_positions[i] - gt_positions[i - 1]
+        )
+
+        if np.isfinite(gt_step) and gt_step > 1e-6:
+            calibration_scales.append(gt_step)
+
+    if len(calibration_scales) < 10:
+        raise ValueError("Insufficient calibration samples.")
+
+    initial_scale = float(np.median(calibration_scales))
+    step_scale = initial_scale
+
+    R_wc = np.eye(3)
+    t_wc = np.zeros((3, 1))
+
+    positions = [t_wc.reshape(3)]
+    rotations = [R_wc.copy()]
+    timestamps = [int(ts_all[0])]
+    frame_indices = [0]
+
+    previous_ratio_index = None
+    n_ratio_updates = 0
+    n_missing = 0
+    n_gap_starts = 0
+    n_rotation_updates = 0
+
+    for i in range(1, n):
+
+        use_r = bool(rgb["valid"][i]) and method != "thermal_only"
+        use_t = bool(th["valid"][i]) and method != "rgb_only"
+
+        if not (use_r or use_t):
+            continue
+
+        if use_r and use_t:
+
+            if method == "naive":
+                w_r = w_t = 0.5
+            else:
+                c_r = max(float(np.nan_to_num(rgb["conf"][i], nan=0.5)), 1e-3)
+                c_t = max(float(np.nan_to_num(th["conf"][i], nan=0.5)), 1e-3)
+
+                w_r, w_t = c_r ** power, c_t ** power
+                total = w_r + w_t
+                w_r, w_t = w_r / total, w_t / total
+
+            R_rel = fuse_rotations(rgb["R"][i], th["R"][i], w_t)
+
+            d = w_r * rgb["t"][i] + w_t * th["t"][i]
+
+            if np.dot(rgb["t"][i], th["t"][i]) < 0 or np.linalg.norm(d) < 1e-6:
+                d = rgb["t"][i] if w_r >= w_t else th["t"][i]
+
+            t_dir = d / np.linalg.norm(d)
+
+        elif use_r:
+            R_rel = rgb["R"][i]
+            t_dir = rgb["t"][i] / np.linalg.norm(rgb["t"][i])
+
+        else:
+            R_rel = th["R"][i]
+            t_dir = th["t"][i] / np.linalg.norm(th["t"][i])
+
+        # Always update orientation for every valid pose.
+        R_wc = R_wc @ R_rel.T
+        n_rotation_updates += 1
+
+        r_rgb = float(rgb["ratio"][i]) if use_r else np.nan
+        r_th = float(th["ratio"][i]) if use_t else np.nan
+
+        valid_rgb = np.isfinite(r_rgb) and r_rgb > 0
+        valid_th = np.isfinite(r_th) and r_th > 0
+
+        if not (valid_rgb or valid_th):
+            n_missing += 1
+            previous_ratio_index = None
+            continue
+
+        ratio = fuse_ratio(r_rgb, r_th, w_r, w_t)
+
+        # First ratio after a gap is not used.
+        if previous_ratio_index is None or i - previous_ratio_index != 1:
+            n_gap_starts += 1
+            previous_ratio_index = i
+            continue
+
+        step_scale *= float(np.clip(
+            ratio, RATIO_CLIP[0], RATIO_CLIP[1]
+        ))
+
+        previous_ratio_index = i
+        n_ratio_updates += 1
+
+        t_wc = t_wc - R_wc @ (t_dir * step_scale).reshape(3, 1)
+
+        positions.append(t_wc.reshape(3))
+        rotations.append(R_wc.copy())
+        timestamps.append(int(ts_all[i]))
+        frame_indices.append(i)
+
+    return {
+        "positions": np.asarray(positions),
+        "rotations": np.asarray(rotations),
+        "timestamps": np.asarray(timestamps, dtype=np.int64),
+        "frame_indices": np.asarray(frame_indices, dtype=int),
+        "initial_scale": initial_scale,
+        "calibration_samples": len(calibration_scales),
+        "ratio_updates": n_ratio_updates,
+        "missing_ratios": n_missing,
+        "gap_starts": n_gap_starts,
+        "rotation_updates": n_rotation_updates
+    }
+
+
+FUNCTION: interpolate_gt
+CELL: 28
+LINES: 15-23
+--------------------------------------------------------------------------------
+def interpolate_gt(ts_ns):
+    return np.column_stack([
+        np.interp(
+            ts_ns.astype(np.float64),
+            gt_time,
+            gt_position[:, axis]
+        )
+        for axis in range(3)
+    ])
+
+
+FUNCTION: fuse_ratio
+CELL: 358
+LINES: 9-35
+--------------------------------------------------------------------------------
+def fuse_ratio(r_rgb, r_th, w_rgb, w_th):
+
+    values = [
+        (r_rgb, w_rgb),
+        (r_th, w_th)
+    ]
+
+    valid = [
+        (float(r), float(w))
+        for r, w in values
+        if np.isfinite(r)
+        and r > 0
+        and np.isfinite(w)
+        and w > 0
+    ]
+
+    if not valid:
+        return 1.0
+
+    weighted_logs = sum(
+        w * np.log(max(r, 1e-6))
+        for r, w in valid
+    )
+
+    total_weight = sum(w for _, w in valid)
+
+    return float(np.exp(weighted_logs / total_weight))

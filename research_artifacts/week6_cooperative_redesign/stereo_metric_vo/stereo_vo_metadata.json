@@ -1,0 +1,17 @@
+{
+  "experiment": "WEEK6_STEREO_METRIC_VO",
+  "frames": 3682,
+  "successful_motion_estimates": 3681,
+  "failed_motion_estimates": 0,
+  "checkpoint_interval": 50,
+  "ransac_threshold_m": 0.1,
+  "ransac_iterations": 500,
+  "feature_match_ratio": 0.75,
+  "depth_range_m": [
+    0.2,
+    30.0
+  ],
+  "trajectory_is_metric": true,
+  "holdout_gt_used_for_estimation": false,
+  "runtime_seconds": 2465.8624074459076
+}

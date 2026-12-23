@@ -1,0 +1,7 @@
+,good_match_count,good_match_count,good_match_count,inlier_count,inlier_count,inlier_count,inlier_ratio,inlier_ratio,inlier_ratio,image_entropy,image_entropy,image_entropy,gt_motion,gt_motion,gt_motion
+,mean,std,median,mean,std,median,mean,std,median,mean,std,median,mean,std,median
+condition,,,,,,,,,,,,,,,
+clean,3066.7529,526.1876,3240.0,581.9529,890.8108,112.0,0.205,0.3072,0.0335,7.0408,0.4322,7.0124,0.0252,0.0115,0.0246
+fog,2550.7529,716.9899,2703.0,280.9294,486.9716,68.0,0.1429,0.2531,0.0266,6.4082,0.4112,6.3775,0.0252,0.0115,0.0246
+low_light,2656.5294,593.2061,2708.0,418.6588,644.6525,110.0,0.1721,0.2655,0.0443,5.6226,0.6503,5.4956,0.0252,0.0115,0.0246
+smoke,2780.8118,658.6792,2944.0,311.1412,526.7695,97.0,0.1351,0.2348,0.0303,7.4872,0.1723,7.4592,0.0252,0.0115,0.0246

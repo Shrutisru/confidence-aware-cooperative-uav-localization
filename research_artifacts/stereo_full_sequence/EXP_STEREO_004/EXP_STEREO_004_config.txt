@@ -1,0 +1,54 @@
+
+Experiment: EXP_STEREO_004
+Dataset: EuRoC MH_01_easy
+Frames: 3682
+
+Rectification:
+R0_correct, R1_correct
+P0_correct, P1_correct
+Maps generated using cv2.initUndistortRectifyMap
+
+ORB:
+Existing validated ORB configuration
+
+Matching:
+Bidirectional BFMatcher
+Lowe ratio threshold: 0.75
+Mutual consistency required
+
+Split:
+Spatial grid: 8 x 6
+Deterministic seed: 20261223
+Approximately 50/50 split
+
+Geometry:
+Subset A only for Fundamental matrix estimation
+RANSAC threshold: 1.0
+Held-out B epipolar threshold: 1.0
+
+Stereo SGBM:
+minDisparity left: 0
+minDisparity right: -128
+numDisparities: 128
+blockSize: 5
+P1: 200
+P2: 800
+disp12MaxDiff: 1
+uniquenessRatio: 10
+speckleWindowSize: 100
+speckleRange: 2
+preFilterCap: 31
+mode: STEREO_SGBM_MODE_SGBM_3WAY
+
+Depth:
+Z = focal * baseline / disparity
+Valid range: 0.2 to 30 metres
+LRC threshold: 2 pixels
+
+Validation:
+A-derived geometry applied to B
+Held-out sparse depth compared with dense SGBM depth
+
+Important limitation:
+Sparse and dense depth share the same stereo images and calibration.
+This is held-out internal consistency, not ground-truth depth accuracy.

@@ -1,0 +1,3617 @@
+WEEK 6 FUSION AND SCALE SOURCE SEARCH
+
+=====================================================================================
+CELL 26 | MATCHES: ['fuse(']
+=====================================================================================
+import json
+
+path = "/content/academic_research/week5.ipynb"
+
+with open(path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+source = "".join(nb["cells"][1]["source"]).splitlines()
+
+keywords = [
+    "def interpolate_gt",
+    "def umeyama_alignment",
+    "def fuse(",
+    "def evaluate_run",
+    "def fuse_rotations",
+    "def integrate"
+]
+
+for keyword in keywords:
+    print("\n" + "=" * 55)
+    print("SEARCH:", keyword)
+
+    matches = [
+        i for i, line in enumerate(source)
+        if keyword in line
+    ]
+
+    if matches:
+        for i in matches:
+            start = max(0, i - 2)
+            end = min(len(source), i + 8)
+
+            for j in range(start, end):
+                print(f"{j+1}: {source[j]}")
+    else:
+        print("Not found.")
+=====================================================================================
+CELL 28 | MATCHES: ['fuse_ratio']
+=====================================================================================
+# Prepare ground-truth arrays
+gt_time = gt_df[gt_time_col].to_numpy(dtype=np.float64)
+
+gt_position = np.column_stack([
+    gt_df[gt_x_col].to_numpy(dtype=np.float64),
+    gt_df[gt_y_col].to_numpy(dtype=np.float64),
+    gt_df[gt_z_col].to_numpy(dtype=np.float64)
+])
+
+gt_time, unique_idx = np.unique(gt_time, return_index=True)
+gt_position = gt_position[unique_idx]
+
+
+# Restore interpolation function
+def interpolate_gt(ts_ns):
+    return np.column_stack([
+        np.interp(
+            ts_ns.astype(np.float64),
+            gt_time,
+            gt_position[:, axis]
+        )
+        for axis in range(3)
+    ])
+
+
+# Restore original Umeyama function for reference
+def umeyama_alignment(source, target, with_scale=True):
+    source = np.asarray(source)
+    target = np.asarray(target)
+
+    n = source.shape[0]
+
+    mu_s = source.mean(axis=0)
+    mu_t = target.mean(axis=0)
+
+    sc = source - mu_s
+    tc = target - mu_t
+
+    U, D, Vt = np.linalg.svd((tc.T @ sc) / n)
+
+    S = np.eye(3)
+
+    if np.linalg.det(U @ Vt) < 0:
+        S[-1, -1] = -1
+
+    R = U @ S @ Vt
+
+    var = np.sum(sc ** 2) / n
+
+    scale = (
+        np.sum(D * np.diag(S)) / var
+        if with_scale and var > 1e-12
+        else 1.0
+    )
+
+    t = mu_t - scale * (R @ mu_s)
+
+    return scale * (R @ source.T).T + t, scale
+
+
+# Restore Week 5 fusion functions without running experiments
+with open("/content/academic_research/week5.ipynb", "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+week5_source = "".join(nb["cells"][1]["source"]).splitlines()
+
+exec("\n".join(week5_source[485:570]), globals())
+
+
+print("Ground truth restored:", gt_position.shape)
+print("Interpolation function:", callable(interpolate_gt))
+print("Umeyama function:", callable(umeyama_alignment))
+print("Fusion function:", callable(fuse))
+print("Rotation fusion:", callable(fuse_rotations))
+print("Ratio fusion:", callable(fuse_ratio))
+=====================================================================================
+CELL 32 | MATCHES: ['fuse(']
+=====================================================================================
+# Step 1: Reconstruct raw trajectories from cached Week 5 branches
+
+raw_runs = {}
+raw_confidences = {}
+
+for name, cond, lag in AGENT_SETUP:
+
+    run = fuse(
+        rgb_branches[cond],
+        thermal_branch,
+        "confidence"
+    )
+
+    assert len(run["positions"]) >= 10
+
+    conf = agent_confidence_series(
+        rgb_branches[cond],
+        thermal_branch,
+        run
+    )
+
+    raw_runs[name] = run
+    raw_confidences[name] = conf
+
+    print(
+        f"{name}: {len(run['positions'])} poses | "
+        f"Condition: {cond} | Lag: {lag}s"
+    )
+
+
+# Step 2: Create temporary agents to determine common time grid
+
+temporary_agents = []
+
+for name, cond, lag in AGENT_SETUP:
+
+    run = raw_runs[name]
+
+    temporary_agents.append(
+        Agent(
+            name,
+            cond,
+            run["timestamps"],
+            run["positions"],
+            raw_confidences[name],
+            lag
+        )
+    )
+
+
+grid_s = make_grid(temporary_agents)
+
+T = len(grid_s)
+calib_n = int(CALIB_FRAC * T)
+
+calib_mask = np.arange(T) < calib_n
+test_mask = ~calib_mask
+
+
+# Step 3: Align each UAV using ONLY the common calibration window
+
+agents = []
+
+alignment_records = {}
+
+for name, cond, lag in AGENT_SETUP:
+
+    run = raw_runs[name]
+
+    raw_ts = (
+        run["timestamps"].astype(np.float64) - T_REF
+    ) / 1e9
+
+    raw_positions = run["positions"]
+
+    # Corresponding local times during common calibration window
+    local_calib_times = grid_s[:calib_n] - lag
+
+    # Interpolate raw trajectory at calibration timestamps
+    calibration_positions = np.column_stack([
+        np.interp(
+            local_calib_times,
+            raw_ts,
+            raw_positions[:, axis]
+        )
+        for axis in range(3)
+    ])
+
+    # Ground truth is used ONLY for calibration
+    calibration_gt = interpolate_gt(
+        local_calib_times * 1e9 + T_REF
+    )
+
+    # Fit Sim(3) using calibration segment only
+    R, scale, translation = fit_sim3(
+        calibration_positions,
+        calibration_gt
+    )
+
+    # Apply fixed transformation to complete trajectory
+    aligned_positions = apply_sim3(
+        raw_positions,
+        R,
+        scale,
+        translation
+    )
+
+    alignment_records[name] = {
+        "rotation": R,
+        "scale": scale,
+        "translation": translation,
+        "calibration_points": calib_n
+    }
+
+    agents.append(
+        Agent(
+            name,
+            cond,
+            run["timestamps"],
+            aligned_positions,
+            raw_confidences[name],
+            lag
+        )
+    )
+
+    print(
+        f"{name}: alignment completed | "
+        f"Calibration points: {calib_n} | "
+        f"Scale: {scale:.5f}"
+    )
+
+
+# Step 4: Prepare common-grid states and evaluation masks
+
+states0 = {
+    a.name: a.local_states(grid_s)
+    for a in agents
+}
+
+truth0 = {
+    a.name: a.truth(grid_s)
+    for a in agents
+}
+
+print("\nALIGNMENT CORRECTION COMPLETED")
+print("Total time steps:", T)
+print("Calibration steps:", calib_n)
+print("Test steps:", int(test_mask.sum()))
+print("Calibration fraction:", CALIB_FRAC)
+print("Evaluation fraction:", 1 - CALIB_FRAC)
+=====================================================================================
+CELL 50 | MATCHES: ['fuse(']
+=====================================================================================
+# Identify missing global variables required by fuse()
+
+required_names = fuse.__code__.co_names
+
+missing_names = [
+    name for name in required_names
+    if name not in globals()
+    and name not in fuse.__builtins__
+]
+
+print("Variables referenced by fuse():")
+print(required_names)
+
+print("\nMissing variables:")
+print(missing_names)
+=====================================================================================
+CELL 51 | MATCHES: ['ratio_clip', 'RATIO_CLIP']
+=====================================================================================
+import json
+
+path = "/content/academic_research/week5.ipynb"
+
+with open(path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+source = "".join(nb["cells"][1]["source"]).splitlines()
+
+for i, line in enumerate(source):
+    if "RATIO_CLIP" in line or "T =" in line or "WEIGHT_POWER" in line:
+        print(f"Line {i+1}: {line}")
+=====================================================================================
+CELL 52 | MATCHES: ['fuse(', 'ratio_clip', 'RATIO_CLIP']
+=====================================================================================
+RATIO_CLIP = (0.2, 5.0)
+
+print("RATIO_CLIP restored:", RATIO_CLIP)
+
+# Inspect the original fuse() implementation
+for i in range(480, 555):
+    print(f"{i+1}: {source[i]}")
+=====================================================================================
+CELL 84 | MATCHES: ['fuse(']
+=====================================================================================
+# STEP 32 — Rebuild UAV Raw Trajectories Using Corrected Cache
+
+import numpy as np
+
+# Check required variables
+required = ["fuse", "AGENT_SETUP", "rgb_branches", "thermal_branch"]
+missing = [name for name in required if name not in globals()]
+
+if missing:
+    raise NameError(f"Missing required variables: {missing}")
+
+# Generate corrected raw trajectories
+corrected_raw_runs = {}
+
+print("BUILDING CORRECTED UAV TRAJECTORIES")
+print("=" * 65)
+
+for agent_name, condition, time_offset in AGENT_SETUP:
+
+    print(f"\nProcessing {agent_name} | Condition: {condition}")
+
+    run = fuse(
+        rgb_branches[condition],
+        thermal_branch,
+        "confidence"
+    )
+
+    corrected_raw_runs[agent_name] = run
+
+    positions = np.asarray(run["positions"], dtype=float)
+
+    finite_rows = np.isfinite(positions).all(axis=1)
+    valid_positions = positions[finite_rows]
+
+    print("Trajectory shape:", positions.shape)
+    print("Finite positions:", len(valid_positions))
+    print("Non-finite positions:", int((~finite_rows).sum()))
+
+    if len(valid_positions):
+        print(
+            "Position standard deviation:",
+            np.round(np.std(valid_positions, axis=0), 4)
+        )
+
+        print(
+            "Maximum position norm:",
+            round(float(np.max(np.linalg.norm(valid_positions, axis=1))), 4)
+        )
+
+print("\n" + "=" * 65)
+print("CORRECTED RAW TRAJECTORIES GENERATED")
+=====================================================================================
+CELL 87 | MATCHES: ['fuse_ratio']
+=====================================================================================
+# STEP 34 — Inspect Ratio Fusion Logic
+
+import dis
+import numpy as np
+
+print("=" * 65)
+print("FUSE_RATIO FUNCTION")
+print("=" * 65)
+
+print("Function:", fuse_ratio)
+print("Constants:", fuse_ratio.__code__.co_consts)
+
+dis.dis(fuse_ratio)
+
+print("\n" + "=" * 65)
+print("RGB + PSEUDO-THERMAL RATIO COMPARISON")
+print("=" * 65)
+
+for condition, branch in rgb_branches.items():
+
+    rgb_r = np.asarray(branch["ratio"], dtype=float)
+    th_r = np.asarray(thermal_branch["ratio"], dtype=float)
+
+    both = np.isfinite(rgb_r) & np.isfinite(th_r)
+    rgb_only = np.isfinite(rgb_r) & ~np.isfinite(th_r)
+    th_only = ~np.isfinite(rgb_r) & np.isfinite(th_r)
+
+    print(f"\n{condition.upper()}")
+    print("Both available:", int(both.sum()))
+    print("RGB only:", int(rgb_only.sum()))
+    print("Thermal only:", int(th_only.sum()))
+
+    if both.sum():
+        print(
+            "Median RGB ratio:",
+            round(float(np.median(rgb_r[both])), 4)
+        )
+        print(
+            "Median thermal ratio:",
+            round(float(np.median(th_r[both])), 4)
+        )
+
+print("\nDIAGNOSTIC COMPLETE")
+=====================================================================================
+CELL 102 | MATCHES: ['step_scale', 'fuse_ratio', 'fuse(', 'ratio_clip', 'RATIO_CLIP']
+=====================================================================================
+# Find scale-related functions in the original source
+
+keywords = [
+    "def fuse(",
+    "def fuse_ratio(",
+    "step_scale",
+    "ratio_clip",
+    "RATIO_CLIP",
+    "scale_ratio"
+]
+
+for keyword in keywords:
+    print(f"\n{'='*65}")
+    print("SEARCH:", keyword)
+    print("="*65)
+
+    matches = [
+        i for i, line in enumerate(source)
+        if keyword.lower() in line.lower()
+    ]
+
+    if not matches:
+        print("Not found")
+        continue
+
+    for idx in matches[:5]:
+        start = max(0, idx - 5)
+        end = min(len(source), idx + 18)
+
+        print(f"\nSource lines {start} to {end}:")
+        print("".join(source[start:end]))
+=====================================================================================
+CELL 105 | MATCHES: ['fuse(']
+=====================================================================================
+print("========== COMPLETE FUSION FUNCTION ==========")
+
+matches = [
+    i for i, line in enumerate(source)
+    if "def fuse(rgb, th, method" in line
+]
+
+if matches:
+    start = matches[0]
+    end = min(start + 90, len(source))
+
+    print("Source lines:", start, "to", end)
+    print("".join(source[start:end]))
+else:
+    print("Fusion function not found.")
+=====================================================================================
+CELL 145 | MATCHES: ['step_scale', 'ratio_clip', 'RATIO_CLIP']
+=====================================================================================
+import numpy as np
+
+print("=" * 75)
+print("CROSS-SEGMENT SCALE CARRY AUDIT")
+print("=" * 75)
+
+branches = [
+    "rgb_clean",
+    "rgb_fog",
+    "rgb_smoke",
+    "rgb_low_light",
+    "pseudo_thermal"
+]
+
+RATIO_CLIP = (0.2, 5.0)
+
+for name in branches:
+
+    data = new_cache[name]
+
+    valid = np.asarray(data["valid"], dtype=bool)
+    ratios = np.asarray(data["ratio"], dtype=float)
+
+    starts = np.where(
+        valid & ~np.r_[False, valid[:-1]]
+    )[0]
+
+    ends = np.where(
+        valid & ~np.r_[valid[1:], False]
+    )[0]
+
+    step_scale = 1.0
+    segment_info = []
+
+    for seg_no, (s, e) in enumerate(zip(starts, ends), 1):
+
+        incoming_scale = step_scale
+        updates = 0
+        missing = 0
+
+        for i in range(s, e + 1):
+
+            ratio = ratios[i]
+
+            if np.isfinite(ratio) and ratio > 0:
+                step_scale *= np.clip(
+                    ratio, RATIO_CLIP[0], RATIO_CLIP[1]
+                )
+                updates += 1
+            else:
+                missing += 1
+
+        segment_info.append({
+            "segment": seg_no,
+            "start": int(s),
+            "end": int(e),
+            "incoming": float(incoming_scale),
+            "outgoing": float(step_scale),
+            "updates": updates,
+            "missing": missing
+        })
+
+    print(f"\nBRANCH: {name}")
+    print("-" * 75)
+
+    print("Total segments:", len(segment_info))
+
+    print("\nFirst 10 segment transitions:")
+
+    for x in segment_info[:10]:
+
+        print(
+            f"Segment {x['segment']:3d} | "
+            f"Frames {x['start']}-{x['end']} | "
+            f"Incoming={x['incoming']:.4f} | "
+            f"Outgoing={x['outgoing']:.4f} | "
+            f"Updates={x['updates']} | "
+            f"Missing={x['missing']}"
+        )
+
+    incoming = np.array([
+        x["incoming"] for x in segment_info
+    ])
+
+    outgoing = np.array([
+        x["outgoing"] for x in segment_info
+    ])
+
+    print("\nScale carry statistics:")
+    print("First segment incoming scale:", incoming[0])
+    print("Last segment outgoing scale:", outgoing[-1])
+    print("Median incoming scale:", np.median(incoming))
+    print("Median outgoing scale:", np.median(outgoing))
+    print("Maximum incoming scale:", np.max(incoming))
+    print("Minimum incoming scale:", np.min(incoming))
+
+    print(
+        "Segments starting with scale outside [0.5, 2.0]:",
+        int(np.sum((incoming < 0.5) | (incoming > 2.0)))
+    )
+
+print("\n" + "=" * 75)
+print("CROSS-SEGMENT SCALE CARRY AUDIT COMPLETED")
+print("=" * 75)
+=====================================================================================
+CELL 153 | MATCHES: ['fuse_ratio', 'fuse(']
+=====================================================================================
+print("=" * 75)
+print("WEEK 5 FUSION PIPELINE SOURCE AUDIT")
+print("=" * 75)
+
+for target in ["def fuse(", "def fuse_ratio(", "def evaluate_run("]:
+
+    print(f"\n{'=' * 25} {target} {'=' * 25}")
+
+    found = False
+
+    for i, line in enumerate(source):
+
+        if target in line:
+            found = True
+
+            start = max(0, i - 2)
+            end = min(len(source), i + 100)
+
+            for j in range(start, end):
+                print(f"{j:4d}: {source[j]}")
+
+            break
+
+    if not found:
+        print("Function not found in source list.")
+
+print("\nSOURCE AUDIT COMPLETED")
+=====================================================================================
+CELL 157 | MATCHES: ['fuse(']
+=====================================================================================
+import numpy as np
+
+print("=" * 75)
+print("WEEK 5 — SMOOTHED TRAJECTORY RECONSTRUCTION")
+print("=" * 75)
+
+conditions = [
+    "rgb_clean",
+    "rgb_fog",
+    "rgb_smoke",
+    "rgb_low_light"
+]
+
+methods = [
+    "rgb_only",
+    "thermal_only",
+    "naive",
+    "confidence"
+]
+
+thermal_data = smoothed_cache["pseudo_thermal"]
+
+smoothed_runs = {}
+
+for condition in conditions:
+
+    rgb_data = smoothed_cache[condition]
+
+    print(f"\nCONDITION: {condition}")
+    print("-" * 60)
+
+    for method in methods:
+
+        run = fuse(
+            rgb_data,
+            thermal_data,
+            method
+        )
+
+        smoothed_runs[(condition, method)] = run
+
+        positions = run["positions"]
+
+        finite_positions = np.all(
+            np.isfinite(positions),
+            axis=1
+        )
+
+        path_length = np.sum(
+            np.linalg.norm(
+                np.diff(positions, axis=0),
+                axis=1
+            )
+        )
+
+        print(
+            f"{method:12s} | "
+            f"Trajectory points={len(positions):4d} | "
+            f"Coverage={run['coverage_pct']:6.2f}% | "
+            f"Finite={finite_positions.sum():4d} | "
+            f"Path length={path_length:.4f} m"
+        )
+
+print("\nSMOOTHED TRAJECTORY RECONSTRUCTION COMPLETED")
+print("Stored trajectories: smoothed_runs")
+=====================================================================================
+CELL 158 | MATCHES: ['log_scale', 'fuse_ratio', 'ratio_clip', 'RATIO_CLIP']
+=====================================================================================
+import numpy as np
+
+print("=" * 75)
+print("WEEK 5 — EXACT FUSION SCALE ACCUMULATION AUDIT")
+print("=" * 75)
+
+conditions = [
+    "rgb_clean",
+    "rgb_fog",
+    "rgb_smoke",
+    "rgb_low_light"
+]
+
+methods = [
+    "rgb_only",
+    "thermal_only",
+    "naive",
+    "confidence"
+]
+
+thermal_data = smoothed_cache["pseudo_thermal"]
+
+for condition in conditions:
+
+    rgb_data = smoothed_cache[condition]
+
+    print(f"\nCONDITION: {condition}")
+    print("=" * 70)
+
+    for method in methods:
+
+        log_scale = 0.0
+        scale_values = []
+
+        updated = 0
+        missing_ratio = 0
+        ratio_values = []
+
+        for i in range(1, len(cam_df)):
+
+            use_r = (
+                bool(rgb_data["valid"][i])
+                and method != "thermal_only"
+            )
+
+            use_t = (
+                bool(thermal_data["valid"][i])
+                and method != "rgb_only"
+            )
+
+            if not (use_r or use_t):
+                continue
+
+            if use_r and use_t:
+
+                if method == "naive":
+                    w_r = w_t = 0.5
+                else:
+                    c_r = max(
+                        float(np.nan_to_num(
+                            rgb_data["conf"][i], nan=0.5
+                        )), 1e-3
+                    )
+
+                    c_t = max(
+                        float(np.nan_to_num(
+                            thermal_data["conf"][i], nan=0.5
+                        )), 1e-3
+                    )
+
+                    w_r, w_t = c_r ** WEIGHT_POWER, c_t ** WEIGHT_POWER
+
+                    total = w_r + w_t
+                    w_r, w_t = w_r / total, w_t / total
+
+            elif use_r:
+                w_r, w_t = 1.0, 0.0
+
+            else:
+                w_r, w_t = 0.0, 1.0
+
+            r_rgb = (
+                rgb_data["ratio"][i] if use_r else np.nan
+            )
+
+            r_th = (
+                thermal_data["ratio"][i] if use_t else np.nan
+            )
+
+            ratio = fuse_ratio(r_rgb, r_th, w_r, w_t)
+
+            if not np.isfinite(ratio) or ratio <= 0:
+                missing_ratio += 1
+                continue
+
+            if np.isnan(r_rgb) and np.isnan(r_th):
+                missing_ratio += 1
+                continue
+
+            ratio = float(np.clip(
+                ratio, RATIO_CLIP[0], RATIO_CLIP[1]
+            ))
+
+            log_scale += np.log(ratio)
+
+            ratio_values.append(ratio)
+            scale_values.append(log_scale)
+
+            updated += 1
+
+        scales = np.exp(np.clip(
+            np.asarray(scale_values),
+            -700, 700
+        ))
+
+        print(f"\n{method}")
+        print("-" * 50)
+        print("Scale updates:", updated)
+        print("Missing ratio updates:", missing_ratio)
+
+        if updated:
+
+            print(
+                "Ratio median:",
+                f"{np.median(ratio_values):.6f}"
+            )
+
+            print(
+                "Mean log ratio:",
+                f"{np.mean(np.log(ratio_values)):.6f}"
+            )
+
+            print(
+                "Final log scale:",
+                f"{log_scale:.6f}"
+            )
+
+            print(
+                "Final cumulative scale:",
+                f"{np.exp(np.clip(log_scale, -700, 700)):.6e}"
+            )
+
+            print(
+                "Minimum cumulative scale:",
+                f"{np.min(scales):.6e}"
+            )
+
+            print(
+                "Maximum cumulative scale:",
+                f"{np.max(scales):.6e}"
+            )
+
+print("\nSCALE ACCUMULATION AUDIT COMPLETED")
+=====================================================================================
+CELL 169 | MATCHES: ['ratio_valid']
+=====================================================================================
+import numpy as np
+
+print("=" * 75)
+print("SEGMENT-AWARE SCALE PROPAGATION AUDIT")
+print("=" * 75)
+
+branches = [
+    "rgb_clean",
+    "rgb_fog",
+    "rgb_smoke",
+    "rgb_low_light",
+    "pseudo_thermal"
+]
+
+for name in branches:
+
+    data = smoothed_cache[name]
+
+    ratios = np.asarray(data["ratio"], dtype=float)
+    valid = np.asarray(data["valid"], dtype=bool)
+
+    ratio_valid = (
+        valid
+        & np.isfinite(ratios)
+        & (ratios > 0)
+    )
+
+    scale = 1.0
+    scales = np.ones(len(ratios))
+
+    previous_valid_index = None
+
+    updates = 0
+    skipped_segment_starts = 0
+    gap_count = 0
+
+    for i in range(len(ratios)):
+
+        if not ratio_valid[i]:
+            continue
+
+        if previous_valid_index is None:
+            skipped_segment_starts += 1
+
+        elif i - previous_valid_index > 1:
+            gap_count += 1
+            skipped_segment_starts += 1
+
+        else:
+            scale *= ratios[i]
+            updates += 1
+
+        scales[i] = scale
+        previous_valid_index = i
+
+    finite_scales = scales[ratio_valid]
+
+    print(f"\nBRANCH: {name}")
+    print("-" * 60)
+
+    print("Valid ratio measurements:", int(ratio_valid.sum()))
+    print("Scale updates:", updates)
+    print("Skipped segment starts:", skipped_segment_starts)
+    print("Tracking gaps:", gap_count)
+
+    if len(finite_scales):
+
+        print("Final scale:", round(float(scale), 6))
+        print("Minimum scale:", round(float(np.min(finite_scales)), 6))
+        print("Maximum scale:", round(float(np.max(finite_scales)), 6))
+        print(
+            "Median scale:",
+            round(float(np.median(finite_scales)), 6)
+        )
+
+        print(
+            "Scale range:",
+            round(
+                float(np.max(finite_scales) / np.min(finite_scales)),
+                4
+            )
+        )
+
+print("\nSEGMENT-AWARE SCALE AUDIT COMPLETED")
+=====================================================================================
+CELL 170 | MATCHES: ['ratio_valid']
+=====================================================================================
+import numpy as np
+
+print("=" * 75)
+print("INDEPENDENT SEGMENT SCALE DRIFT AUDIT")
+print("=" * 75)
+
+branches = [
+    "rgb_clean",
+    "rgb_fog",
+    "rgb_smoke",
+    "rgb_low_light",
+    "pseudo_thermal"
+]
+
+for name in branches:
+
+    data = smoothed_cache[name]
+
+    ratios = np.asarray(data["ratio"], dtype=float)
+    valid = np.asarray(data["valid"], dtype=bool)
+
+    ratio_valid = (
+        valid
+        & np.isfinite(ratios)
+        & (ratios > 0)
+    )
+
+    indices = np.where(ratio_valid)[0]
+
+    if len(indices) == 0:
+        continue
+
+    # Identify continuous segments
+    split_points = np.where(np.diff(indices) > 1)[0] + 1
+    segments = np.split(indices, split_points)
+
+    segment_lengths = []
+    segment_final_scales = []
+    segment_scale_ranges = []
+
+    for segment in segments:
+
+        if len(segment) < 2:
+            continue
+
+        local_scale = 1.0
+        local_scales = [local_scale]
+
+        # Skip the first ratio of each segment
+        for idx in segment[1:]:
+
+            local_scale *= ratios[idx]
+            local_scales.append(local_scale)
+
+        segment_lengths.append(len(segment))
+        segment_final_scales.append(local_scale)
+
+        segment_scale_ranges.append(
+            max(local_scales) / min(local_scales)
+        )
+
+    print(f"\nBRANCH: {name}")
+    print("-" * 60)
+
+    print("Total continuous segments:", len(segments))
+    print("Segments with at least 2 ratios:", len(segment_lengths))
+
+    if segment_lengths:
+
+        print(
+            "Median segment length:",
+            round(float(np.median(segment_lengths)), 2)
+        )
+
+        print(
+            "Median final local scale:",
+            round(float(np.median(segment_final_scales)), 6)
+        )
+
+        print(
+            "Mean final local scale:",
+            round(float(np.mean(segment_final_scales)), 6)
+        )
+
+        print(
+            "Median within-segment scale range:",
+            round(float(np.median(segment_scale_ranges)), 4)
+        )
+
+        print(
+            "Maximum within-segment scale range:",
+            round(float(np.max(segment_scale_ranges)), 4)
+        )
+
+print("\nINDEPENDENT SEGMENT AUDIT COMPLETED")
+=====================================================================================
+CELL 171 | MATCHES: ['ratio_valid']
+=====================================================================================
+import numpy as np
+
+print("=" * 75)
+print("SEGMENT LENGTH VS SCALE ERROR AUDIT")
+print("=" * 75)
+
+branches = [
+    "rgb_clean",
+    "rgb_fog",
+    "rgb_smoke",
+    "rgb_low_light",
+    "pseudo_thermal"
+]
+
+for name in branches:
+
+    data = smoothed_cache[name]
+
+    ratios = np.asarray(data["ratio"], dtype=float)
+    valid = np.asarray(data["valid"], dtype=bool)
+
+    ratio_valid = (
+        valid
+        & np.isfinite(ratios)
+        & (ratios > 0)
+    )
+
+    indices = np.where(ratio_valid)[0]
+
+    split_points = np.where(np.diff(indices) > 1)[0] + 1
+    segments = np.split(indices, split_points)
+
+    errors = []
+    lengths = []
+
+    for segment in segments:
+
+        if len(segment) < 2:
+            continue
+
+        # Estimated cumulative ratio
+        estimated = np.prod(ratios[segment[1:]])
+
+        # Corresponding ground-truth displacement steps
+        gt_segment = gt_steps[segment - 1]
+
+        if (
+            len(gt_segment) < 2
+            or not np.all(np.isfinite(gt_segment))
+            or np.any(gt_segment <= 0)
+        ):
+            continue
+
+        expected = gt_segment[-1] / gt_segment[0]
+
+        if estimated <= 0 or expected <= 0:
+            continue
+
+        error = abs(np.log(estimated / expected))
+
+        errors.append(error)
+        lengths.append(len(segment))
+
+    errors = np.asarray(errors)
+    lengths = np.asarray(lengths)
+
+    print(f"\nBRANCH: {name}")
+    print("-" * 60)
+    print("Evaluated segments:", len(errors))
+
+    if len(errors) == 0:
+        continue
+
+    groups = {
+        "Short (2-3)": (lengths >= 2) & (lengths <= 3),
+        "Medium (4-7)": (lengths >= 4) & (lengths <= 7),
+        "Long (8+)": lengths >= 8
+    }
+
+    for label, mask in groups.items():
+
+        if mask.sum() == 0:
+            print(f"{label}: No segments")
+            continue
+
+        print(
+            f"{label:15s} | "
+            f"N={mask.sum():3d} | "
+            f"Median error={np.median(errors[mask]):.5f} | "
+            f"Mean error={np.mean(errors[mask]):.5f}"
+        )
+
+print("\nSEGMENT LENGTH VS SCALE ERROR COMPLETED")
+=====================================================================================
+CELL 178 | MATCHES: ['fuse_ratio', 'fuse(', 'ratio_clip', 'RATIO_CLIP']
+=====================================================================================
+import inspect
+import numpy as np
+
+print("=" * 75)
+print("WEEK 6 — FUSION IMPLEMENTATION AUDIT")
+print("=" * 75)
+
+# 1. Fusion function source
+print("\n--- fuse() SOURCE ---")
+
+try:
+    print(inspect.getsource(fuse))
+except Exception as e:
+    print("Source unavailable:", e)
+
+
+# 2. Ratio fusion source
+print("\n--- fuse_ratio() SOURCE ---")
+
+try:
+    print(inspect.getsource(fuse_ratio))
+except Exception as e:
+    print("Source unavailable:", e)
+
+
+# 3. Scale-related constants
+print("\n--- SCALE CONFIGURATION ---")
+
+scale_names = [
+    "RATIO_CLIP",
+    "WEIGHT_POWER",
+    "MIN_COMMON_PTS_FOR_SCALE",
+    "CALIB_FRAC"
+]
+
+for name in scale_names:
+
+    if name in globals():
+        print(f"{name} =", globals()[name])
+    else:
+        print(f"{name}: NOT FOUND")
+
+
+# 4. Check branch ratio distributions
+print("\n--- BRANCH RATIO DISTRIBUTIONS ---")
+
+for condition in ["clean", "fog", "smoke", "low_light"]:
+
+    branch = rgb_branches[condition]
+
+    ratios = np.asarray(branch["ratio"], dtype=float)
+    valid = np.asarray(branch["valid"], dtype=bool)
+
+    mask = valid & np.isfinite(ratios) & (ratios > 0)
+    r = ratios[mask]
+
+    print(f"\n{condition.upper()}")
+    print("Valid ratios:", len(r))
+
+    if len(r):
+        print(
+            "Quantiles:",
+            np.round(np.percentile(r, [1, 5, 25, 50, 75, 95, 99]), 5)
+        )
+
+
+print("\nFUSION AUDIT COMPLETED")
+=====================================================================================
+CELL 179 | MATCHES: ['fuse_ratio', 'fuse(']
+=====================================================================================
+print("=" * 75)
+print("RECOVERING ORIGINAL FUSION SOURCE")
+print("=" * 75)
+
+for function_name in ["def fuse(", "def fuse_ratio(", "def fuse_rotations("]:
+
+    print(f"\n\nSEARCHING: {function_name}")
+    print("-" * 70)
+
+    matches = [
+        i for i, line in enumerate(source)
+        if function_name in line
+    ]
+
+    if not matches:
+        print("Function not found in source.")
+        continue
+
+    for start in matches:
+
+        end = start + 1
+
+        while end < len(source):
+
+            line = source[end]
+
+            if line.startswith("def ") or line.startswith("class "):
+                break
+
+            end += 1
+
+        print(f"\nSource lines {start} to {end - 1}:\n")
+
+        print("\n".join(source[start:end]))
+
+
+print("\nSOURCE RECOVERY COMPLETED")
+=====================================================================================
+CELL 180 | MATCHES: ['step_scale', 'fuse_ratio', 'fuse(', 'ratio_clip', 'RATIO_CLIP', 'n_missing_ratio']
+=====================================================================================
+import numpy as np
+
+def fuse_segment_aware(rgb, th, method, power=None):
+
+    power = WEIGHT_POWER if power is None else power
+
+    n = len(cam_df)
+    ts_all = cam_df[cam_time_col].to_numpy(dtype=np.int64)
+
+    R_wc = np.eye(3)
+    t_wc = np.zeros((3, 1))
+
+    positions = [t_wc.reshape(3)]
+    rotations = [R_wc.copy()]
+    timestamps = [int(ts_all[0])]
+
+    step_scale = 1.0
+    previous_ratio_index = None
+
+    n_both = n_single = 0
+    n_scale_updates = 0
+    n_skipped_gap = 0
+    n_missing_ratio = 0
+
+    for i in range(1, n):
+
+        use_r = bool(rgb["valid"][i]) and method != "thermal_only"
+        use_t = bool(th["valid"][i]) and method != "rgb_only"
+
+        if not (use_r or use_t):
+            continue
+
+        if use_r and use_t:
+
+            if method == "naive":
+                w_r = w_t = 0.5
+
+            else:
+                c_r = max(
+                    float(np.nan_to_num(rgb["conf"][i], nan=0.5)),
+                    1e-3
+                )
+                c_t = max(
+                    float(np.nan_to_num(th["conf"][i], nan=0.5)),
+                    1e-3
+                )
+
+                w_r = c_r ** power
+                w_t = c_t ** power
+
+                total = w_r + w_t
+                w_r, w_t = w_r / total, w_t / total
+
+            n_both += 1
+
+            R_rel = fuse_rotations(
+                rgb["R"][i],
+                th["R"][i],
+                w_t
+            )
+
+            d = (
+                w_r * rgb["t"][i]
+                + w_t * th["t"][i]
+            )
+
+            if (
+                np.dot(rgb["t"][i], th["t"][i]) < 0
+                or np.linalg.norm(d) < 1e-6
+            ):
+                d = (
+                    rgb["t"][i]
+                    if w_r >= w_t
+                    else th["t"][i]
+                )
+
+            t_dir = d / np.linalg.norm(d)
+
+        elif use_r:
+
+            w_r, w_t = 1.0, 0.0
+            R_rel = rgb["R"][i]
+            t_dir = rgb["t"][i]
+            n_single += 1
+
+        else:
+
+            w_r, w_t = 0.0, 1.0
+            R_rel = th["R"][i]
+            t_dir = th["t"][i]
+            n_single += 1
+
+        # Check actual ratio availability
+        r_rgb = (
+            float(rgb["ratio"][i])
+            if use_r else np.nan
+        )
+
+        r_th = (
+            float(th["ratio"][i])
+            if use_t else np.nan
+        )
+
+        valid_rgb_ratio = np.isfinite(r_rgb) and r_rgb > 0
+        valid_th_ratio = np.isfinite(r_th) and r_th > 0
+
+        has_ratio = valid_rgb_ratio or valid_th_ratio
+
+        if has_ratio:
+
+            ratio = fuse_ratio(
+                r_rgb,
+                r_th,
+                w_r,
+                w_t
+            )
+
+            if previous_ratio_index is None:
+
+                # First ratio establishes the segment.
+                n_skipped_gap += 1
+
+            elif i - previous_ratio_index == 1:
+
+                # Update only for consecutive ratio measurements.
+                step_scale *= float(
+                    np.clip(
+                        ratio,
+                        RATIO_CLIP[0],
+                        RATIO_CLIP[1]
+                    )
+                )
+
+                n_scale_updates += 1
+
+            else:
+
+                # New segment: skip first ratio after the gap.
+                n_skipped_gap += 1
+
+            previous_ratio_index = i
+
+        else:
+            n_missing_ratio += 1
+
+        R_wc = R_wc @ R_rel.T
+
+        t_wc = (
+            t_wc
+            - R_wc @ (t_dir * step_scale).reshape(3, 1)
+        )
+
+        positions.append(t_wc.reshape(3))
+        rotations.append(R_wc.copy())
+        timestamps.append(int(ts_all[i]))
+
+    return {
+        "method": method,
+        "positions": np.asarray(positions, dtype=np.float64),
+        "rotations": np.asarray(rotations, dtype=np.float64),
+        "timestamps": np.asarray(timestamps, dtype=np.int64),
+        "scale_updates": n_scale_updates,
+        "skipped_segment_starts": n_skipped_gap,
+        "missing_ratios": n_missing_ratio,
+        "coverage_pct": (
+            100.0 * (len(positions) - 1) / (n - 1)
+        )
+    }
+
+
+print("Segment-aware fusion function created.")
+print("Original fuse() remains unchanged.")
+=====================================================================================
+CELL 181 | MATCHES: ['fuse(']
+=====================================================================================
+import numpy as np
+
+print("=" * 75)
+print("ORIGINAL vs SEGMENT-AWARE FUSION")
+print("=" * 75)
+
+segment_aware_runs = {}
+original_runs = {}
+
+for name, condition, lag in AGENT_SETUP:
+
+    rgb = rgb_branches[condition]
+
+    # Original fusion
+    original = fuse(
+        rgb,
+        thermal_branch,
+        "confidence"
+    )
+
+    # Segment-aware fusion
+    corrected = fuse_segment_aware(
+        rgb,
+        thermal_branch,
+        "confidence"
+    )
+
+    original_runs[name] = original
+    segment_aware_runs[name] = corrected
+
+    def trajectory_stats(run):
+
+        positions = run["positions"]
+
+        steps = np.linalg.norm(
+            np.diff(positions, axis=0),
+            axis=1
+        )
+
+        return {
+            "path_length": float(np.sum(steps)),
+            "median_step": float(np.median(steps)),
+            "mean_step": float(np.mean(steps)),
+            "max_step": float(np.max(steps)),
+            "p99_step": float(np.percentile(steps, 99)),
+            "points": len(positions)
+        }
+
+    old_stats = trajectory_stats(original)
+    new_stats = trajectory_stats(corrected)
+
+    print(f"\n{name} ({condition.upper()})")
+    print("-" * 65)
+
+    for metric in old_stats:
+
+        old_value = old_stats[metric]
+        new_value = new_stats[metric]
+
+        print(
+            f"{metric:15s} | "
+            f"Original: {old_value:14.6f} | "
+            f"Segment-aware: {new_value:14.6f}"
+        )
+
+    print(
+        "Scale updates:",
+        corrected["scale_updates"],
+        "| Skipped segment starts:",
+        corrected["skipped_segment_starts"],
+        "| Missing ratios:",
+        corrected["missing_ratios"]
+    )
+
+print("\nTRAJECTORY COMPARISON COMPLETED")
+=====================================================================================
+CELL 189 | MATCHES: ['step_scale', 'fuse_ratio', 'ratio_clip', 'RATIO_CLIP']
+=====================================================================================
+import numpy as np
+
+def fuse_observed_scale_only(rgb, th, method, power=None):
+
+    power = WEIGHT_POWER if power is None else power
+    n = len(cam_df)
+    ts_all = cam_df[cam_time_col].to_numpy(dtype=np.int64)
+
+    R_wc = np.eye(3)
+    t_wc = np.zeros((3, 1))
+
+    positions = [t_wc.reshape(3)]
+    rotations = [R_wc.copy()]
+    timestamps = [int(ts_all[0])]
+
+    step_scale = 1.0
+    previous_ratio_index = None
+
+    n_both = n_single = 0
+    n_integrated = 0
+    n_skipped = 0
+    n_segment_starts = 0
+
+    for i in range(1, n):
+
+        use_r = bool(rgb["valid"][i]) and method != "thermal_only"
+        use_t = bool(th["valid"][i]) and method != "rgb_only"
+
+        if not (use_r or use_t):
+            continue
+
+        if use_r and use_t:
+
+            if method == "naive":
+                w_r = w_t = 0.5
+            else:
+                c_r = max(float(np.nan_to_num(rgb["conf"][i], nan=0.5)), 1e-3)
+                c_t = max(float(np.nan_to_num(th["conf"][i], nan=0.5)), 1e-3)
+
+                w_r, w_t = c_r ** power, c_t ** power
+                total = w_r + w_t
+                w_r, w_t = w_r / total, w_t / total
+
+            n_both += 1
+
+            R_rel = fuse_rotations(rgb["R"][i], th["R"][i], w_t)
+            d = w_r * rgb["t"][i] + w_t * th["t"][i]
+
+            if np.dot(rgb["t"][i], th["t"][i]) < 0 or np.linalg.norm(d) < 1e-6:
+                d = rgb["t"][i] if w_r >= w_t else th["t"][i]
+
+            t_dir = d / np.linalg.norm(d)
+
+        elif use_r:
+            w_r, w_t = 1.0, 0.0
+            R_rel, t_dir = rgb["R"][i], rgb["t"][i]
+            n_single += 1
+
+        else:
+            w_r, w_t = 0.0, 1.0
+            R_rel, t_dir = th["R"][i], th["t"][i]
+            n_single += 1
+
+        r_rgb = float(rgb["ratio"][i]) if use_r else np.nan
+        r_th = float(th["ratio"][i]) if use_t else np.nan
+
+        valid_rgb = np.isfinite(r_rgb) and r_rgb > 0
+        valid_th = np.isfinite(r_th) and r_th > 0
+        has_ratio = valid_rgb or valid_th
+
+        if not has_ratio:
+            n_skipped += 1
+            continue
+
+        ratio = fuse_ratio(r_rgb, r_th, w_r, w_t)
+
+        # Start a new local scale segment after a gap.
+        if previous_ratio_index is None or i - previous_ratio_index != 1:
+            step_scale = 1.0
+            n_segment_starts += 1
+        else:
+            step_scale *= float(np.clip(
+                ratio, RATIO_CLIP[0], RATIO_CLIP[1]
+            ))
+
+        previous_ratio_index = i
+
+        R_wc = R_wc @ R_rel.T
+        t_wc = t_wc - R_wc @ (t_dir * step_scale).reshape(3, 1)
+
+        positions.append(t_wc.reshape(3))
+        rotations.append(R_wc.copy())
+        timestamps.append(int(ts_all[i]))
+
+        n_integrated += 1
+
+    return {
+        "method": method,
+        "positions": np.asarray(positions, dtype=np.float64),
+        "rotations": np.asarray(rotations, dtype=np.float64),
+        "timestamps": np.asarray(timestamps, dtype=np.int64),
+        "integrated_updates": n_integrated,
+        "skipped_updates": n_skipped,
+        "segment_starts": n_segment_starts,
+        "coverage_pct": 100.0 * n_integrated / (n - 1)
+    }
+
+
+print("Conservative diagnostic fusion created.")
+print("Original fusion functions remain unchanged.")
+=====================================================================================
+CELL 194 | MATCHES: ['step_scale', 'fuse_ratio', 'ratio_clip', 'RATIO_CLIP']
+=====================================================================================
+import numpy as np
+
+def fuse_anchored_ratio_propagation(
+    rgb, th, method="confidence", power=None, calib_frac=0.25
+):
+    power = WEIGHT_POWER if power is None else power
+
+    n = len(cam_df)
+    ts_all = cam_df[cam_time_col].to_numpy(dtype=np.int64)
+    calib_end = int(calib_frac * n)
+
+    gt_positions = interpolate_gt(ts_all.astype(np.float64))
+
+    # Step 1: Estimate metric scale using calibration GT only.
+    calibration_scales = []
+
+    for i in range(1, calib_end):
+
+        use_r = bool(rgb["valid"][i])
+        use_t = bool(th["valid"][i])
+
+        if method == "rgb_only":
+            use_t = False
+        elif method == "thermal_only":
+            use_r = False
+
+        if not (use_r or use_t):
+            continue
+
+        gt_step = np.linalg.norm(
+            gt_positions[i] - gt_positions[i - 1]
+        )
+
+        if np.isfinite(gt_step) and gt_step > 1e-6:
+            calibration_scales.append(gt_step)
+
+    if len(calibration_scales) < 10:
+        raise ValueError("Insufficient calibration samples.")
+
+    step_scale = float(np.median(calibration_scales))
+
+    # Step 2: Initialize trajectory.
+    R_wc = np.eye(3)
+    t_wc = np.zeros((3, 1))
+
+    positions = [t_wc.reshape(3)]
+    rotations = [R_wc.copy()]
+    timestamps = [int(ts_all[0])]
+    frame_indices = [0]
+
+    previous_ratio_index = None
+    n_ratio_updates = 0
+    n_missing = 0
+    n_gap_starts = 0
+
+    # Step 3: Propagate scale using valid consecutive ratios.
+    for i in range(1, n):
+
+        use_r = bool(rgb["valid"][i]) and method != "thermal_only"
+        use_t = bool(th["valid"][i]) and method != "rgb_only"
+
+        if not (use_r or use_t):
+            continue
+
+        if use_r and use_t:
+
+            if method == "naive":
+                w_r = w_t = 0.5
+            else:
+                c_r = max(float(np.nan_to_num(rgb["conf"][i], nan=0.5)), 1e-3)
+                c_t = max(float(np.nan_to_num(th["conf"][i], nan=0.5)), 1e-3)
+
+                w_r, w_t = c_r ** power, c_t ** power
+                total = w_r + w_t
+                w_r, w_t = w_r / total, w_t / total
+
+            R_rel = fuse_rotations(rgb["R"][i], th["R"][i], w_t)
+
+            d = w_r * rgb["t"][i] + w_t * th["t"][i]
+
+            if np.dot(rgb["t"][i], th["t"][i]) < 0 or np.linalg.norm(d) < 1e-6:
+                d = rgb["t"][i] if w_r >= w_t else th["t"][i]
+
+            t_dir = d / np.linalg.norm(d)
+
+        elif use_r:
+            R_rel = rgb["R"][i]
+            t_dir = rgb["t"][i] / np.linalg.norm(rgb["t"][i])
+
+        else:
+            R_rel = th["R"][i]
+            t_dir = th["t"][i] / np.linalg.norm(th["t"][i])
+
+        r_rgb = float(rgb["ratio"][i]) if use_r else np.nan
+        r_th = float(th["ratio"][i]) if use_t else np.nan
+
+        valid_rgb = np.isfinite(r_rgb) and r_rgb > 0
+        valid_th = np.isfinite(r_th) and r_th > 0
+
+        if not (valid_rgb or valid_th):
+            n_missing += 1
+            continue
+
+        ratio = fuse_ratio(r_rgb, r_th, w_r, w_t)
+
+        if previous_ratio_index is None or i - previous_ratio_index != 1:
+            n_gap_starts += 1
+            previous_ratio_index = i
+            continue
+
+        step_scale *= float(np.clip(
+            ratio, RATIO_CLIP[0], RATIO_CLIP[1]
+        ))
+
+        previous_ratio_index = i
+        n_ratio_updates += 1
+
+        R_wc = R_wc @ R_rel.T
+        t_wc = t_wc - R_wc @ (t_dir * step_scale).reshape(3, 1)
+
+        positions.append(t_wc.reshape(3))
+        rotations.append(R_wc.copy())
+        timestamps.append(int(ts_all[i]))
+        frame_indices.append(i)
+
+    return {
+        "positions": np.asarray(positions),
+        "rotations": np.asarray(rotations),
+        "timestamps": np.asarray(timestamps, dtype=np.int64),
+        "frame_indices": np.asarray(frame_indices, dtype=int),
+        "initial_scale": float(np.median(calibration_scales)),
+        "calibration_samples": len(calibration_scales),
+        "ratio_updates": n_ratio_updates,
+        "missing_ratios": n_missing,
+        "gap_starts": n_gap_starts
+    }
+
+
+print("Calibration-anchored ratio propagation function created.")
+print("Original fusion functions remain unchanged.")
+=====================================================================================
+CELL 195 | MATCHES: ['step_scale', 'fuse_ratio', 'ratio_clip', 'RATIO_CLIP']
+=====================================================================================
+def fuse_anchored_ratio_propagation(
+    rgb, th, method="confidence", power=None, calib_frac=0.25
+):
+    power = WEIGHT_POWER if power is None else power
+
+    n = len(cam_df)
+    ts_all = cam_df[cam_time_col].to_numpy(dtype=np.int64)
+    calib_end = int(calib_frac * n)
+
+    gt_positions = interpolate_gt(ts_all.astype(np.float64))
+
+    # Calibration-only metric scale anchor
+    calibration_scales = []
+
+    for i in range(1, calib_end):
+        use_r = bool(rgb["valid"][i]) and method != "thermal_only"
+        use_t = bool(th["valid"][i]) and method != "rgb_only"
+
+        if not (use_r or use_t):
+            continue
+
+        gt_step = np.linalg.norm(
+            gt_positions[i] - gt_positions[i - 1]
+        )
+
+        if np.isfinite(gt_step) and gt_step > 1e-6:
+            calibration_scales.append(gt_step)
+
+    if len(calibration_scales) < 10:
+        raise ValueError("Insufficient calibration samples.")
+
+    initial_scale = float(np.median(calibration_scales))
+    step_scale = initial_scale
+
+    R_wc = np.eye(3)
+    t_wc = np.zeros((3, 1))
+
+    positions = [t_wc.reshape(3)]
+    rotations = [R_wc.copy()]
+    timestamps = [int(ts_all[0])]
+    frame_indices = [0]
+
+    previous_ratio_index = None
+    n_ratio_updates = 0
+    n_missing = 0
+    n_gap_starts = 0
+    n_rotation_updates = 0
+
+    for i in range(1, n):
+
+        use_r = bool(rgb["valid"][i]) and method != "thermal_only"
+        use_t = bool(th["valid"][i]) and method != "rgb_only"
+
+        if not (use_r or use_t):
+            continue
+
+        if use_r and use_t:
+
+            if method == "naive":
+                w_r = w_t = 0.5
+            else:
+                c_r = max(float(np.nan_to_num(rgb["conf"][i], nan=0.5)), 1e-3)
+                c_t = max(float(np.nan_to_num(th["conf"][i], nan=0.5)), 1e-3)
+
+                w_r, w_t = c_r ** power, c_t ** power
+                total = w_r + w_t
+                w_r, w_t = w_r / total, w_t / total
+
+            R_rel = fuse_rotations(rgb["R"][i], th["R"][i], w_t)
+
+            d = w_r * rgb["t"][i] + w_t * th["t"][i]
+
+            if np.dot(rgb["t"][i], th["t"][i]) < 0 or np.linalg.norm(d) < 1e-6:
+                d = rgb["t"][i] if w_r >= w_t else th["t"][i]
+
+            t_dir = d / np.linalg.norm(d)
+
+        elif use_r:
+            R_rel = rgb["R"][i]
+            t_dir = rgb["t"][i] / np.linalg.norm(rgb["t"][i])
+
+        else:
+            R_rel = th["R"][i]
+            t_dir = th["t"][i] / np.linalg.norm(th["t"][i])
+
+        # Always update orientation for every valid pose.
+        R_wc = R_wc @ R_rel.T
+        n_rotation_updates += 1
+
+        r_rgb = float(rgb["ratio"][i]) if use_r else np.nan
+        r_th = float(th["ratio"][i]) if use_t else np.nan
+
+        valid_rgb = np.isfinite(r_rgb) and r_rgb > 0
+        valid_th = np.isfinite(r_th) and r_th > 0
+
+        if not (valid_rgb or valid_th):
+            n_missing += 1
+            previous_ratio_index = None
+            continue
+
+        ratio = fuse_ratio(r_rgb, r_th, w_r, w_t)
+
+        # First ratio after a gap is not used.
+        if previous_ratio_index is None or i - previous_ratio_index != 1:
+            n_gap_starts += 1
+            previous_ratio_index = i
+            continue
+
+        step_scale *= float(np.clip(
+            ratio, RATIO_CLIP[0], RATIO_CLIP[1]
+        ))
+
+        previous_ratio_index = i
+        n_ratio_updates += 1
+
+        t_wc = t_wc - R_wc @ (t_dir * step_scale).reshape(3, 1)
+
+        positions.append(t_wc.reshape(3))
+        rotations.append(R_wc.copy())
+        timestamps.append(int(ts_all[i]))
+        frame_indices.append(i)
+
+    return {
+        "positions": np.asarray(positions),
+        "rotations": np.asarray(rotations),
+        "timestamps": np.asarray(timestamps, dtype=np.int64),
+        "frame_indices": np.asarray(frame_indices, dtype=int),
+        "initial_scale": initial_scale,
+        "calibration_samples": len(calibration_scales),
+        "ratio_updates": n_ratio_updates,
+        "missing_ratios": n_missing,
+        "gap_starts": n_gap_starts,
+        "rotation_updates": n_rotation_updates
+    }
+
+
+print("Corrected calibration-anchored ratio propagation installed.")
+print("Rotation updates are now independent of translation updates.")
+=====================================================================================
+CELL 206 | MATCHES: ['fuse_ratio']
+=====================================================================================
+import inspect
+
+print("=" * 75)
+print("TRIANGULATION FUNCTION INSPECTION")
+print("=" * 75)
+
+functions_to_inspect = [
+    "triangulate_checked",
+    "estimate_pair_checked",
+    "fuse_ratio"
+]
+
+for name in functions_to_inspect:
+    fn = globals().get(name)
+
+    print(f"\n{'=' * 75}")
+    print("FUNCTION:", name)
+
+    if fn is None:
+        print("Function not found.")
+        continue
+
+    print("Signature:", inspect.signature(fn))
+
+    try:
+        print(inspect.getsource(fn))
+    except (OSError, TypeError):
+        print("Source unavailable through inspect.")
+        print("Code constants:", fn.__code__.co_consts)
+        print("Code names:", fn.__code__.co_names)
+
+print("\nTRIANGULATION INSPECTION COMPLETED")
+=====================================================================================
+CELL 208 | MATCHES: ['ratio_valid']
+=====================================================================================
+import numpy as np
+
+print("=" * 75)
+print("COMMON FEATURE TRACK AVAILABILITY AUDIT")
+print("=" * 75)
+
+original_cam_df = cam_df
+original_estimator = estimate_pair
+
+track_stats = {
+    "candidate_common": [],
+    "ratio_valid": [],
+    "pose_valid": []
+}
+
+def estimate_pair_track_audit(
+    prev_kp, prev_des,
+    curr_kp, curr_des,
+    prev_link=None,
+    prev_R=None,
+    prev_t=None
+):
+    common_candidates = 0
+
+    if prev_link is not None and prev_des is not None:
+        try:
+            knn = bf.knnMatch(prev_des, curr_des, k=2)
+
+            good = [
+                pair[0] for pair in knn
+                if len(pair) == 2
+                and pair[0].distance < 0.75 * pair[1].distance
+            ]
+
+            query_ids = np.array([m.queryIdx for m in good])
+
+            common_candidates = len(
+                np.intersect1d(
+                    query_ids,
+                    np.array(list(prev_link.keys()))
+                )
+            )
+
+        except cv2.error:
+            pass
+
+    result = estimate_pair_checked(
+        prev_kp, prev_des,
+        curr_kp, curr_des,
+        prev_link, prev_R, prev_t
+    )
+
+    track_stats["candidate_common"].append(common_candidates)
+    track_stats["pose_valid"].append(result is not None)
+    track_stats["ratio_valid"].append(
+        result is not None
+        and np.isfinite(result["ratio"])
+    )
+
+    return result
+
+
+try:
+    cam_df = original_cam_df.iloc[:1746].copy().reset_index(drop=True)
+    estimate_pair = estimate_pair_track_audit
+
+    diagnostic_run = run_branch(
+        modality="rgb",
+        mode=None,
+        severity="moderate",
+        label="COMMON_TRACK_AUDIT",
+        verbose=False
+    )
+
+finally:
+    cam_df = original_cam_df
+    estimate_pair = original_estimator
+
+common = np.asarray(track_stats["candidate_common"])
+pose = np.asarray(track_stats["pose_valid"])
+ratio = np.asarray(track_stats["ratio_valid"])
+
+print("\nFrames audited:", len(common))
+print("Pose-valid frames:", pose.sum())
+print("Ratio-valid frames:", ratio.sum())
+
+print("\nCommon candidate track statistics:")
+print("Median:", np.median(common))
+print("Mean:", np.mean(common))
+print("P90:", np.percentile(common, 90))
+print("Maximum:", common.max())
+
+print("\nCommon-track thresholds:")
+
+for threshold in [1, 3, 5, 6, 8, 10, 15, 20]:
+    count = np.sum(common >= threshold)
+    print(
+        f"Common candidates >= {threshold:2d}: "
+        f"{count:5d} ({100*count/len(common):.2f}%)"
+    )
+
+print("\nPose-valid frames grouped by common candidates:")
+
+for low, high in [(0, 0), (1, 5), (6, 9), (10, 19), (20, 10**9)]:
+    mask = (
+        (common >= low)
+        & (common <= high)
+        & pose
+    )
+
+    print(
+        f"{low:3d}-{high:4d}: "
+        f"{mask.sum():5d} pose-valid frames"
+    )
+
+print("\nCOMMON TRACK AUDIT COMPLETED")
+=====================================================================================
+CELL 209 | MATCHES: ['ratio_valid']
+=====================================================================================
+import numpy as np
+import cv2
+from scipy.spatial.distance import pdist
+
+print("=" * 75)
+print("SCALE ESTIMATION STAGE-BY-STAGE AUDIT")
+print("=" * 75)
+
+audit = {
+    "good_matches": [],
+    "essential_inliers": [],
+    "pose_inliers": [],
+    "common_before_pose": [],
+    "common_after_pose": [],
+    "triangulation_valid": [],
+    "distance_valid": [],
+    "ratio_valid": []
+}
+
+def estimate_pair_detailed_audit(
+    prev_kp, prev_des,
+    curr_kp, curr_des,
+    prev_link=None,
+    prev_R=None,
+    prev_t=None
+):
+    result = None
+
+    try:
+        knn = bf.knnMatch(prev_des, curr_des, k=2)
+
+        good = [
+            pair[0] for pair in knn
+            if len(pair) == 2
+            and pair[0].distance < 0.75 * pair[1].distance
+        ]
+
+        audit["good_matches"].append(len(good))
+
+        if len(good) < 8:
+            return None
+
+        pts_prev = np.float32(
+            [prev_kp[m.queryIdx].pt for m in good]
+        )
+        pts_curr = np.float32(
+            [curr_kp[m.trainIdx].pt for m in good]
+        )
+
+        prev_idx = np.array([m.queryIdx for m in good])
+        curr_idx = np.array([m.trainIdx for m in good])
+
+        E, mask_E = cv2.findEssentialMat(
+            pts_prev, pts_curr, K,
+            method=cv2.RANSAC,
+            prob=0.999,
+            threshold=1.0
+        )
+
+        if E is None or mask_E is None:
+            return None
+
+        if E.shape != (3, 3):
+            E = E[:3, :3]
+
+        inl = mask_E.ravel().astype(bool)
+        audit["essential_inliers"].append(int(inl.sum()))
+
+        if inl.sum() < 8:
+            return None
+
+        p_in = pts_prev[inl]
+        c_in = pts_curr[inl]
+        prev_ids_in = prev_idx[inl]
+        curr_ids_in = curr_idx[inl]
+
+        common_before = 0
+        if prev_link is not None:
+            common_before = len(
+                np.intersect1d(
+                    prev_ids_in,
+                    np.array(list(prev_link.keys()))
+                )
+            )
+
+        retval, R_rel, t_rel, mask_pose = cv2.recoverPose(
+            E, p_in, c_in, K
+        )
+
+        if mask_pose is None:
+            return None
+
+        pose_valid = mask_pose.ravel().astype(bool)
+
+        audit["pose_inliers"].append(int(pose_valid.sum()))
+
+        p_in = p_in[pose_valid]
+        c_in = c_in[pose_valid]
+        prev_ids_in = prev_ids_in[pose_valid]
+        curr_ids_in = curr_ids_in[pose_valid]
+
+        common = np.array([], dtype=int)
+
+        if prev_link is not None:
+            common = np.intersect1d(
+                prev_ids_in,
+                np.array(list(prev_link.keys()))
+            )
+
+        audit["common_before_pose"].append(common_before)
+        audit["common_after_pose"].append(len(common))
+
+        ratio = np.nan
+
+        if (
+            len(p_in) >= 8
+            and prev_link is not None
+            and prev_R is not None
+            and len(common) >= MIN_COMMON_PTS_FOR_SCALE
+        ):
+            pts_tm2 = np.array(
+                [prev_link[k] for k in common],
+                dtype=np.float64
+            )
+
+            pts_tm1 = np.array(
+                [prev_kp[k].pt for k in common],
+                dtype=np.float64
+            )
+
+            this_map = dict(
+                zip(prev_ids_in.tolist(), c_in.tolist())
+            )
+
+            pts_t = np.array(
+                [this_map[k] for k in common],
+                dtype=np.float64
+            )
+
+            P_ref = K @ np.hstack([
+                np.eye(3), np.zeros((3, 1))
+            ])
+
+            P_tm2 = K @ np.hstack([
+                prev_R.T,
+                (-prev_R.T @ prev_t).reshape(3, 1)
+            ])
+
+            t_unit = t_rel.reshape(3)
+
+            P_t = K @ np.hstack([
+                R_rel, t_unit.reshape(3, 1)
+            ])
+
+            XA, valid_A = triangulate_checked(
+                P_tm2, P_ref, pts_tm2, pts_tm1
+            )
+
+            XB, valid_B = triangulate_checked(
+                P_ref, P_t, pts_tm1, pts_t
+            )
+
+            valid = valid_A & valid_B
+
+            audit["triangulation_valid"].append(
+                int(valid.sum())
+            )
+
+            if valid.sum() >= MIN_COMMON_PTS_FOR_SCALE:
+                dA = pdist(XA[valid])
+                dB = pdist(XB[valid])
+
+                ok = (
+                    np.isfinite(dA)
+                    & np.isfinite(dB)
+                    & (dA > 1e-6)
+                    & (dB > 1e-6)
+                )
+
+                audit["distance_valid"].append(int(ok.sum()))
+
+                if ok.sum() > 0:
+                    ratios = dA[ok] / dB[ok]
+                    ratios = ratios[np.isfinite(ratios)]
+
+                    if len(ratios) > 0:
+                        ratio = float(np.median(ratios))
+
+        audit["ratio_valid"].append(np.isfinite(ratio))
+
+        if retval < 8 or len(p_in) < 8:
+            return None
+
+        link = dict(zip(
+            curr_ids_in.tolist(),
+            p_in.tolist()
+        ))
+
+        return {
+            "R": R_rel,
+            "t": t_rel.reshape(3),
+            "ratio": ratio,
+            "inlier_ratio": float(inl.sum() / len(good)),
+            "link": link
+        }
+
+    except cv2.error:
+        return None
+
+
+original_cam_df = cam_df
+original_estimator = estimate_pair
+
+try:
+    cam_df = original_cam_df.iloc[:1746].copy().reset_index(drop=True)
+    estimate_pair = estimate_pair_detailed_audit
+
+    run_branch(
+        modality="rgb",
+        mode=None,
+        severity="moderate",
+        label="DETAILED_SCALE_AUDIT",
+        verbose=False
+    )
+
+finally:
+    cam_df = original_cam_df
+    estimate_pair = original_estimator
+
+
+print("\nStage statistics:")
+
+for key, values in audit.items():
+    arr = np.asarray(values)
+
+    if len(arr) == 0:
+        print(f"{key:25s}: No samples")
+        continue
+
+    if arr.dtype == bool:
+        print(
+            f"{key:25s}: "
+            f"{arr.sum()} / {len(arr)} valid "
+            f"({100*arr.mean():.2f}%)"
+        )
+    else:
+        print(
+            f"{key:25s}: "
+            f"N={len(arr)}, "
+            f"median={np.median(arr):.1f}, "
+            f"mean={np.mean(arr):.1f}, "
+            f"min={np.min(arr)}, "
+            f"max={np.max(arr)}"
+        )
+
+print("\nDETAILED AUDIT COMPLETED")
+=====================================================================================
+CELL 210 | MATCHES: ['ratio_valid']
+=====================================================================================
+import numpy as np
+import cv2
+from scipy.spatial.distance import pdist
+
+print("=" * 75)
+print("PRE-RECOVERPOSE SCALE TRACK DIAGNOSTIC")
+print("=" * 75)
+
+stats = {
+    "ratio_valid": 0,
+    "scale_attempts": 0,
+    "common_pre_pose": [],
+    "valid_A": [],
+    "valid_B": [],
+    "valid_both": [],
+    "ratios": []
+}
+
+def estimate_pair_prepose_scale(
+    prev_kp, prev_des,
+    curr_kp, curr_des,
+    prev_link=None,
+    prev_R=None,
+    prev_t=None
+):
+    try:
+        knn = bf.knnMatch(prev_des, curr_des, k=2)
+
+        good = [
+            pair[0] for pair in knn
+            if len(pair) == 2
+            and pair[0].distance < 0.75 * pair[1].distance
+        ]
+
+        if len(good) < 8:
+            return None
+
+        pts_prev = np.float32(
+            [prev_kp[m.queryIdx].pt for m in good]
+        )
+        pts_curr = np.float32(
+            [prev_kp[m.queryIdx].pt for m in good]
+        )
+
+        # Correct current-frame coordinates
+        pts_curr = np.float32(
+            [curr_kp[m.trainIdx].pt for m in good]
+        )
+
+        prev_idx = np.array([m.queryIdx for m in good])
+        curr_idx = np.array([m.trainIdx for m in good])
+
+        E, mask_E = cv2.findEssentialMat(
+            pts_prev, pts_curr, K,
+            method=cv2.RANSAC,
+            prob=0.999,
+            threshold=1.0
+        )
+
+        if E is None or mask_E is None:
+            return None
+
+        if E.shape != (3, 3):
+            E = E[:3, :3]
+
+        inl = mask_E.ravel().astype(bool)
+
+        if inl.sum() < 8:
+            return None
+
+        # Essential-matrix inliers BEFORE recoverPose filtering
+        p_essential = pts_prev[inl]
+        c_essential = pts_curr[inl]
+        ids_essential = prev_idx[inl]
+
+        retval, R_rel, t_rel, mask_pose = cv2.recoverPose(
+            E, p_essential, c_essential, K
+        )
+
+        if retval < 8 or mask_pose is None:
+            return None
+
+        # Standard pose-filtered tracks for the next frame
+        pose_valid = mask_pose.ravel().astype(bool)
+
+        p_pose = p_essential[pose_valid]
+        ids_pose = ids_essential[pose_valid]
+        curr_pose_ids = curr_idx[inl][pose_valid]
+
+        if len(p_pose) < 8:
+            return None
+
+        ratio = np.nan
+
+        if (
+            prev_link is not None
+            and prev_R is not None
+            and prev_t is not None
+        ):
+            common = np.intersect1d(
+                ids_essential,
+                np.array(list(prev_link.keys()))
+            )
+
+            stats["common_pre_pose"].append(len(common))
+
+            if len(common) >= MIN_COMMON_PTS_FOR_SCALE:
+                stats["scale_attempts"] += 1
+
+                pts_tm2 = np.array(
+                    [prev_link[k] for k in common],
+                    dtype=np.float64
+                )
+
+                pts_tm1 = np.array(
+                    [prev_kp[k].pt for k in common],
+                    dtype=np.float64
+                )
+
+                essential_map = dict(
+                    zip(ids_essential.tolist(), c_essential.tolist())
+                )
+
+                pts_t = np.array(
+                    [essential_map[k] for k in common],
+                    dtype=np.float64
+                )
+
+                P_ref = K @ np.hstack([
+                    np.eye(3), np.zeros((3, 1))
+                ])
+
+                P_tm2 = K @ np.hstack([
+                    prev_R.T,
+                    (-prev_R.T @ prev_t).reshape(3, 1)
+                ])
+
+                P_t = K @ np.hstack([
+                    R_rel, t_rel.reshape(3, 1)
+                ])
+
+                XA, valid_A = triangulate_checked(
+                    P_tm2, P_ref, pts_tm2, pts_tm1
+                )
+
+                XB, valid_B = triangulate_checked(
+                    P_ref, P_t, pts_tm1, pts_t
+                )
+
+                valid = valid_A & valid_B
+
+                stats["valid_A"].append(int(valid_A.sum()))
+                stats["valid_B"].append(int(valid_B.sum()))
+                stats["valid_both"].append(int(valid.sum()))
+
+                if valid.sum() >= MIN_COMMON_PTS_FOR_SCALE:
+                    dA = pdist(XA[valid])
+                    dB = pdist(XB[valid])
+
+                    ok = (
+                        np.isfinite(dA)
+                        & np.isfinite(dB)
+                        & (dA > 1e-6)
+                        & (dB > 1e-6)
+                    )
+
+                    if ok.sum() > 0:
+                        ratios = dA[ok] / dB[ok]
+                        ratios = ratios[np.isfinite(ratios)]
+
+                        if len(ratios):
+                            ratio = float(np.median(ratios))
+
+        if np.isfinite(ratio):
+            stats["ratio_valid"] += 1
+            stats["ratios"].append(ratio)
+
+        link = dict(zip(
+            curr_pose_ids.tolist(),
+            p_pose.tolist()
+        ))
+
+        return {
+            "R": R_rel,
+            "t": t_rel.reshape(3),
+            "ratio": ratio,
+            "inlier_ratio": float(inl.sum() / len(good)),
+            "link": link
+        }
+
+    except cv2.error:
+        return None
+
+
+original_cam_df = cam_df
+original_estimator = estimate_pair
+
+try:
+    cam_df = original_cam_df.iloc[:1746].copy().reset_index(drop=True)
+    estimate_pair = estimate_pair_prepose_scale
+
+    diagnostic_run = run_branch(
+        modality="rgb",
+        mode=None,
+        severity="moderate",
+        label="PRE_RECOVERPOSE_SCALE_TEST",
+        verbose=False
+    )
+
+finally:
+    cam_df = original_cam_df
+    estimate_pair = original_estimator
+
+
+print("\nPose-valid frames:", diagnostic_run["valid"].sum())
+print("Scale attempts:", stats["scale_attempts"])
+print("Valid scale ratios:", stats["ratio_valid"])
+
+for key in ["common_pre_pose", "valid_A", "valid_B", "valid_both"]:
+    arr = np.asarray(stats[key])
+
+    if len(arr):
+        print(
+            f"{key:20s} | N={len(arr):4d} "
+            f"| Median={np.median(arr):.1f} "
+            f"| Mean={np.mean(arr):.1f} "
+            f"| Max={np.max(arr)}"
+        )
+
+if stats["ratios"]:
+    ratios = np.asarray(stats["ratios"])
+    print("\nRatio distribution:")
+    print("Median:", np.median(ratios))
+    print("Mean:", np.mean(ratios))
+    print("P05:", np.percentile(ratios, 5))
+    print("P95:", np.percentile(ratios, 95))
+
+print("\nPRE-RECOVERPOSE DIAGNOSTIC COMPLETED")
+=====================================================================================
+CELL 213 | MATCHES: ['ratio_clip', 'RATIO_CLIP']
+=====================================================================================
+import inspect
+
+print("=" * 75)
+print("FINAL SCALE EVALUATION PIPELINE AUDIT")
+print("=" * 75)
+
+print("\n1. Runtime configuration")
+print("Camera frames:", len(cam_df))
+print("Minimum common points:", MIN_COMMON_PTS_FOR_SCALE)
+print("Calibration fraction:", CALIB_FRAC)
+print("Ratio clipping:", RATIO_CLIP)
+
+print("\n2. run_branch function")
+
+try:
+    print(inspect.getsource(run_branch))
+except Exception:
+    print("Inspect unavailable. Searching original notebook source...")
+    lines = source
+
+    start = next(
+        i for i, line in enumerate(lines)
+        if line.strip().startswith("def run_branch")
+    )
+
+    end = next(
+        (i for i in range(start + 1, len(lines))
+         if lines[i].startswith("def ") or lines[i].startswith("class ")),
+        len(lines)
+    )
+
+    print("\n".join(lines[start:end]))
+
+print("\n3. Current estimator")
+print("estimate_pair_checked:", callable(estimate_pair_checked))
+print("triangulate_checked:", callable(triangulate_checked))
+
+print("\n4. Ground truth")
+print("GT rows:", len(gt_df))
+print("GT position columns:", gt_pos_cols)
+
+print("\nPIPELINE AUDIT COMPLETED")
+=====================================================================================
+CELL 221 | MATCHES: ['ratio_clip', 'RATIO_CLIP']
+=====================================================================================
+import inspect
+
+print("=" * 75)
+print("LOW-LIGHT PIPELINE SOURCE AUDIT")
+print("=" * 75)
+
+functions_to_check = [
+    "degrade_image",
+    "load_clean",
+    "estimate_pair_checked",
+    "triangulate_checked"
+]
+
+for name in functions_to_check:
+
+    fn = globals().get(name)
+
+    print(f"\n{'-' * 75}")
+    print("FUNCTION:", name)
+
+    if fn is None:
+        print("NOT FOUND")
+        continue
+
+    try:
+        print(inspect.getsource(fn))
+    except Exception as e:
+        print("Source unavailable:", repr(e))
+
+print("\n" + "=" * 75)
+print("RANDOMNESS AND OPENCV SETTINGS")
+print("=" * 75)
+
+print("SEED:", globals().get("SEED"))
+print("NumPy version:", np.__version__)
+
+try:
+    import cv2
+    print("OpenCV version:", cv2.__version__)
+except Exception as e:
+    print("OpenCV inspection error:", repr(e))
+
+print("\nLOW-LIGHT CONFIGURATION REFERENCES")
+
+for name in [
+    "SEED",
+    "RATIO_CLIP",
+    "MIN_COMMON_PTS_FOR_SCALE",
+    "K"
+]:
+    print(name, "=", globals().get(name, "NOT FOUND"))
+
+print("\nSOURCE AUDIT COMPLETED")
+=====================================================================================
+CELL 345 | MATCHES: ['fuse_ratio', 'fuse(', 'ratio_clip', 'RATIO_CLIP']
+=====================================================================================
+import json
+import numpy as np
+
+notebook_path = "/content/gdrive/MyDrive/Colab Notebooks/week6_improved.ipynb"
+
+with open(notebook_path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+keywords = [
+    "def fuse_ratio",
+    "def estimate_pair_checked",
+    "def fuse(",
+    "def make_grid",
+    "def local_states",
+    "def truth",
+    "RATIO_CLIP",
+    "AGENT_SETUP",
+    "CALIB_FRAC",
+    "T_REF"
+]
+
+output_path = "/content/week6_ratio_timestamp_audit.txt"
+
+with open(output_path, "w", encoding="utf-8") as out:
+
+    out.write("WEEK 6 RATIO AND TIMESTAMP AUDIT\n")
+    out.write("=" * 85 + "\n")
+
+    # Extract relevant notebook source
+    for idx, cell in enumerate(nb["cells"]):
+        if cell["cell_type"] != "code":
+            continue
+
+        lines = "".join(cell.get("source", [])).splitlines()
+
+        matched = [
+            i for i, line in enumerate(lines)
+            if any(k.lower() in line.lower() for k in keywords)
+        ]
+
+        if not matched:
+            continue
+
+        out.write(f"\n\nNOTEBOOK CELL INDEX: {idx}\n")
+        out.write("-" * 85 + "\n")
+
+        shown = set()
+
+        for m in matched:
+            for j in range(max(0, m-5), min(len(lines), m+25)):
+                if j not in shown:
+                    out.write(f"{j+1:4}: {lines[j]}\n")
+                    shown.add(j)
+
+    # Timestamp range checks, if notebook variables exist
+    out.write("\n\nRUNTIME TIMESTAMP CHECKS\n")
+    out.write("=" * 85 + "\n")
+
+    if "gt_time" in globals():
+        out.write(f"GT range: {gt_time.min()} to {gt_time.max()}\n")
+
+    if "cam_df" in globals():
+        cam_ts = cam_df[cam_time_col].to_numpy(dtype=np.int64)
+
+        out.write(
+            f"Camera range: {cam_ts.min()} to {cam_ts.max()}\n"
+        )
+
+        out.write(
+            f"Camera frames: {len(cam_ts)}\n"
+        )
+
+        if "gt_time" in globals():
+            out.write(
+                f"Camera timestamps outside GT range: "
+                f"{np.sum((cam_ts < gt_time.min()) | (cam_ts > gt_time.max()))}\n"
+            )
+
+    if "raw_runs" in globals() and "grid_s" in globals():
+
+        out.write("\nAgent interpolation coverage:\n")
+
+        for name, cond, lag in AGENT_SETUP:
+
+            run = raw_runs[name]
+
+            raw_ts = (
+                run["timestamps"].astype(np.float64) - T_REF
+            ) / 1e9
+
+            local_times = grid_s - lag
+
+            outside = (
+                (local_times < raw_ts.min()) |
+                (local_times > raw_ts.max())
+            )
+
+            out.write(
+                f"{name}: raw range=({raw_ts.min():.6f}, "
+                f"{raw_ts.max():.6f}), "
+                f"requested range=({local_times.min():.6f}, "
+                f"{local_times.max():.6f}), "
+                f"outside={outside.sum()}/{len(outside)}\n"
+            )
+
+from google.colab import files
+files.download(output_path)
+=====================================================================================
+CELL 346 | MATCHES: ['fuse_ratio', 'fuse(', 'ratio_clip', 'RATIO_CLIP']
+=====================================================================================
+import json
+import re
+
+notebook_path = "/content/gdrive/MyDrive/Colab Notebooks/week6_improved.ipynb"
+
+with open(notebook_path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+source = "".join(nb["cells"][1]["source"]).splitlines()
+
+targets = [
+    "def interpolate_gt",
+    "def fuse(",
+    "def fuse_ratio",
+    "def fuse_rotations",
+    "def get_triplet_scale_ratio",
+    "def make_grid",
+    "class Agent"
+]
+
+constants = [
+    "AGENT_SETUP",
+    "CALIB_FRAC",
+    "WEIGHT_POWER",
+    "RATIO_CLIP",
+    "T_REF"
+]
+
+output_path = "/content/week6_original_estimator_source.txt"
+
+with open(output_path, "w", encoding="utf-8") as out:
+
+    out.write("WEEK 6 ORIGINAL ESTIMATOR SOURCE\n")
+    out.write("=" * 90 + "\n")
+
+    for target in targets:
+
+        matches = [
+            i for i, line in enumerate(source)
+            if line.strip().startswith(target)
+        ]
+
+        for start in matches:
+
+            end = start + 1
+
+            while end < len(source):
+                line = source[end]
+
+                if (
+                    line.startswith("def ")
+                    or line.startswith("class ")
+                ):
+                    break
+
+                end += 1
+
+            out.write(f"\n\n{target}\n")
+            out.write("-" * 90 + "\n")
+
+            for i in range(start, end):
+                out.write(f"{i+1:5}: {source[i]}\n")
+
+    out.write("\n\nCONFIGURATION DEFINITIONS\n")
+    out.write("=" * 90 + "\n")
+
+    for i, line in enumerate(source):
+        if any(
+            re.match(rf"^\s*{name}\s*=", line)
+            for name in constants
+        ):
+            out.write(f"{i+1:5}: {line}\n")
+
+from google.colab import files
+files.download(output_path)
+=====================================================================================
+CELL 347 | MATCHES: ['fuse_ratio', 'ratio_clip', 'RATIO_CLIP']
+=====================================================================================
+import json
+import re
+
+notebook_path = "/content/gdrive/MyDrive/Colab Notebooks/week6_improved.ipynb"
+
+with open(notebook_path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+targets = [
+    "interpolate_gt",
+    "fuse",
+    "fuse_ratio",
+    "fuse_rotations",
+    "get_triplet_scale_ratio",
+    "make_grid",
+    "AGENT_SETUP",
+    "CALIB_FRAC",
+    "WEIGHT_POWER",
+    "RATIO_CLIP",
+    "T_REF"
+]
+
+output_path = "/content/week6_original_estimator_source_v2.txt"
+
+with open(output_path, "w", encoding="utf-8") as out:
+
+    for idx, cell in enumerate(nb["cells"]):
+
+        if cell.get("cell_type") != "code":
+            continue
+
+        lines = cell.get("source", [])
+        if isinstance(lines, list):
+            source = "".join(lines)
+        else:
+            source = lines
+
+        found = [
+            (line_no, line)
+            for line_no, line in enumerate(source.splitlines(), 1)
+            if any(key in line for key in targets)
+        ]
+
+        if found:
+            out.write(f"\n\nNOTEBOOK CELL INDEX: {idx}\n")
+            out.write("=" * 85 + "\n")
+            out.write(source)
+            out.write("\n")
+
+from google.colab import files
+files.download(output_path)
+=====================================================================================
+CELL 348 | MATCHES: ['fuse_ratio']
+=====================================================================================
+import inspect
+import os
+
+targets = [
+    "fuse",
+    "fuse_ratio",
+    "fuse_rotations",
+    "get_triplet_scale_ratio",
+    "make_grid",
+    "Agent",
+    "simulate",
+    "calibrate_s0",
+    "fuse_estimates"
+]
+
+output_path = "/content/week6_runtime_functions_audit.txt"
+
+with open(output_path, "w", encoding="utf-8") as f:
+
+    for name in targets:
+
+        f.write("\n" + "=" * 80 + "\n")
+        f.write(f"FUNCTION / CLASS: {name}\n")
+        f.write("=" * 80 + "\n")
+
+        obj = globals().get(name)
+
+        if obj is None:
+            f.write("NOT AVAILABLE IN CURRENT RUNTIME\n")
+            continue
+
+        try:
+            f.write(inspect.getsource(obj))
+            f.write("\n")
+        except Exception as e:
+            f.write(f"SOURCE EXTRACTION FAILED: {e}\n")
+
+    f.write("\n" + "=" * 80 + "\n")
+    f.write("WEEK 5 NOTEBOOK PATH CHECK\n")
+    f.write("=" * 80 + "\n")
+
+    path = "/content/academic_research/week5.ipynb"
+    f.write(f"Exists: {os.path.exists(path)}\n")
+
+from google.colab import files
+files.download(output_path)
+=====================================================================================
+CELL 349 | MATCHES: ['fuse_ratio']
+=====================================================================================
+import json
+import ast
+import os
+
+notebook_path = "/content/gdrive/MyDrive/Colab Notebooks/week6_improved.ipynb"
+
+assert os.path.exists(notebook_path), "Week 6 notebook not found."
+
+with open(notebook_path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+targets = {
+    "fuse",
+    "fuse_ratio",
+    "get_triplet_scale_ratio",
+    "fuse_anchored_ratio_propagation",
+    "make_grid",
+    "Agent"
+}
+
+found = {}
+
+for cell_index, cell in enumerate(nb["cells"]):
+
+    if cell.get("cell_type") != "code":
+        continue
+
+    source = "".join(cell.get("source", []))
+
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        continue
+
+    for node in tree.body:
+
+        if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+            if node.name in targets:
+                lines = source.splitlines()
+                code = "\n".join(
+                    lines[node.lineno - 1:node.end_lineno]
+                )
+
+                found[node.name] = {
+                    "cell": cell_index,
+                    "code": code
+                }
+
+print("NOTEBOOK SOURCE AUDIT")
+print("=" * 60)
+
+for name in sorted(targets):
+
+    if name in found:
+        print(
+            f"{name}: FOUND | "
+            f"Cell {found[name]['cell']} | "
+            f"{len(found[name]['code'])} characters"
+        )
+    else:
+        print(f"{name}: NOT FOUND")
+
+output = []
+
+for name in sorted(found):
+    output.append(
+        f"\n{'='*70}\n{name}\n{'='*70}\n"
+        + found[name]["code"]
+    )
+
+result = "\n".join(output)
+
+print("\nTotal extracted characters:", len(result))
+
+if len(result) <= 12000:
+    print("\n" + result)
+else:
+    output_path = "/content/week6_selected_functions.txt"
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        f.write(result)
+
+    from google.colab import files
+    files.download(output_path)
+=====================================================================================
+CELL 350 | MATCHES: ['fuse_ratio', 'fuse(']
+=====================================================================================
+import json
+
+notebook_path = "/content/gdrive/MyDrive/Colab Notebooks/week6_improved.ipynb"
+
+with open(notebook_path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+terms = [
+    "fuse_ratio",
+    "get_triplet_scale_ratio",
+    "fuse_rotations",
+    "def make_grid",
+    "class Agent",
+    "def fuse("
+]
+
+for term in terms:
+
+    print("\n" + "=" * 65)
+    print("SEARCH:", term)
+    print("=" * 65)
+
+    matches = []
+
+    for ci, cell in enumerate(nb["cells"]):
+
+        if cell.get("cell_type") != "code":
+            continue
+
+        source = "".join(cell.get("source", []))
+
+        for line_no, line in enumerate(source.splitlines(), 1):
+
+            if term in line:
+                matches.append((ci, line_no, line.strip()))
+
+    if not matches:
+        print("No occurrence found.")
+    else:
+        for ci, line_no, line in matches[:20]:
+            print(f"Cell {ci}, Line {line_no}: {line}")
+
+        if len(matches) > 20:
+            print(f"... and {len(matches)-20} more occurrences.")
+=====================================================================================
+CELL 352 | MATCHES: ['fuse_ratio']
+=====================================================================================
+import json
+
+path = "/content/gdrive/MyDrive/Colab Notebooks/week6_improved.ipynb"
+
+with open(path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+print("NOTEBOOK SOURCE CELL INVENTORY")
+print("=" * 65)
+
+for i, cell in enumerate(nb["cells"]):
+
+    source = "".join(cell.get("source", []))
+
+    if len(source) > 1000:
+        print(
+            f"Cell {i}: "
+            f"type={cell.get('cell_type')}, "
+            f"characters={len(source)}"
+        )
+
+print("\nFUNCTION DEFINITION SEARCH")
+print("=" * 65)
+
+targets = [
+    "def fuse_ratio",
+    "def get_triplet_scale_ratio",
+    "def fuse_rotations",
+    "def make_grid",
+    "class Agent"
+]
+
+for target in targets:
+
+    found = []
+
+    for i, cell in enumerate(nb["cells"]):
+        source = "".join(cell.get("source", []))
+
+        for line_no, line in enumerate(source.splitlines(), 1):
+            if target in line:
+                found.append((i, line_no, line.strip()))
+
+    print(f"\n{target}: {len(found)} occurrences")
+
+    for item in found[:8]:
+        print(item)
+=====================================================================================
+CELL 356 | MATCHES: ['fuse_ratio', 'ratio_clip', 'RATIO_CLIP']
+=====================================================================================
+import json
+
+path = "/content/gdrive/MyDrive/Colab Notebooks/week6_improved.ipynb"
+
+with open(path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+keywords = [
+    "ratio",
+    "triplet",
+    "estimate_pair",
+    "valid",
+    "RATIO_CLIP",
+    "fuse_ratio"
+]
+
+selected_cells = list(range(90, 205))
+
+results = []
+
+for ci in selected_cells:
+
+    if ci >= len(nb["cells"]):
+        continue
+
+    cell = nb["cells"][ci]
+
+    if cell.get("cell_type") != "code":
+        continue
+
+    lines = "".join(cell.get("source", [])).splitlines()
+
+    matched = [
+        i for i, line in enumerate(lines)
+        if any(k.lower() in line.lower() for k in keywords)
+    ]
+
+    if not matched:
+        continue
+
+    results.append(f"\n{'='*65}\nCELL {ci}\n{'='*65}")
+
+    shown = set()
+
+    for m in matched:
+        for j in range(max(0, m-3), min(len(lines), m+5)):
+            if j not in shown:
+                results.append(f"{j+1:4}: {lines[j]}")
+                shown.add(j)
+
+output = "\n".join(results)
+
+print("Ratio-related source sections:", len(results))
+print("Total characters:", len(output))
+
+if len(output) <= 14000:
+    print(output)
+else:
+    output_path = "/content/week6_ratio_pipeline_source.txt"
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        f.write(output)
+
+    from google.colab import files
+    files.download(output_path)
+=====================================================================================
+CELL 357 | MATCHES: ['fuse_ratio', 'ratio_clip', 'RATIO_CLIP']
+=====================================================================================
+import inspect
+
+print("=" * 65)
+print("RATIO FUSION FUNCTION AUDIT")
+print("=" * 65)
+
+for name in [
+    "fuse_ratio",
+    "fuse_rotations",
+    "fuse",
+]:
+
+    obj = globals().get(name)
+
+    print(f"\n{name}:")
+
+    if obj is None:
+        print("NOT AVAILABLE IN RUNTIME")
+        continue
+
+    print("Callable:", callable(obj))
+
+    if callable(obj):
+
+        try:
+            print("Signature:", inspect.signature(obj))
+            print("\nSource:")
+            print(inspect.getsource(obj))
+
+        except Exception as e:
+            print("Source unavailable:", repr(e))
+
+print("\nWEIGHT CONFIGURATION")
+
+for name in ["WEIGHT_POWER", "RATIO_CLIP"]:
+
+    print(
+        name,
+        "=",
+        globals().get(name, "NOT AVAILABLE")
+    )
+=====================================================================================
+CELL 358 | MATCHES: ['fuse_ratio', 'ratio_clip', 'RATIO_CLIP']
+=====================================================================================
+import numpy as np
+from scipy.spatial.transform import Rotation as SciRot
+
+# Original Week 5 configuration
+WEIGHT_POWER = 2.0
+RATIO_CLIP = (0.2, 5.0)
+
+
+def fuse_ratio(r_rgb, r_th, w_rgb, w_th):
+
+    values = [
+        (r_rgb, w_rgb),
+        (r_th, w_th)
+    ]
+
+    valid = [
+        (float(r), float(w))
+        for r, w in values
+        if np.isfinite(r)
+        and r > 0
+        and np.isfinite(w)
+        and w > 0
+    ]
+
+    if not valid:
+        return 1.0
+
+    weighted_logs = sum(
+        w * np.log(max(r, 1e-6))
+        for r, w in valid
+    )
+
+    total_weight = sum(w for _, w in valid)
+
+    return float(np.exp(weighted_logs / total_weight))
+
+
+def fuse_rotations(Ra, Rb, w_b):
+
+    delta = SciRot.from_matrix(
+        Ra.T @ Rb
+    ).as_rotvec()
+
+    return Ra @ SciRot.from_rotvec(
+        w_b * delta
+    ).as_matrix()
+
+
+print("=" * 65)
+print("ORIGINAL WEEK 5 FUSION FUNCTION RECOVERY")
+print("=" * 65)
+
+# Test 1: Equal-weight geometric mean
+r1 = fuse_ratio(2.0, 8.0, 0.5, 0.5)
+
+# Test 2: RGB-only
+r2 = fuse_ratio(3.0, np.nan, 1.0, 0.0)
+
+# Test 3: Thermal-only
+r3 = fuse_ratio(np.nan, 5.0, 0.0, 1.0)
+
+# Test 4: Invalid ratios
+r4 = fuse_ratio(np.nan, np.nan, 0.5, 0.5)
+
+# Test 5: Confidence-squared weighting
+c_rgb, c_th = 0.8, 0.4
+
+w_rgb = c_rgb ** WEIGHT_POWER
+w_th = c_th ** WEIGHT_POWER
+
+total = w_rgb + w_th
+w_rgb, w_th = w_rgb / total, w_th / total
+
+r5 = fuse_ratio(2.0, 8.0, w_rgb, w_th)
+
+print("Equal-weight geometric mean:", r1, "| Expected: 4.0")
+print("RGB-only ratio:", r2, "| Expected: 3.0")
+print("Thermal-only ratio:", r3, "| Expected: 5.0")
+print("No valid ratio:", r4, "| Expected: 1.0")
+print("Confidence-weighted ratio:", r5)
+
+# Rotation interpolation test
+Ra = np.eye(3)
+
+Rb = SciRot.from_euler(
+    "z", 90, degrees=True
+).as_matrix()
+
+Rmid = fuse_rotations(Ra, Rb, 0.25)
+
+angle = SciRot.from_matrix(
+    Rmid
+).magnitude() * 180 / np.pi
+
+print("Rotation interpolation:", angle, "degrees")
+print("Expected rotation: 22.5 degrees")
+
+assert np.isclose(r1, 4.0)
+assert np.isclose(r2, 3.0)
+assert np.isclose(r3, 5.0)
+assert np.isclose(r4, 1.0)
+assert np.isclose(angle, 22.5)
+
+print("\nALL SYNTHETIC TESTS PASSED")
+=====================================================================================
+CELL 365 | MATCHES: ['fuse(']
+=====================================================================================
+import os
+
+print("=" * 65)
+print("SOURCE VARIABLE CHECK")
+print("=" * 65)
+
+if "source" in globals():
+    print("source variable: AVAILABLE")
+    print("Total lines:", len(source))
+
+    print("\nFUSE FUNCTION SOURCE:")
+    for i, line in enumerate(source):
+        if line.startswith("def fuse("):
+            for j in range(i, min(i + 110, len(source))):
+                print(f"{j+1}: {source[j]}")
+            break
+else:
+    print("source variable: NOT AVAILABLE")
+
+
+print("\n" + "=" * 65)
+print("WEEK 6 NOTEBOOK CHECK")
+print("=" * 65)
+
+paths = [
+    "/content/gdrive/MyDrive/Colab Notebooks/week6_improved.ipynb",
+    "/content/gdrive/MyDrive/Colab Notebooks/Copy of week6_improved.ipynb"
+]
+
+for path in paths:
+    print(path, "->", os.path.exists(path))
+=====================================================================================
+CELL 366 | MATCHES: ['fuse_ratio', 'fuse(']
+=====================================================================================
+import json
+
+path = "/content/gdrive/MyDrive/Colab Notebooks/week6_improved.ipynb"
+
+with open(path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+print("Notebook cells:", len(nb["cells"]))
+
+keywords = ["def fuse(", "def fuse_ratio(", "def fuse_rotations("]
+
+for keyword in keywords:
+    print("\n" + "=" * 65)
+    print("SEARCH:", keyword)
+
+    found = 0
+
+    for i, cell in enumerate(nb["cells"]):
+        code = "".join(cell.get("source", []))
+
+        if keyword in code:
+            found += 1
+            print(f"\nFound in notebook cell {i}")
+            lines = code.splitlines()
+
+            for j, line in enumerate(lines):
+                if keyword in line:
+                    for k in range(j, min(j + 100, len(lines))):
+                        print(f"{k+1}: {lines[k]}")
+                    break
+
+    if found == 0:
+        print("NOT FOUND")
+
+print("\nSOURCE SEARCH COMPLETED")
+=====================================================================================
+CELL 368 | MATCHES: ['fuse_ratio', 'fuse(']
+=====================================================================================
+import os
+import json
+import shutil
+from datetime import datetime
+
+BASE = "/content/gdrive/MyDrive/Colab Notebooks"
+SAVE_DIR = (
+    "/content/gdrive/MyDrive/"
+    "academic_research_results/week6_recovery"
+)
+
+os.makedirs(SAVE_DIR, exist_ok=True)
+
+notebook_path = os.path.join(BASE, "week6_improved.ipynb")
+
+assert os.path.exists(notebook_path), "Week 6 notebook not found!"
+
+with open(notebook_path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+# Preserve the exact notebook
+backup_path = os.path.join(
+    SAVE_DIR, "week6_improved_backup.ipynb"
+)
+
+shutil.copy2(notebook_path, backup_path)
+
+# Extract relevant source cells
+keywords = [
+    "def fuse(",
+    "def fuse_ratio(",
+    "def fuse_segment_aware(",
+    "def fuse_anchored_ratio_propagation(",
+    "def evaluate_run_calibration_only(",
+    "def fit_sim3(",
+    "def simulate(",
+    "class Agent",
+    "def make_grid("
+]
+
+source_path = os.path.join(
+    SAVE_DIR, "week6_relevant_source_audit.txt"
+)
+
+with open(source_path, "w", encoding="utf-8") as out:
+
+    out.write("WEEK 6 SOURCE BACKUP\n")
+    out.write("=" * 85 + "\n")
+    out.write(f"Saved: {datetime.now().isoformat()}\n")
+
+    for idx, cell in enumerate(nb["cells"]):
+
+        if cell.get("cell_type") != "code":
+            continue
+
+        code = "".join(cell.get("source", []))
+
+        if any(k in code for k in keywords):
+
+            out.write("\n\n")
+            out.write("=" * 85 + "\n")
+            out.write(f"NOTEBOOK CELL INDEX: {idx}\n")
+            out.write("=" * 85 + "\n")
+            out.write(code)
+
+# Check current runtime state
+important = [
+    "agents", "raw_runs", "raw_confidences",
+    "alignment_records", "fusion_data",
+    "rgb_branches", "thermal_branch",
+    "grid_s", "states0", "truth0"
+]
+
+runtime_status = {}
+
+for name in important:
+    runtime_status[name] = name in globals()
+
+manifest = {
+    "saved_at": datetime.now().isoformat(),
+    "notebook_backup": backup_path,
+    "source_backup": source_path,
+    "notebook_cells": len(nb["cells"]),
+    "runtime_variables": runtime_status,
+    "checkpoint_warning": (
+        "Previous runtime checkpoint contained zero objects; "
+        "this backup preserves notebook and source, not experiment arrays."
+    )
+}
+
+manifest_path = os.path.join(
+    SAVE_DIR, "week6_recovery_manifest.json"
+)
+
+with open(manifest_path, "w", encoding="utf-8") as f:
+    json.dump(manifest, f, indent=2)
+
+print("=" * 70)
+print("WEEK 6 BACKUP VERIFICATION")
+print("=" * 70)
+
+print("Notebook backup:", os.path.exists(backup_path))
+print("Source backup:", os.path.exists(source_path))
+print("Notebook cells:", len(nb["cells"]))
+print("Source size:", round(os.path.getsize(source_path)/1024, 2), "KB")
+
+print("\nRUNTIME VARIABLES")
+
+for name, available in runtime_status.items():
+    print(f"{name:25s}: {'AVAILABLE' if available else 'MISSING'}")
+
+print("\nBACKUP DIRECTORY:", SAVE_DIR)
+print("\nBACKUP COMPLETED")
+=====================================================================================
+CELL 371 | MATCHES: ['ratio_valid']
+=====================================================================================
+import os
+import pickle
+import numpy as np
+import pandas as pd
+
+CACHE = (
+    "/content/gdrive/MyDrive/academic_research_results/"
+    "week5_deterministic/"
+    "week5_deterministic_five_branch_cache.pkl"
+)
+
+OUT = (
+    "/content/gdrive/MyDrive/academic_research_results/"
+    "week6_recovery/week6_branch_failure_audit.csv"
+)
+
+with open(CACHE, "rb") as f:
+    cache = pickle.load(f)
+
+records = []
+
+print("=" * 85)
+print("WEEK 6 — SOURCE BRANCH FAILURE AUDIT")
+print("=" * 85)
+
+for name, branch in cache.items():
+
+    valid = np.asarray(branch["valid"], dtype=bool)
+    t = np.asarray(branch["t"], dtype=float)
+    ratio = np.asarray(branch["ratio"], dtype=float)
+    conf = np.asarray(branch["conf"], dtype=float)
+
+    t_norm = np.linalg.norm(t, axis=1)
+
+    valid_idx = np.where(valid)[0]
+    valid_ratio = valid & np.isfinite(ratio) & (ratio > 0)
+    valid_trans = valid & np.isfinite(t_norm)
+
+    print(f"\n{'-'*70}")
+    print("BRANCH:", name)
+    print("Valid poses:", int(valid.sum()), "/", len(valid))
+    print("Valid ratios:", int(valid_ratio.sum()))
+    print("Finite translations:", int(valid_trans.sum()))
+
+    if valid_trans.any():
+        x = t_norm[valid_trans]
+        print(
+            "Translation norm P50/P90/P99/MAX:",
+            np.round(np.percentile(x, [50, 90, 99, 100]), 6)
+        )
+
+    if valid_ratio.any():
+        x = ratio[valid_ratio]
+        print(
+            "Ratio P1/P10/P50/P90/P99:",
+            np.round(np.percentile(x, [1, 10, 50, 90, 99]), 6)
+        )
+
+    if valid.any():
+        x = conf[valid & np.isfinite(conf)]
+        if len(x):
+            print(
+                "Confidence P10/P50/P90:",
+                np.round(np.percentile(x, [10, 50, 90]), 6)
+            )
+
+    # Detect unusually large translation vectors and ratios
+    for i in valid_idx:
+        records.append({
+            "branch": name,
+            "frame": int(i),
+            "valid": bool(valid[i]),
+            "translation_norm": float(t_norm[i]),
+            "ratio": float(ratio[i]),
+            "confidence": float(conf[i]),
+            "ratio_valid": bool(valid_ratio[i]),
+            "translation_finite": bool(valid_trans[i])
+        })
+
+df = pd.DataFrame(records)
+df.to_csv(OUT, index=False)
+
+print("\n" + "=" * 85)
+print("LARGEST TRANSLATION NORMS")
+print("=" * 85)
+
+print(
+    df.sort_values("translation_norm", ascending=False)
+      .groupby("branch")
+      .head(5)
+      .to_string(index=False)
+)
+
+print("\n" + "=" * 85)
+print("EXTREME RATIOS (<0.2 OR >5)")
+print("=" * 85)
+
+extreme = df[
+    (df["ratio"] < 0.2) |
+    (df["ratio"] > 5.0) |
+    (~np.isfinite(df["ratio"]))
+]
+
+print("Extreme ratio records:", len(extreme))
+print(extreme.groupby("branch").size().to_string())
+
+print("\nSaved:", OUT)
+print("Total audit rows:", len(df))

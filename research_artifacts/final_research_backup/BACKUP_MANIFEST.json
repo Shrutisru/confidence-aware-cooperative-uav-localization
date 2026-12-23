@@ -1,0 +1,25 @@
+{
+  "created": "2026-12-23T10:23:17.740058",
+  "primary_notebook": "week6_primary.ipynb",
+  "notebooks": {
+    "week6_primary.ipynb": {
+      "source": "/content/gdrive/MyDrive/Colab Notebooks/week6_improved.ipynb",
+      "backup": "/content/gdrive/MyDrive/academic_research_results/final_research_backup/week6_primary.ipynb",
+      "size_bytes": 11031701,
+      "sha256": "f1107bb92bfe2fa2ed8915e9edce506da88afe4d36a88514993c06dc10731be4"
+    },
+    "week6_previous_copy.ipynb": {
+      "source": "/content/gdrive/MyDrive/Colab Notebooks/Copy of week6_improved.ipynb",
+      "backup": "/content/gdrive/MyDrive/academic_research_results/final_research_backup/week6_previous_copy.ipynb",
+      "size_bytes": 2725620,
+      "sha256": "7901c9e85e17a854b626e4846c54a70bad469cdb8e6a15c977019a7f06c3cc8d"
+    },
+    "week6_recovery_backup.ipynb": {
+      "source": "/content/gdrive/MyDrive/academic_research_results/week6_recovery/week6_improved_backup.ipynb",
+      "backup": "/content/gdrive/MyDrive/academic_research_results/final_research_backup/week6_recovery_backup.ipynb",
+      "size_bytes": 9810038,
+      "sha256": "c6c016729aa1ac9b4e56f43a830f52b58f4292478f2ecd288ddc3a0a277d295a"
+    }
+  },
+  "week6_report": "WEEK6_FINAL_RESEARCH_REPORT.json"
+}

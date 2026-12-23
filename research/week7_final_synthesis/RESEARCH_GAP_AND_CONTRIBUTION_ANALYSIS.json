@@ -1,0 +1,21 @@
+{
+  "project": "Confidence-Weighted Cooperative Position Fusion for Multi-UAV Localization Under Degraded Visibility",
+  "status": "Preliminary evidence-based research gap analysis",
+  "recommended_positioning": "Experimental evaluation with transparent positive and negative findings",
+  "strongest_evidence": [
+    "Week4 condition-wise feature statistics and corrected statistical tests",
+    "Week5 geometric ratio fusion with calibration/holdout comparison",
+    "Week6 stereo-assisted metric VO with calibration-only rigid alignment",
+    "Week6 synthetic cooperative fusion comparison and block bootstrap"
+  ],
+  "unresolved_limitations": [
+    "No calibrated confidence estimator established",
+    "Pseudo-thermal representation is RGB-derived",
+    "Cooperative agents and relative measurements are synthetic/oracle-assisted",
+    "Only one EuRoC sequence",
+    "Week2 and Week3 evidence still requires verification"
+  ],
+  "recommended_title": "An Experimental Evaluation of Visual Localization, Pseudo-Thermal Representation Fusion, and Synthetic Cooperative Position Estimation Under Degraded Visibility",
+  "review_scope": "Preliminary, not exhaustive systematic review",
+  "created": "2026-12-23T11:18:59.245224"
+}

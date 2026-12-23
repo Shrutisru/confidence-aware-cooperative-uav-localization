@@ -1,0 +1,272 @@
+{
+  "project_title": "Confidence-Weighted Cooperative Position Fusion for Multi-UAV Localization Under Degraded Visibility",
+  "synthesis_date": "2026-12-23T10:20:00.219989",
+  "week2": {
+    "status": "Quantitative results not found in expected results root",
+    "decision": "Do not report unverified RGB-only VO metrics"
+  },
+  "week3": {
+    "status": "Quantitative results not found in expected results root",
+    "decision": "Do not report unverified degradation metrics"
+  },
+  "week4": {
+    "status": "Statistical analysis available",
+    "sample_count_per_condition": 84,
+    "inlier_ratio_error_correlation": {
+      "clean": {
+        "spearman_rho": -0.3696030800640122,
+        "holm_adjusted_p": 0.0064799378939431
+      },
+      "fog": {
+        "spearman_rho": -0.4832672019825521,
+        "holm_adjusted_p": 4.507742277693415e-05
+      },
+      "smoke": {
+        "spearman_rho": -0.3140274979056636,
+        "holm_adjusted_p": 0.0290112589821216
+      },
+      "low_light": {
+        "spearman_rho": -0.5767657542086425,
+        "holm_adjusted_p": 1.403588607522594e-07
+      }
+    },
+    "friedman_results": [
+      {
+        "metric": "good_match_count",
+        "statistic": 171.1411764705883,
+        "p_value": 7.2160377610575145e-37,
+        "significant": true
+      },
+      {
+        "metric": "inlier_count",
+        "statistic": 10.505376344086164,
+        "p_value": 0.0147244706223267,
+        "significant": true
+      },
+      {
+        "metric": "inlier_ratio",
+        "statistic": 5.9607609988110335,
+        "p_value": 0.1135349724616944,
+        "significant": false
+      },
+      {
+        "metric": "image_entropy",
+        "statistic": 250.3411764705884,
+        "p_value": 5.521218980531545e-54,
+        "significant": true
+      }
+    ],
+    "interpretation": "Inlier ratio is associated with motion error across conditions, but its overall condition difference is not statistically significant. It is not an established calibrated confidence estimator."
+  },
+  "week5": {
+    "status": "Deterministic five-branch ratio evaluation completed",
+    "holdout_frames_common": 334,
+    "calibration_frames": 221,
+    "mean_ratio_error": {
+      "RGB_only": 0.20921,
+      "pseudo_only": 0.19945,
+      "arithmetic_fusion": 0.16034,
+      "geometric_fusion": 0.15461,
+      "confidence_weighted": 0.15531
+    },
+    "interpretation": "Fusion methods improved the ratio metric over RGB-only. However, confidence weighting did not demonstrate a reliable improvement over equal geometric fusion. These are ratio metrics, not trajectory localization metrics."
+  },
+  "week6": {
+    "status": "Final comparison verified from authoritative Week 6 report",
+    "agents": 5,
+    "simulation_type": "Synthetic multi-agent simulation from one EuRoC trajectory",
+    "holdout_protocol": "First 25% calibration, remaining 75% evaluation",
+    "methods": [
+      {
+        "method": "Independent odometry",
+        "ATE_mean_m": 4.374818726127704,
+        "ATE_RMSE_m": 4.598226160445406,
+        "ATE_median_m": 4.575312724111111,
+        "RPE_1_RMSE_m": 0.0170349546020053,
+        "RPE_5_RMSE_m": 0.0764449341580195,
+        "RPE_10_RMSE_m": 0.1442422165273292,
+        "RPE_20_RMSE_m": 0.2628986692784203
+      },
+      {
+        "method": "Frame-wise fusion",
+        "ATE_mean_m": 4.425559804212576,
+        "ATE_RMSE_m": 4.668986623094118,
+        "ATE_median_m": 4.5925923744268085,
+        "RPE_1_RMSE_m": 0.023737697073516,
+        "RPE_5_RMSE_m": 0.0735592375793307,
+        "RPE_10_RMSE_m": 0.1345479028655157,
+        "RPE_20_RMSE_m": 0.2419185112347727
+      },
+      {
+        "method": "Batch temporal smoothing",
+        "ATE_mean_m": 5.00189618545835,
+        "ATE_RMSE_m": 5.43203046923371,
+        "ATE_median_m": 4.482065209619707,
+        "RPE_1_RMSE_m": 0.0245395317778487,
+        "RPE_5_RMSE_m": 0.1135584380398263,
+        "RPE_10_RMSE_m": 0.2174659559665457,
+        "RPE_20_RMSE_m": 0.4165713758415786
+      }
+    ],
+    "main_findings": [
+      "Independent odometry achieved the lowest holdout ATE RMSE.",
+      "Frame-wise fusion improved 5, 10 and 20-frame RPE but worsened ATE and 1-frame RPE.",
+      "Batch temporal smoothing did not improve the evaluated metrics.",
+      "No overall cooperative localization improvement was established."
+    ],
+    "limitations": [
+      "Agents were synthetically generated from one EuRoC trajectory.",
+      "Relative-position measurements were generated from ground truth with Gaussian noise.",
+      "Communication range decisions used ground truth.",
+      "The simulation is oracle-assisted and is not real multi-UAV experimental validation.",
+      "Batch smoothing is offline, not a real-time method.",
+      "Results from one EuRoC sequence do not establish generalization."
+    ],
+    "decision": "Retain independent odometry as the strongest evaluated baseline; report cooperative fusion and batch smoothing as investigated methods with mixed or negative results."
+  },
+  "critical_limitations": [
+    "EuRoC MH_01_easy does not provide genuine thermal images.",
+    "Pseudo-thermal images are derived from RGB.",
+    "Cooperative agents are synthetic, not independently recorded UAVs.",
+    "Relative-position measurements use ground truth plus noise.",
+    "Communication range decisions use ground truth.",
+    "Stereo metric VO must not be presented as monocular RGB-only VO.",
+    "Full-GT alignment results must not be used as unbiased holdout evaluation.",
+    "Week 2 and Week 3 quantitative outputs remain unverified."
+  ],
+  "overall_conclusion": "The current evidence supports an evaluation-oriented research study of visual indicators, RGB-derived pseudo-thermal representations, and synthetic cooperative fusion under degraded visibility. It does not yet establish a generally reliable confidence-weighted cooperative UAV localization method.",
+  "week3_original_notebook_evidence": {
+    "status": "completed_original_notebook_evidence_recovered",
+    "source_notebook": "week_3.ipynb",
+    "dataset": "EuRoC MH_01_easy, cam0, 3638 usable frames",
+    "objective": "Evaluate RGB monocular VO under clean, fog, smoke and low-light degradation.",
+    "method": "ORB feature-based monocular VO with synthetic visibility degradation; ATE/RPE and tracking failure evaluation.",
+    "verified_results": {
+      "clean": {
+        "ate_rmse_m": 3.1467,
+        "rpe_rmse_m": 0.7779,
+        "failed_frame_pairs_pct": 28.7
+      },
+      "low_light": {
+        "ate_rmse_m": null,
+        "rpe_rmse_m": null,
+        "failed_frame_pairs_pct": 100.0,
+        "interpretation": "VO evaluation returned NaN metrics because tracking failed completely."
+      }
+    },
+    "fog_smoke": {
+      "experiments_present_in_notebook": true,
+      "quantitative_outputs_recovered": false,
+      "note": "Do not invent or infer numerical results; recover exact values from original notebook outputs/results when available."
+    },
+    "evidence_note": "The original notebook was executed and its outputs were recovered. Week3 is completed; this is evidence consolidation, not a rerun."
+  },
+  "week4_corrected_evidence": {
+    "status": "completed_original_and_corrected_analysis_recovered",
+    "source_notebook": "week4(A).ipynb",
+    "objective": "Evaluate feature count, RANSAC inlier ratio and image entropy as indicators associated with localization error.",
+    "indicators": [
+      "good_match_count",
+      "inlier_count",
+      "inlier_ratio",
+      "image_entropy"
+    ],
+    "corrected_dataset": {
+      "samples": 340,
+      "matched_samples_per_condition": 84,
+      "conditions": [
+        "clean",
+        "fog",
+        "smoke",
+        "lowlight"
+      ]
+    },
+    "condition_means": {
+      "good_match_count": {
+        "clean": 3066.75,
+        "fog": 2550.75,
+        "smoke": 2780.81,
+        "lowlight": 2656.53
+      },
+      "inlier_count": {
+        "clean": 581.95,
+        "fog": 280.93,
+        "smoke": 311.14,
+        "lowlight": 418.66
+      },
+      "inlier_ratio": {
+        "clean": 0.205,
+        "fog": 0.1429,
+        "smoke": 0.1351,
+        "lowlight": 0.1721
+      },
+      "image_entropy": {
+        "clean": 7.0408,
+        "fog": 6.4082,
+        "smoke": 7.4872,
+        "lowlight": 5.6226
+      }
+    },
+    "friedman_tests": {
+      "good_match_count": {
+        "statistic": 171.141176,
+        "p": 7.216038e-37,
+        "significant": true
+      },
+      "inlier_count": {
+        "statistic": 10.505376,
+        "p": 0.014724,
+        "significant": true
+      },
+      "inlier_ratio": {
+        "statistic": 5.960761,
+        "p": 0.113535,
+        "significant": false
+      },
+      "image_entropy": {
+        "statistic": 250.341176,
+        "p": 5.521219e-54,
+        "significant": true
+      }
+    },
+    "inlier_ratio_motion_error_spearman": {
+      "clean": {
+        "rho": -0.369603,
+        "holm_p": 0.006479938
+      },
+      "fog": {
+        "rho": -0.483267,
+        "holm_p": 4.507742e-05
+      },
+      "smoke": {
+        "rho": -0.314027,
+        "holm_p": 0.02901126
+      },
+      "lowlight": {
+        "rho": -0.576766,
+        "holm_p": 1.403589e-07
+      }
+    },
+    "holm_pairwise_note": "For inlier ratio, only fog versus lowlight remained significant after Holm correction (p=0.0491); other condition pairs were not significant.",
+    "scientific_interpretation": [
+      "Inlier ratio is negatively associated with motion error in all four conditions.",
+      "The overall condition effect on inlier ratio was not statistically significant.",
+      "These findings support an error-associated indicator, not a calibrated confidence estimator.",
+      "Do not claim that confidence calibration or reliable confidence weighting was established."
+    ],
+    "known_result_files": [
+      "corrected_confidence_dataset.csv",
+      "matched_confidence_dataset.csv",
+      "matched_confidence_statistics.csv",
+      "confidence_error_correlations.csv",
+      "corrected_friedman_results.csv",
+      "corrected_holm_results.csv",
+      "holm_corrected_statistics.csv"
+    ]
+  },
+  "week3_week4_consolidation": {
+    "updated_at": "2026-12-23T11:57:54",
+    "action": "Integrated recovered original notebook evidence; no experiments rerun.",
+    "scientific_caution": "Week3 fog/smoke numerical outputs remain unverified in the recovered excerpts. Week4 indicators are not a calibrated confidence estimator."
+  }
+}

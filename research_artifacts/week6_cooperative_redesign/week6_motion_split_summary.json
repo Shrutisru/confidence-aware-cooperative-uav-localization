@@ -1,0 +1,22 @@
+{
+  "calibration_frames": 909,
+  "holdout_frames": 2729,
+  "calibration_motion": {
+    "count": 908,
+    "median_m": 0.00033465906311381524,
+    "mean_m": 0.008745627445493608,
+    "p10_m": 3.79387903792508e-05,
+    "p90_m": 0.027669387174913768,
+    "p95_m": 0.032503036009896354
+  },
+  "holdout_motion": {
+    "count": 2729,
+    "median_m": 0.025410692370856695,
+    "mean_m": 0.02660671312543248,
+    "p10_m": 0.011780309162258482,
+    "p90_m": 0.04169651223792811,
+    "p95_m": 0.04569174703553852
+  },
+  "holdout_to_calibration_median_motion_ratio": 75.93008877280785,
+  "interpretation": "Large distribution shift indicates that a single calibration median step may not generalize to holdout."
+}

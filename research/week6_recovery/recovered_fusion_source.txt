@@ -1,0 +1,1923 @@
+WEEK 6 RECOVERED ORIGINAL SOURCE
+=====================================================================================
+Notebook: /content/gdrive/MyDrive/Colab Notebooks/week6_improved.ipynb
+
+
+=====================================================================================
+TARGET: def fuse( | CELL: 26
+=====================================================================================
+import json
+
+path = "/content/academic_research/week5.ipynb"
+
+with open(path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+source = "".join(nb["cells"][1]["source"]).splitlines()
+
+keywords = [
+    "def interpolate_gt",
+    "def umeyama_alignment",
+    "def fuse(",
+    "def evaluate_run",
+    "def fuse_rotations",
+    "def integrate"
+]
+
+for keyword in keywords:
+    print("\n" + "=" * 55)
+    print("SEARCH:", keyword)
+
+    matches = [
+        i for i, line in enumerate(source)
+        if keyword in line
+    ]
+
+    if matches:
+        for i in matches:
+            start = max(0, i - 2)
+            end = min(len(source), i + 8)
+
+            for j in range(start, end):
+                print(f"{j+1}: {source[j]}")
+    else:
+        print("Not found.")
+
+=====================================================================================
+TARGET: def fuse( | CELL: 102
+=====================================================================================
+# Find scale-related functions in the original source
+
+keywords = [
+    "def fuse(",
+    "def fuse_ratio(",
+    "step_scale",
+    "ratio_clip",
+    "RATIO_CLIP",
+    "scale_ratio"
+]
+
+for keyword in keywords:
+    print(f"\n{'='*65}")
+    print("SEARCH:", keyword)
+    print("="*65)
+
+    matches = [
+        i for i, line in enumerate(source)
+        if keyword.lower() in line.lower()
+    ]
+
+    if not matches:
+        print("Not found")
+        continue
+
+    for idx in matches[:5]:
+        start = max(0, idx - 5)
+        end = min(len(source), idx + 18)
+
+        print(f"\nSource lines {start} to {end}:")
+        print("".join(source[start:end]))
+
+=====================================================================================
+TARGET: def fuse( | CELL: 105
+=====================================================================================
+print("========== COMPLETE FUSION FUNCTION ==========")
+
+matches = [
+    i for i, line in enumerate(source)
+    if "def fuse(rgb, th, method" in line
+]
+
+if matches:
+    start = matches[0]
+    end = min(start + 90, len(source))
+
+    print("Source lines:", start, "to", end)
+    print("".join(source[start:end]))
+else:
+    print("Fusion function not found.")
+
+=====================================================================================
+TARGET: def fuse( | CELL: 153
+=====================================================================================
+print("=" * 75)
+print("WEEK 5 FUSION PIPELINE SOURCE AUDIT")
+print("=" * 75)
+
+for target in ["def fuse(", "def fuse_ratio(", "def evaluate_run("]:
+
+    print(f"\n{'=' * 25} {target} {'=' * 25}")
+
+    found = False
+
+    for i, line in enumerate(source):
+
+        if target in line:
+            found = True
+
+            start = max(0, i - 2)
+            end = min(len(source), i + 100)
+
+            for j in range(start, end):
+                print(f"{j:4d}: {source[j]}")
+
+            break
+
+    if not found:
+        print("Function not found in source list.")
+
+print("\nSOURCE AUDIT COMPLETED")
+
+=====================================================================================
+TARGET: def fuse( | CELL: 179
+=====================================================================================
+print("=" * 75)
+print("RECOVERING ORIGINAL FUSION SOURCE")
+print("=" * 75)
+
+for function_name in ["def fuse(", "def fuse_ratio(", "def fuse_rotations("]:
+
+    print(f"\n\nSEARCHING: {function_name}")
+    print("-" * 70)
+
+    matches = [
+        i for i, line in enumerate(source)
+        if function_name in line
+    ]
+
+    if not matches:
+        print("Function not found in source.")
+        continue
+
+    for start in matches:
+
+        end = start + 1
+
+        while end < len(source):
+
+            line = source[end]
+
+            if line.startswith("def ") or line.startswith("class "):
+                break
+
+            end += 1
+
+        print(f"\nSource lines {start} to {end - 1}:\n")
+
+        print("\n".join(source[start:end]))
+
+
+print("\nSOURCE RECOVERY COMPLETED")
+
+=====================================================================================
+TARGET: def fuse( | CELL: 345
+=====================================================================================
+import json
+import numpy as np
+
+notebook_path = "/content/gdrive/MyDrive/Colab Notebooks/week6_improved.ipynb"
+
+with open(notebook_path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+keywords = [
+    "def fuse_ratio",
+    "def estimate_pair_checked",
+    "def fuse(",
+    "def make_grid",
+    "def local_states",
+    "def truth",
+    "RATIO_CLIP",
+    "AGENT_SETUP",
+    "CALIB_FRAC",
+    "T_REF"
+]
+
+output_path = "/content/week6_ratio_timestamp_audit.txt"
+
+with open(output_path, "w", encoding="utf-8") as out:
+
+    out.write("WEEK 6 RATIO AND TIMESTAMP AUDIT\n")
+    out.write("=" * 85 + "\n")
+
+    # Extract relevant notebook source
+    for idx, cell in enumerate(nb["cells"]):
+        if cell["cell_type"] != "code":
+            continue
+
+        lines = "".join(cell.get("source", [])).splitlines()
+
+        matched = [
+            i for i, line in enumerate(lines)
+            if any(k.lower() in line.lower() for k in keywords)
+        ]
+
+        if not matched:
+            continue
+
+        out.write(f"\n\nNOTEBOOK CELL INDEX: {idx}\n")
+        out.write("-" * 85 + "\n")
+
+        shown = set()
+
+        for m in matched:
+            for j in range(max(0, m-5), min(len(lines), m+25)):
+                if j not in shown:
+                    out.write(f"{j+1:4}: {lines[j]}\n")
+                    shown.add(j)
+
+    # Timestamp range checks, if notebook variables exist
+    out.write("\n\nRUNTIME TIMESTAMP CHECKS\n")
+    out.write("=" * 85 + "\n")
+
+    if "gt_time" in globals():
+        out.write(f"GT range: {gt_time.min()} to {gt_time.max()}\n")
+
+    if "cam_df" in globals():
+        cam_ts = cam_df[cam_time_col].to_numpy(dtype=np.int64)
+
+        out.write(
+            f"Camera range: {cam_ts.min()} to {cam_ts.max()}\n"
+        )
+
+        out.write(
+            f"Camera frames: {len(cam_ts)}\n"
+        )
+
+        if "gt_time" in globals():
+            out.write(
+                f"Camera timestamps outside GT range: "
+                f"{np.sum((cam_ts < gt_time.min()) | (cam_ts > gt_time.max()))}\n"
+            )
+
+    if "raw_runs" in globals() and "grid_s" in globals():
+
+        out.write("\nAgent interpolation coverage:\n")
+
+        for name, cond, lag in AGENT_SETUP:
+
+            run = raw_runs[name]
+
+            raw_ts = (
+                run["timestamps"].astype(np.float64) - T_REF
+            ) / 1e9
+
+            local_times = grid_s - lag
+
+            outside = (
+                (local_times < raw_ts.min()) |
+                (local_times > raw_ts.max())
+            )
+
+            out.write(
+                f"{name}: raw range=({raw_ts.min():.6f}, "
+                f"{raw_ts.max():.6f}), "
+                f"requested range=({local_times.min():.6f}, "
+                f"{local_times.max():.6f}), "
+                f"outside={outside.sum()}/{len(outside)}\n"
+            )
+
+from google.colab import files
+files.download(output_path)
+
+=====================================================================================
+TARGET: def fuse( | CELL: 346
+=====================================================================================
+import json
+import re
+
+notebook_path = "/content/gdrive/MyDrive/Colab Notebooks/week6_improved.ipynb"
+
+with open(notebook_path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+source = "".join(nb["cells"][1]["source"]).splitlines()
+
+targets = [
+    "def interpolate_gt",
+    "def fuse(",
+    "def fuse_ratio",
+    "def fuse_rotations",
+    "def get_triplet_scale_ratio",
+    "def make_grid",
+    "class Agent"
+]
+
+constants = [
+    "AGENT_SETUP",
+    "CALIB_FRAC",
+    "WEIGHT_POWER",
+    "RATIO_CLIP",
+    "T_REF"
+]
+
+output_path = "/content/week6_original_estimator_source.txt"
+
+with open(output_path, "w", encoding="utf-8") as out:
+
+    out.write("WEEK 6 ORIGINAL ESTIMATOR SOURCE\n")
+    out.write("=" * 90 + "\n")
+
+    for target in targets:
+
+        matches = [
+            i for i, line in enumerate(source)
+            if line.strip().startswith(target)
+        ]
+
+        for start in matches:
+
+            end = start + 1
+
+            while end < len(source):
+                line = source[end]
+
+                if (
+                    line.startswith("def ")
+                    or line.startswith("class ")
+                ):
+                    break
+
+                end += 1
+
+            out.write(f"\n\n{target}\n")
+            out.write("-" * 90 + "\n")
+
+            for i in range(start, end):
+                out.write(f"{i+1:5}: {source[i]}\n")
+
+    out.write("\n\nCONFIGURATION DEFINITIONS\n")
+    out.write("=" * 90 + "\n")
+
+    for i, line in enumerate(source):
+        if any(
+            re.match(rf"^\s*{name}\s*=", line)
+            for name in constants
+        ):
+            out.write(f"{i+1:5}: {line}\n")
+
+from google.colab import files
+files.download(output_path)
+
+=====================================================================================
+TARGET: def fuse( | CELL: 350
+=====================================================================================
+import json
+
+notebook_path = "/content/gdrive/MyDrive/Colab Notebooks/week6_improved.ipynb"
+
+with open(notebook_path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+terms = [
+    "fuse_ratio",
+    "get_triplet_scale_ratio",
+    "fuse_rotations",
+    "def make_grid",
+    "class Agent",
+    "def fuse("
+]
+
+for term in terms:
+
+    print("\n" + "=" * 65)
+    print("SEARCH:", term)
+    print("=" * 65)
+
+    matches = []
+
+    for ci, cell in enumerate(nb["cells"]):
+
+        if cell.get("cell_type") != "code":
+            continue
+
+        source = "".join(cell.get("source", []))
+
+        for line_no, line in enumerate(source.splitlines(), 1):
+
+            if term in line:
+                matches.append((ci, line_no, line.strip()))
+
+    if not matches:
+        print("No occurrence found.")
+    else:
+        for ci, line_no, line in matches[:20]:
+            print(f"Cell {ci}, Line {line_no}: {line}")
+
+        if len(matches) > 20:
+            print(f"... and {len(matches)-20} more occurrences.")
+
+=====================================================================================
+TARGET: def fuse( | CELL: 365
+=====================================================================================
+import os
+
+print("=" * 65)
+print("SOURCE VARIABLE CHECK")
+print("=" * 65)
+
+if "source" in globals():
+    print("source variable: AVAILABLE")
+    print("Total lines:", len(source))
+
+    print("\nFUSE FUNCTION SOURCE:")
+    for i, line in enumerate(source):
+        if line.startswith("def fuse("):
+            for j in range(i, min(i + 110, len(source))):
+                print(f"{j+1}: {source[j]}")
+            break
+else:
+    print("source variable: NOT AVAILABLE")
+
+
+print("\n" + "=" * 65)
+print("WEEK 6 NOTEBOOK CHECK")
+print("=" * 65)
+
+paths = [
+    "/content/gdrive/MyDrive/Colab Notebooks/week6_improved.ipynb",
+    "/content/gdrive/MyDrive/Colab Notebooks/Copy of week6_improved.ipynb"
+]
+
+for path in paths:
+    print(path, "->", os.path.exists(path))
+
+=====================================================================================
+TARGET: def fuse( | CELL: 366
+=====================================================================================
+import json
+
+path = "/content/gdrive/MyDrive/Colab Notebooks/week6_improved.ipynb"
+
+with open(path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+print("Notebook cells:", len(nb["cells"]))
+
+keywords = ["def fuse(", "def fuse_ratio(", "def fuse_rotations("]
+
+for keyword in keywords:
+    print("\n" + "=" * 65)
+    print("SEARCH:", keyword)
+
+    found = 0
+
+    for i, cell in enumerate(nb["cells"]):
+        code = "".join(cell.get("source", []))
+
+        if keyword in code:
+            found += 1
+            print(f"\nFound in notebook cell {i}")
+            lines = code.splitlines()
+
+            for j, line in enumerate(lines):
+                if keyword in line:
+                    for k in range(j, min(j + 100, len(lines))):
+                        print(f"{k+1}: {lines[k]}")
+                    break
+
+    if found == 0:
+        print("NOT FOUND")
+
+print("\nSOURCE SEARCH COMPLETED")
+
+=====================================================================================
+TARGET: def fuse( | CELL: 368
+=====================================================================================
+import os
+import json
+import shutil
+from datetime import datetime
+
+BASE = "/content/gdrive/MyDrive/Colab Notebooks"
+SAVE_DIR = (
+    "/content/gdrive/MyDrive/"
+    "academic_research_results/week6_recovery"
+)
+
+os.makedirs(SAVE_DIR, exist_ok=True)
+
+notebook_path = os.path.join(BASE, "week6_improved.ipynb")
+
+assert os.path.exists(notebook_path), "Week 6 notebook not found!"
+
+with open(notebook_path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+# Preserve the exact notebook
+backup_path = os.path.join(
+    SAVE_DIR, "week6_improved_backup.ipynb"
+)
+
+shutil.copy2(notebook_path, backup_path)
+
+# Extract relevant source cells
+keywords = [
+    "def fuse(",
+    "def fuse_ratio(",
+    "def fuse_segment_aware(",
+    "def fuse_anchored_ratio_propagation(",
+    "def evaluate_run_calibration_only(",
+    "def fit_sim3(",
+    "def simulate(",
+    "class Agent",
+    "def make_grid("
+]
+
+source_path = os.path.join(
+    SAVE_DIR, "week6_relevant_source_audit.txt"
+)
+
+with open(source_path, "w", encoding="utf-8") as out:
+
+    out.write("WEEK 6 SOURCE BACKUP\n")
+    out.write("=" * 85 + "\n")
+    out.write(f"Saved: {datetime.now().isoformat()}\n")
+
+    for idx, cell in enumerate(nb["cells"]):
+
+        if cell.get("cell_type") != "code":
+            continue
+
+        code = "".join(cell.get("source", []))
+
+        if any(k in code for k in keywords):
+
+            out.write("\n\n")
+            out.write("=" * 85 + "\n")
+            out.write(f"NOTEBOOK CELL INDEX: {idx}\n")
+            out.write("=" * 85 + "\n")
+            out.write(code)
+
+# Check current runtime state
+important = [
+    "agents", "raw_runs", "raw_confidences",
+    "alignment_records", "fusion_data",
+    "rgb_branches", "thermal_branch",
+    "grid_s", "states0", "truth0"
+]
+
+runtime_status = {}
+
+for name in important:
+    runtime_status[name] = name in globals()
+
+manifest = {
+    "saved_at": datetime.now().isoformat(),
+    "notebook_backup": backup_path,
+    "source_backup": source_path,
+    "notebook_cells": len(nb["cells"]),
+    "runtime_variables": runtime_status,
+    "checkpoint_warning": (
+        "Previous runtime checkpoint contained zero objects; "
+        "this backup preserves notebook and source, not experiment arrays."
+    )
+}
+
+manifest_path = os.path.join(
+    SAVE_DIR, "week6_recovery_manifest.json"
+)
+
+with open(manifest_path, "w", encoding="utf-8") as f:
+    json.dump(manifest, f, indent=2)
+
+print("=" * 70)
+print("WEEK 6 BACKUP VERIFICATION")
+print("=" * 70)
+
+print("Notebook backup:", os.path.exists(backup_path))
+print("Source backup:", os.path.exists(source_path))
+print("Notebook cells:", len(nb["cells"]))
+print("Source size:", round(os.path.getsize(source_path)/1024, 2), "KB")
+
+print("\nRUNTIME VARIABLES")
+
+for name, available in runtime_status.items():
+    print(f"{name:25s}: {'AVAILABLE' if available else 'MISSING'}")
+
+print("\nBACKUP DIRECTORY:", SAVE_DIR)
+print("\nBACKUP COMPLETED")
+
+=====================================================================================
+TARGET: def fuse( | CELL: 372
+=====================================================================================
+import json
+import os
+
+NOTEBOOK = (
+    "/content/gdrive/MyDrive/Colab Notebooks/"
+    "week6_improved.ipynb"
+)
+
+OUT = (
+    "/content/gdrive/MyDrive/academic_research_results/"
+    "week6_recovery/original_fusion_function_source.txt"
+)
+
+with open(NOTEBOOK, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+matches = []
+
+for idx, cell in enumerate(nb["cells"]):
+    if cell.get("cell_type") != "code":
+        continue
+
+    source = "".join(cell.get("source", []))
+    lines = source.splitlines()
+
+    for i, line in enumerate(lines):
+        if line.strip().startswith("def fuse("):
+            matches.append((idx, i, source))
+            break
+
+print("=" * 75)
+print("ORIGINAL FUSION FUNCTION SOURCE")
+print("=" * 75)
+print("Matching cells:", len(matches))
+
+with open(OUT, "w", encoding="utf-8") as f:
+    for cell_idx, line_idx, source in matches:
+        f.write(f"\n\nNOTEBOOK CELL: {cell_idx}\n")
+        f.write("=" * 75 + "\n")
+        f.write(source)
+
+        print("\nCell:", cell_idx)
+        print("Source lines:", len(source.splitlines()))
+        print("\n".join(source.splitlines()))
+
+print("\nSaved:", OUT)
+
+=====================================================================================
+TARGET: def fuse( | CELL: 376
+=====================================================================================
+import json
+
+NOTEBOOK = (
+    "/content/gdrive/MyDrive/Colab Notebooks/"
+    "week6_improved.ipynb"
+)
+
+with open(NOTEBOOK, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+source = "".join(nb["cells"][1].get("source", []))
+lines = source.splitlines()
+
+targets = [
+    "def fuse(",
+    "def fuse_ratio(",
+    "def fuse_rotations("
+]
+
+print("=" * 85)
+print("ORIGINAL ESTIMATOR — COMPLETE FUNCTION EXTRACTION")
+print("=" * 85)
+
+for target in targets:
+
+    matches = [
+        i for i, line in enumerate(lines)
+        if line.strip().startswith(target)
+    ]
+
+    for start in matches:
+
+        end = start + 1
+
+        while end < len(lines):
+            line = lines[end]
+
+            if line and not line[0].isspace():
+                if line.startswith("def ") or line.startswith("class "):
+                    break
+
+            end += 1
+
+        print(f"\n{'='*85}")
+        print(f"{target} | Lines {start+1}-{end}")
+        print("=" * 85)
+
+        print("\n".join(lines[start:end]))
+
+
+=====================================================================================
+TARGET: def fuse( | CELL: 378
+=====================================================================================
+import json
+import os
+
+paths = {
+    "main": "/content/gdrive/MyDrive/Colab Notebooks/week6_improved.ipynb",
+    "copy": "/content/gdrive/MyDrive/Colab Notebooks/Copy of week6_improved.ipynb"
+}
+
+for name, path in paths.items():
+
+    print("\n" + "=" * 75)
+    print("NOTEBOOK:", name)
+    print("=" * 75)
+
+    with open(path, "r", encoding="utf-8") as f:
+        nb = json.load(f)
+
+    for i, cell in enumerate(nb["cells"]):
+
+        if cell["cell_type"] != "code":
+            continue
+
+        src = "".join(cell.get("source", []))
+
+        if any(x in src for x in [
+            "def fuse(",
+            "def fuse_ratio(",
+            "def fuse_rotations("
+        ]):
+            print(
+                f"Cell {i}: "
+                f"{len(src.splitlines())} lines"
+            )
+            for line in src.splitlines():
+                if line.strip().startswith("def "):
+                    print(" ", line.strip())
+
+print("\nRECOVERY COMPARISON COMPLETED")
+
+=====================================================================================
+TARGET: def fuse( | CELL: 395
+=====================================================================================
+import re
+
+print("=" * 90)
+print("WEEK 6 SOURCE CODE RECOVERY")
+print("=" * 90)
+
+patterns = [
+    "def fuse(",
+    "def evaluate_run(",
+    "def interpolate_gt(",
+    "def umeyama_alignment(",
+    "fusion_data",
+    "raw_runs",
+    "alignment_records",
+    "truth0",
+    "positions",
+    "timestamps",
+    "fuse_segment_aware",
+    "fuse_observed_scale_only",
+]
+
+for pattern in patterns:
+    matches = []
+
+    for i, item in enumerate(results):
+        if isinstance(item, str) and pattern.lower() in item.lower():
+            matches.append(i)
+
+    print(f"\n{pattern}: {len(matches)} matches")
+    print("Indices:", matches[:30])
+
+    for idx in matches[:3]:
+        item = results[idx]
+        lines = item.splitlines()
+
+        print(f"\n--- MATCH AT INDEX {idx} ---")
+        print("\n".join(lines[:35]))
+
+print("\n" + "=" * 90)
+print("SOURCE RECOVERY SEARCH COMPLETE")
+print("=" * 90)
+
+=====================================================================================
+TARGET: def evaluate_run( | CELL: 153
+=====================================================================================
+print("=" * 75)
+print("WEEK 5 FUSION PIPELINE SOURCE AUDIT")
+print("=" * 75)
+
+for target in ["def fuse(", "def fuse_ratio(", "def evaluate_run("]:
+
+    print(f"\n{'=' * 25} {target} {'=' * 25}")
+
+    found = False
+
+    for i, line in enumerate(source):
+
+        if target in line:
+            found = True
+
+            start = max(0, i - 2)
+            end = min(len(source), i + 100)
+
+            for j in range(start, end):
+                print(f"{j:4d}: {source[j]}")
+
+            break
+
+    if not found:
+        print("Function not found in source list.")
+
+print("\nSOURCE AUDIT COMPLETED")
+
+=====================================================================================
+TARGET: def evaluate_run( | CELL: 395
+=====================================================================================
+import re
+
+print("=" * 90)
+print("WEEK 6 SOURCE CODE RECOVERY")
+print("=" * 90)
+
+patterns = [
+    "def fuse(",
+    "def evaluate_run(",
+    "def interpolate_gt(",
+    "def umeyama_alignment(",
+    "fusion_data",
+    "raw_runs",
+    "alignment_records",
+    "truth0",
+    "positions",
+    "timestamps",
+    "fuse_segment_aware",
+    "fuse_observed_scale_only",
+]
+
+for pattern in patterns:
+    matches = []
+
+    for i, item in enumerate(results):
+        if isinstance(item, str) and pattern.lower() in item.lower():
+            matches.append(i)
+
+    print(f"\n{pattern}: {len(matches)} matches")
+    print("Indices:", matches[:30])
+
+    for idx in matches[:3]:
+        item = results[idx]
+        lines = item.splitlines()
+
+        print(f"\n--- MATCH AT INDEX {idx} ---")
+        print("\n".join(lines[:35]))
+
+print("\n" + "=" * 90)
+print("SOURCE RECOVERY SEARCH COMPLETE")
+print("=" * 90)
+
+=====================================================================================
+TARGET: def interpolate_gt( | CELL: 28
+=====================================================================================
+# Prepare ground-truth arrays
+gt_time = gt_df[gt_time_col].to_numpy(dtype=np.float64)
+
+gt_position = np.column_stack([
+    gt_df[gt_x_col].to_numpy(dtype=np.float64),
+    gt_df[gt_y_col].to_numpy(dtype=np.float64),
+    gt_df[gt_z_col].to_numpy(dtype=np.float64)
+])
+
+gt_time, unique_idx = np.unique(gt_time, return_index=True)
+gt_position = gt_position[unique_idx]
+
+
+# Restore interpolation function
+def interpolate_gt(ts_ns):
+    return np.column_stack([
+        np.interp(
+            ts_ns.astype(np.float64),
+            gt_time,
+            gt_position[:, axis]
+        )
+        for axis in range(3)
+    ])
+
+
+# Restore original Umeyama function for reference
+def umeyama_alignment(source, target, with_scale=True):
+    source = np.asarray(source)
+    target = np.asarray(target)
+
+    n = source.shape[0]
+
+    mu_s = source.mean(axis=0)
+    mu_t = target.mean(axis=0)
+
+    sc = source - mu_s
+    tc = target - mu_t
+
+    U, D, Vt = np.linalg.svd((tc.T @ sc) / n)
+
+    S = np.eye(3)
+
+    if np.linalg.det(U @ Vt) < 0:
+        S[-1, -1] = -1
+
+    R = U @ S @ Vt
+
+    var = np.sum(sc ** 2) / n
+
+    scale = (
+        np.sum(D * np.diag(S)) / var
+        if with_scale and var > 1e-12
+        else 1.0
+    )
+
+    t = mu_t - scale * (R @ mu_s)
+
+    return scale * (R @ source.T).T + t, scale
+
+
+# Restore Week 5 fusion functions without running experiments
+with open("/content/academic_research/week5.ipynb", "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+week5_source = "".join(nb["cells"][1]["source"]).splitlines()
+
+exec("\n".join(week5_source[485:570]), globals())
+
+
+print("Ground truth restored:", gt_position.shape)
+print("Interpolation function:", callable(interpolate_gt))
+print("Umeyama function:", callable(umeyama_alignment))
+print("Fusion function:", callable(fuse))
+print("Rotation fusion:", callable(fuse_rotations))
+print("Ratio fusion:", callable(fuse_ratio))
+
+=====================================================================================
+TARGET: def interpolate_gt( | CELL: 395
+=====================================================================================
+import re
+
+print("=" * 90)
+print("WEEK 6 SOURCE CODE RECOVERY")
+print("=" * 90)
+
+patterns = [
+    "def fuse(",
+    "def evaluate_run(",
+    "def interpolate_gt(",
+    "def umeyama_alignment(",
+    "fusion_data",
+    "raw_runs",
+    "alignment_records",
+    "truth0",
+    "positions",
+    "timestamps",
+    "fuse_segment_aware",
+    "fuse_observed_scale_only",
+]
+
+for pattern in patterns:
+    matches = []
+
+    for i, item in enumerate(results):
+        if isinstance(item, str) and pattern.lower() in item.lower():
+            matches.append(i)
+
+    print(f"\n{pattern}: {len(matches)} matches")
+    print("Indices:", matches[:30])
+
+    for idx in matches[:3]:
+        item = results[idx]
+        lines = item.splitlines()
+
+        print(f"\n--- MATCH AT INDEX {idx} ---")
+        print("\n".join(lines[:35]))
+
+print("\n" + "=" * 90)
+print("SOURCE RECOVERY SEARCH COMPLETE")
+print("=" * 90)
+
+=====================================================================================
+TARGET: def umeyama_alignment( | CELL: 28
+=====================================================================================
+# Prepare ground-truth arrays
+gt_time = gt_df[gt_time_col].to_numpy(dtype=np.float64)
+
+gt_position = np.column_stack([
+    gt_df[gt_x_col].to_numpy(dtype=np.float64),
+    gt_df[gt_y_col].to_numpy(dtype=np.float64),
+    gt_df[gt_z_col].to_numpy(dtype=np.float64)
+])
+
+gt_time, unique_idx = np.unique(gt_time, return_index=True)
+gt_position = gt_position[unique_idx]
+
+
+# Restore interpolation function
+def interpolate_gt(ts_ns):
+    return np.column_stack([
+        np.interp(
+            ts_ns.astype(np.float64),
+            gt_time,
+            gt_position[:, axis]
+        )
+        for axis in range(3)
+    ])
+
+
+# Restore original Umeyama function for reference
+def umeyama_alignment(source, target, with_scale=True):
+    source = np.asarray(source)
+    target = np.asarray(target)
+
+    n = source.shape[0]
+
+    mu_s = source.mean(axis=0)
+    mu_t = target.mean(axis=0)
+
+    sc = source - mu_s
+    tc = target - mu_t
+
+    U, D, Vt = np.linalg.svd((tc.T @ sc) / n)
+
+    S = np.eye(3)
+
+    if np.linalg.det(U @ Vt) < 0:
+        S[-1, -1] = -1
+
+    R = U @ S @ Vt
+
+    var = np.sum(sc ** 2) / n
+
+    scale = (
+        np.sum(D * np.diag(S)) / var
+        if with_scale and var > 1e-12
+        else 1.0
+    )
+
+    t = mu_t - scale * (R @ mu_s)
+
+    return scale * (R @ source.T).T + t, scale
+
+
+# Restore Week 5 fusion functions without running experiments
+with open("/content/academic_research/week5.ipynb", "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+week5_source = "".join(nb["cells"][1]["source"]).splitlines()
+
+exec("\n".join(week5_source[485:570]), globals())
+
+
+print("Ground truth restored:", gt_position.shape)
+print("Interpolation function:", callable(interpolate_gt))
+print("Umeyama function:", callable(umeyama_alignment))
+print("Fusion function:", callable(fuse))
+print("Rotation fusion:", callable(fuse_rotations))
+print("Ratio fusion:", callable(fuse_ratio))
+
+=====================================================================================
+TARGET: def umeyama_alignment( | CELL: 395
+=====================================================================================
+import re
+
+print("=" * 90)
+print("WEEK 6 SOURCE CODE RECOVERY")
+print("=" * 90)
+
+patterns = [
+    "def fuse(",
+    "def evaluate_run(",
+    "def interpolate_gt(",
+    "def umeyama_alignment(",
+    "fusion_data",
+    "raw_runs",
+    "alignment_records",
+    "truth0",
+    "positions",
+    "timestamps",
+    "fuse_segment_aware",
+    "fuse_observed_scale_only",
+]
+
+for pattern in patterns:
+    matches = []
+
+    for i, item in enumerate(results):
+        if isinstance(item, str) and pattern.lower() in item.lower():
+            matches.append(i)
+
+    print(f"\n{pattern}: {len(matches)} matches")
+    print("Indices:", matches[:30])
+
+    for idx in matches[:3]:
+        item = results[idx]
+        lines = item.splitlines()
+
+        print(f"\n--- MATCH AT INDEX {idx} ---")
+        print("\n".join(lines[:35]))
+
+print("\n" + "=" * 90)
+print("SOURCE RECOVERY SEARCH COMPLETE")
+print("=" * 90)
+
+=====================================================================================
+TARGET: def fuse_segment_aware( | CELL: 180
+=====================================================================================
+import numpy as np
+
+def fuse_segment_aware(rgb, th, method, power=None):
+
+    power = WEIGHT_POWER if power is None else power
+
+    n = len(cam_df)
+    ts_all = cam_df[cam_time_col].to_numpy(dtype=np.int64)
+
+    R_wc = np.eye(3)
+    t_wc = np.zeros((3, 1))
+
+    positions = [t_wc.reshape(3)]
+    rotations = [R_wc.copy()]
+    timestamps = [int(ts_all[0])]
+
+    step_scale = 1.0
+    previous_ratio_index = None
+
+    n_both = n_single = 0
+    n_scale_updates = 0
+    n_skipped_gap = 0
+    n_missing_ratio = 0
+
+    for i in range(1, n):
+
+        use_r = bool(rgb["valid"][i]) and method != "thermal_only"
+        use_t = bool(th["valid"][i]) and method != "rgb_only"
+
+        if not (use_r or use_t):
+            continue
+
+        if use_r and use_t:
+
+            if method == "naive":
+                w_r = w_t = 0.5
+
+            else:
+                c_r = max(
+                    float(np.nan_to_num(rgb["conf"][i], nan=0.5)),
+                    1e-3
+                )
+                c_t = max(
+                    float(np.nan_to_num(th["conf"][i], nan=0.5)),
+                    1e-3
+                )
+
+                w_r = c_r ** power
+                w_t = c_t ** power
+
+                total = w_r + w_t
+                w_r, w_t = w_r / total, w_t / total
+
+            n_both += 1
+
+            R_rel = fuse_rotations(
+                rgb["R"][i],
+                th["R"][i],
+                w_t
+            )
+
+            d = (
+                w_r * rgb["t"][i]
+                + w_t * th["t"][i]
+            )
+
+            if (
+                np.dot(rgb["t"][i], th["t"][i]) < 0
+                or np.linalg.norm(d) < 1e-6
+            ):
+                d = (
+                    rgb["t"][i]
+                    if w_r >= w_t
+                    else th["t"][i]
+                )
+
+            t_dir = d / np.linalg.norm(d)
+
+        elif use_r:
+
+            w_r, w_t = 1.0, 0.0
+            R_rel = rgb["R"][i]
+            t_dir = rgb["t"][i]
+            n_single += 1
+
+        else:
+
+            w_r, w_t = 0.0, 1.0
+            R_rel = th["R"][i]
+            t_dir = th["t"][i]
+            n_single += 1
+
+        # Check actual ratio availability
+        r_rgb = (
+            float(rgb["ratio"][i])
+            if use_r else np.nan
+        )
+
+        r_th = (
+            float(th["ratio"][i])
+            if use_t else np.nan
+        )
+
+        valid_rgb_ratio = np.isfinite(r_rgb) and r_rgb > 0
+        valid_th_ratio = np.isfinite(r_th) and r_th > 0
+
+        has_ratio = valid_rgb_ratio or valid_th_ratio
+
+        if has_ratio:
+
+            ratio = fuse_ratio(
+                r_rgb,
+                r_th,
+                w_r,
+                w_t
+            )
+
+            if previous_ratio_index is None:
+
+                # First ratio establishes the segment.
+                n_skipped_gap += 1
+
+            elif i - previous_ratio_index == 1:
+
+                # Update only for consecutive ratio measurements.
+                step_scale *= float(
+                    np.clip(
+                        ratio,
+                        RATIO_CLIP[0],
+                        RATIO_CLIP[1]
+                    )
+                )
+
+                n_scale_updates += 1
+
+            else:
+
+                # New segment: skip first ratio after the gap.
+                n_skipped_gap += 1
+
+            previous_ratio_index = i
+
+        else:
+            n_missing_ratio += 1
+
+        R_wc = R_wc @ R_rel.T
+
+        t_wc = (
+            t_wc
+            - R_wc @ (t_dir * step_scale).reshape(3, 1)
+        )
+
+        positions.append(t_wc.reshape(3))
+        rotations.append(R_wc.copy())
+        timestamps.append(int(ts_all[i]))
+
+    return {
+        "method": method,
+        "positions": np.asarray(positions, dtype=np.float64),
+        "rotations": np.asarray(rotations, dtype=np.float64),
+        "timestamps": np.asarray(timestamps, dtype=np.int64),
+        "scale_updates": n_scale_updates,
+        "skipped_segment_starts": n_skipped_gap,
+        "missing_ratios": n_missing_ratio,
+        "coverage_pct": (
+            100.0 * (len(positions) - 1) / (n - 1)
+        )
+    }
+
+
+print("Segment-aware fusion function created.")
+print("Original fuse() remains unchanged.")
+
+=====================================================================================
+TARGET: def fuse_segment_aware( | CELL: 368
+=====================================================================================
+import os
+import json
+import shutil
+from datetime import datetime
+
+BASE = "/content/gdrive/MyDrive/Colab Notebooks"
+SAVE_DIR = (
+    "/content/gdrive/MyDrive/"
+    "academic_research_results/week6_recovery"
+)
+
+os.makedirs(SAVE_DIR, exist_ok=True)
+
+notebook_path = os.path.join(BASE, "week6_improved.ipynb")
+
+assert os.path.exists(notebook_path), "Week 6 notebook not found!"
+
+with open(notebook_path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+# Preserve the exact notebook
+backup_path = os.path.join(
+    SAVE_DIR, "week6_improved_backup.ipynb"
+)
+
+shutil.copy2(notebook_path, backup_path)
+
+# Extract relevant source cells
+keywords = [
+    "def fuse(",
+    "def fuse_ratio(",
+    "def fuse_segment_aware(",
+    "def fuse_anchored_ratio_propagation(",
+    "def evaluate_run_calibration_only(",
+    "def fit_sim3(",
+    "def simulate(",
+    "class Agent",
+    "def make_grid("
+]
+
+source_path = os.path.join(
+    SAVE_DIR, "week6_relevant_source_audit.txt"
+)
+
+with open(source_path, "w", encoding="utf-8") as out:
+
+    out.write("WEEK 6 SOURCE BACKUP\n")
+    out.write("=" * 85 + "\n")
+    out.write(f"Saved: {datetime.now().isoformat()}\n")
+
+    for idx, cell in enumerate(nb["cells"]):
+
+        if cell.get("cell_type") != "code":
+            continue
+
+        code = "".join(cell.get("source", []))
+
+        if any(k in code for k in keywords):
+
+            out.write("\n\n")
+            out.write("=" * 85 + "\n")
+            out.write(f"NOTEBOOK CELL INDEX: {idx}\n")
+            out.write("=" * 85 + "\n")
+            out.write(code)
+
+# Check current runtime state
+important = [
+    "agents", "raw_runs", "raw_confidences",
+    "alignment_records", "fusion_data",
+    "rgb_branches", "thermal_branch",
+    "grid_s", "states0", "truth0"
+]
+
+runtime_status = {}
+
+for name in important:
+    runtime_status[name] = name in globals()
+
+manifest = {
+    "saved_at": datetime.now().isoformat(),
+    "notebook_backup": backup_path,
+    "source_backup": source_path,
+    "notebook_cells": len(nb["cells"]),
+    "runtime_variables": runtime_status,
+    "checkpoint_warning": (
+        "Previous runtime checkpoint contained zero objects; "
+        "this backup preserves notebook and source, not experiment arrays."
+    )
+}
+
+manifest_path = os.path.join(
+    SAVE_DIR, "week6_recovery_manifest.json"
+)
+
+with open(manifest_path, "w", encoding="utf-8") as f:
+    json.dump(manifest, f, indent=2)
+
+print("=" * 70)
+print("WEEK 6 BACKUP VERIFICATION")
+print("=" * 70)
+
+print("Notebook backup:", os.path.exists(backup_path))
+print("Source backup:", os.path.exists(source_path))
+print("Notebook cells:", len(nb["cells"]))
+print("Source size:", round(os.path.getsize(source_path)/1024, 2), "KB")
+
+print("\nRUNTIME VARIABLES")
+
+for name, available in runtime_status.items():
+    print(f"{name:25s}: {'AVAILABLE' if available else 'MISSING'}")
+
+print("\nBACKUP DIRECTORY:", SAVE_DIR)
+print("\nBACKUP COMPLETED")
+
+=====================================================================================
+TARGET: def fuse_observed_scale_only( | CELL: 189
+=====================================================================================
+import numpy as np
+
+def fuse_observed_scale_only(rgb, th, method, power=None):
+
+    power = WEIGHT_POWER if power is None else power
+    n = len(cam_df)
+    ts_all = cam_df[cam_time_col].to_numpy(dtype=np.int64)
+
+    R_wc = np.eye(3)
+    t_wc = np.zeros((3, 1))
+
+    positions = [t_wc.reshape(3)]
+    rotations = [R_wc.copy()]
+    timestamps = [int(ts_all[0])]
+
+    step_scale = 1.0
+    previous_ratio_index = None
+
+    n_both = n_single = 0
+    n_integrated = 0
+    n_skipped = 0
+    n_segment_starts = 0
+
+    for i in range(1, n):
+
+        use_r = bool(rgb["valid"][i]) and method != "thermal_only"
+        use_t = bool(th["valid"][i]) and method != "rgb_only"
+
+        if not (use_r or use_t):
+            continue
+
+        if use_r and use_t:
+
+            if method == "naive":
+                w_r = w_t = 0.5
+            else:
+                c_r = max(float(np.nan_to_num(rgb["conf"][i], nan=0.5)), 1e-3)
+                c_t = max(float(np.nan_to_num(th["conf"][i], nan=0.5)), 1e-3)
+
+                w_r, w_t = c_r ** power, c_t ** power
+                total = w_r + w_t
+                w_r, w_t = w_r / total, w_t / total
+
+            n_both += 1
+
+            R_rel = fuse_rotations(rgb["R"][i], th["R"][i], w_t)
+            d = w_r * rgb["t"][i] + w_t * th["t"][i]
+
+            if np.dot(rgb["t"][i], th["t"][i]) < 0 or np.linalg.norm(d) < 1e-6:
+                d = rgb["t"][i] if w_r >= w_t else th["t"][i]
+
+            t_dir = d / np.linalg.norm(d)
+
+        elif use_r:
+            w_r, w_t = 1.0, 0.0
+            R_rel, t_dir = rgb["R"][i], rgb["t"][i]
+            n_single += 1
+
+        else:
+            w_r, w_t = 0.0, 1.0
+            R_rel, t_dir = th["R"][i], th["t"][i]
+            n_single += 1
+
+        r_rgb = float(rgb["ratio"][i]) if use_r else np.nan
+        r_th = float(th["ratio"][i]) if use_t else np.nan
+
+        valid_rgb = np.isfinite(r_rgb) and r_rgb > 0
+        valid_th = np.isfinite(r_th) and r_th > 0
+        has_ratio = valid_rgb or valid_th
+
+        if not has_ratio:
+            n_skipped += 1
+            continue
+
+        ratio = fuse_ratio(r_rgb, r_th, w_r, w_t)
+
+        # Start a new local scale segment after a gap.
+        if previous_ratio_index is None or i - previous_ratio_index != 1:
+            step_scale = 1.0
+            n_segment_starts += 1
+        else:
+            step_scale *= float(np.clip(
+                ratio, RATIO_CLIP[0], RATIO_CLIP[1]
+            ))
+
+        previous_ratio_index = i
+
+        R_wc = R_wc @ R_rel.T
+        t_wc = t_wc - R_wc @ (t_dir * step_scale).reshape(3, 1)
+
+        positions.append(t_wc.reshape(3))
+        rotations.append(R_wc.copy())
+        timestamps.append(int(ts_all[i]))
+
+        n_integrated += 1
+
+    return {
+        "method": method,
+        "positions": np.asarray(positions, dtype=np.float64),
+        "rotations": np.asarray(rotations, dtype=np.float64),
+        "timestamps": np.asarray(timestamps, dtype=np.int64),
+        "integrated_updates": n_integrated,
+        "skipped_updates": n_skipped,
+        "segment_starts": n_segment_starts,
+        "coverage_pct": 100.0 * n_integrated / (n - 1)
+    }
+
+
+print("Conservative diagnostic fusion created.")
+print("Original fusion functions remain unchanged.")
+
+=====================================================================================
+TARGET: def fuse_anchored_ratio_propagation( | CELL: 194
+=====================================================================================
+import numpy as np
+
+def fuse_anchored_ratio_propagation(
+    rgb, th, method="confidence", power=None, calib_frac=0.25
+):
+    power = WEIGHT_POWER if power is None else power
+
+    n = len(cam_df)
+    ts_all = cam_df[cam_time_col].to_numpy(dtype=np.int64)
+    calib_end = int(calib_frac * n)
+
+    gt_positions = interpolate_gt(ts_all.astype(np.float64))
+
+    # Step 1: Estimate metric scale using calibration GT only.
+    calibration_scales = []
+
+    for i in range(1, calib_end):
+
+        use_r = bool(rgb["valid"][i])
+        use_t = bool(th["valid"][i])
+
+        if method == "rgb_only":
+            use_t = False
+        elif method == "thermal_only":
+            use_r = False
+
+        if not (use_r or use_t):
+            continue
+
+        gt_step = np.linalg.norm(
+            gt_positions[i] - gt_positions[i - 1]
+        )
+
+        if np.isfinite(gt_step) and gt_step > 1e-6:
+            calibration_scales.append(gt_step)
+
+    if len(calibration_scales) < 10:
+        raise ValueError("Insufficient calibration samples.")
+
+    step_scale = float(np.median(calibration_scales))
+
+    # Step 2: Initialize trajectory.
+    R_wc = np.eye(3)
+    t_wc = np.zeros((3, 1))
+
+    positions = [t_wc.reshape(3)]
+    rotations = [R_wc.copy()]
+    timestamps = [int(ts_all[0])]
+    frame_indices = [0]
+
+    previous_ratio_index = None
+    n_ratio_updates = 0
+    n_missing = 0
+    n_gap_starts = 0
+
+    # Step 3: Propagate scale using valid consecutive ratios.
+    for i in range(1, n):
+
+        use_r = bool(rgb["valid"][i]) and method != "thermal_only"
+        use_t = bool(th["valid"][i]) and method != "rgb_only"
+
+        if not (use_r or use_t):
+            continue
+
+        if use_r and use_t:
+
+            if method == "naive":
+                w_r = w_t = 0.5
+            else:
+                c_r = max(float(np.nan_to_num(rgb["conf"][i], nan=0.5)), 1e-3)
+                c_t = max(float(np.nan_to_num(th["conf"][i], nan=0.5)), 1e-3)
+
+                w_r, w_t = c_r ** power, c_t ** power
+                total = w_r + w_t
+                w_r, w_t = w_r / total, w_t / total
+
+            R_rel = fuse_rotations(rgb["R"][i], th["R"][i], w_t)
+
+            d = w_r * rgb["t"][i] + w_t * th["t"][i]
+
+            if np.dot(rgb["t"][i], th["t"][i]) < 0 or np.linalg.norm(d) < 1e-6:
+                d = rgb["t"][i] if w_r >= w_t else th["t"][i]
+
+            t_dir = d / np.linalg.norm(d)
+
+        elif use_r:
+            R_rel = rgb["R"][i]
+            t_dir = rgb["t"][i] / np.linalg.norm(rgb["t"][i])
+
+        else:
+            R_rel = th["R"][i]
+            t_dir = th["t"][i] / np.linalg.norm(th["t"][i])
+
+        r_rgb = float(rgb["ratio"][i]) if use_r else np.nan
+        r_th = float(th["ratio"][i]) if use_t else np.nan
+
+        valid_rgb = np.isfinite(r_rgb) and r_rgb > 0
+        valid_th = np.isfinite(r_th) and r_th > 0
+
+        if not (valid_rgb or valid_th):
+            n_missing += 1
+            continue
+
+        ratio = fuse_ratio(r_rgb, r_th, w_r, w_t)
+
+        if previous_ratio_index is None or i - previous_ratio_index != 1:
+            n_gap_starts += 1
+            previous_ratio_index = i
+            continue
+
+        step_scale *= float(np.clip(
+            ratio, RATIO_CLIP[0], RATIO_CLIP[1]
+        ))
+
+        previous_ratio_index = i
+        n_ratio_updates += 1
+
+        R_wc = R_wc @ R_rel.T
+        t_wc = t_wc - R_wc @ (t_dir * step_scale).reshape(3, 1)
+
+        positions.append(t_wc.reshape(3))
+        rotations.append(R_wc.copy())
+        timestamps.append(int(ts_all[i]))
+        frame_indices.append(i)
+
+    return {
+        "positions": np.asarray(positions),
+        "rotations": np.asarray(rotations),
+        "timestamps": np.asarray(timestamps, dtype=np.int64),
+        "frame_indices": np.asarray(frame_indices, dtype=int),
+        "initial_scale": float(np.median(calibration_scales)),
+        "calibration_samples": len(calibration_scales),
+        "ratio_updates": n_ratio_updates,
+        "missing_ratios": n_missing,
+        "gap_starts": n_gap_starts
+    }
+
+
+print("Calibration-anchored ratio propagation function created.")
+print("Original fusion functions remain unchanged.")
+
+=====================================================================================
+TARGET: def fuse_anchored_ratio_propagation( | CELL: 195
+=====================================================================================
+def fuse_anchored_ratio_propagation(
+    rgb, th, method="confidence", power=None, calib_frac=0.25
+):
+    power = WEIGHT_POWER if power is None else power
+
+    n = len(cam_df)
+    ts_all = cam_df[cam_time_col].to_numpy(dtype=np.int64)
+    calib_end = int(calib_frac * n)
+
+    gt_positions = interpolate_gt(ts_all.astype(np.float64))
+
+    # Calibration-only metric scale anchor
+    calibration_scales = []
+
+    for i in range(1, calib_end):
+        use_r = bool(rgb["valid"][i]) and method != "thermal_only"
+        use_t = bool(th["valid"][i]) and method != "rgb_only"
+
+        if not (use_r or use_t):
+            continue
+
+        gt_step = np.linalg.norm(
+            gt_positions[i] - gt_positions[i - 1]
+        )
+
+        if np.isfinite(gt_step) and gt_step > 1e-6:
+            calibration_scales.append(gt_step)
+
+    if len(calibration_scales) < 10:
+        raise ValueError("Insufficient calibration samples.")
+
+    initial_scale = float(np.median(calibration_scales))
+    step_scale = initial_scale
+
+    R_wc = np.eye(3)
+    t_wc = np.zeros((3, 1))
+
+    positions = [t_wc.reshape(3)]
+    rotations = [R_wc.copy()]
+    timestamps = [int(ts_all[0])]
+    frame_indices = [0]
+
+    previous_ratio_index = None
+    n_ratio_updates = 0
+    n_missing = 0
+    n_gap_starts = 0
+    n_rotation_updates = 0
+
+    for i in range(1, n):
+
+        use_r = bool(rgb["valid"][i]) and method != "thermal_only"
+        use_t = bool(th["valid"][i]) and method != "rgb_only"
+
+        if not (use_r or use_t):
+            continue
+
+        if use_r and use_t:
+
+            if method == "naive":
+                w_r = w_t = 0.5
+            else:
+                c_r = max(float(np.nan_to_num(rgb["conf"][i], nan=0.5)), 1e-3)
+                c_t = max(float(np.nan_to_num(th["conf"][i], nan=0.5)), 1e-3)
+
+                w_r, w_t = c_r ** power, c_t ** power
+                total = w_r + w_t
+                w_r, w_t = w_r / total, w_t / total
+
+            R_rel = fuse_rotations(rgb["R"][i], th["R"][i], w_t)
+
+            d = w_r * rgb["t"][i] + w_t * th["t"][i]
+
+            if np.dot(rgb["t"][i], th["t"][i]) < 0 or np.linalg.norm(d) < 1e-6:
+                d = rgb["t"][i] if w_r >= w_t else th["t"][i]
+
+            t_dir = d / np.linalg.norm(d)
+
+        elif use_r:
+            R_rel = rgb["R"][i]
+            t_dir = rgb["t"][i] / np.linalg.norm(rgb["t"][i])
+
+        else:
+            R_rel = th["R"][i]
+            t_dir = th["t"][i] / np.linalg.norm(th["t"][i])
+
+        # Always update orientation for every valid pose.
+        R_wc = R_wc @ R_rel.T
+        n_rotation_updates += 1
+
+        r_rgb = float(rgb["ratio"][i]) if use_r else np.nan
+        r_th = float(th["ratio"][i]) if use_t else np.nan
+
+        valid_rgb = np.isfinite(r_rgb) and r_rgb > 0
+        valid_th = np.isfinite(r_th) and r_th > 0
+
+        if not (valid_rgb or valid_th):
+            n_missing += 1
+            previous_ratio_index = None
+            continue
+
+        ratio = fuse_ratio(r_rgb, r_th, w_r, w_t)
+
+        # First ratio after a gap is not used.
+        if previous_ratio_index is None or i - previous_ratio_index != 1:
+            n_gap_starts += 1
+            previous_ratio_index = i
+            continue
+
+        step_scale *= float(np.clip(
+            ratio, RATIO_CLIP[0], RATIO_CLIP[1]
+        ))
+
+        previous_ratio_index = i
+        n_ratio_updates += 1
+
+        t_wc = t_wc - R_wc @ (t_dir * step_scale).reshape(3, 1)
+
+        positions.append(t_wc.reshape(3))
+        rotations.append(R_wc.copy())
+        timestamps.append(int(ts_all[i]))
+        frame_indices.append(i)
+
+    return {
+        "positions": np.asarray(positions),
+        "rotations": np.asarray(rotations),
+        "timestamps": np.asarray(timestamps, dtype=np.int64),
+        "frame_indices": np.asarray(frame_indices, dtype=int),
+        "initial_scale": initial_scale,
+        "calibration_samples": len(calibration_scales),
+        "ratio_updates": n_ratio_updates,
+        "missing_ratios": n_missing,
+        "gap_starts": n_gap_starts,
+        "rotation_updates": n_rotation_updates
+    }
+
+
+print("Corrected calibration-anchored ratio propagation installed.")
+print("Rotation updates are now independent of translation updates.")
+
+=====================================================================================
+TARGET: def fuse_anchored_ratio_propagation( | CELL: 368
+=====================================================================================
+import os
+import json
+import shutil
+from datetime import datetime
+
+BASE = "/content/gdrive/MyDrive/Colab Notebooks"
+SAVE_DIR = (
+    "/content/gdrive/MyDrive/"
+    "academic_research_results/week6_recovery"
+)
+
+os.makedirs(SAVE_DIR, exist_ok=True)
+
+notebook_path = os.path.join(BASE, "week6_improved.ipynb")
+
+assert os.path.exists(notebook_path), "Week 6 notebook not found!"
+
+with open(notebook_path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+# Preserve the exact notebook
+backup_path = os.path.join(
+    SAVE_DIR, "week6_improved_backup.ipynb"
+)
+
+shutil.copy2(notebook_path, backup_path)
+
+# Extract relevant source cells
+keywords = [
+    "def fuse(",
+    "def fuse_ratio(",
+    "def fuse_segment_aware(",
+    "def fuse_anchored_ratio_propagation(",
+    "def evaluate_run_calibration_only(",
+    "def fit_sim3(",
+    "def simulate(",
+    "class Agent",
+    "def make_grid("
+]
+
+source_path = os.path.join(
+    SAVE_DIR, "week6_relevant_source_audit.txt"
+)
+
+with open(source_path, "w", encoding="utf-8") as out:
+
+    out.write("WEEK 6 SOURCE BACKUP\n")
+    out.write("=" * 85 + "\n")
+    out.write(f"Saved: {datetime.now().isoformat()}\n")
+
+    for idx, cell in enumerate(nb["cells"]):
+
+        if cell.get("cell_type") != "code":
+            continue
+
+        code = "".join(cell.get("source", []))
+
+        if any(k in code for k in keywords):
+
+            out.write("\n\n")
+            out.write("=" * 85 + "\n")
+            out.write(f"NOTEBOOK CELL INDEX: {idx}\n")
+            out.write("=" * 85 + "\n")
+            out.write(code)
+
+# Check current runtime state
+important = [
+    "agents", "raw_runs", "raw_confidences",
+    "alignment_records", "fusion_data",
+    "rgb_branches", "thermal_branch",
+    "grid_s", "states0", "truth0"
+]
+
+runtime_status = {}
+
+for name in important:
+    runtime_status[name] = name in globals()
+
+manifest = {
+    "saved_at": datetime.now().isoformat(),
+    "notebook_backup": backup_path,
+    "source_backup": source_path,
+    "notebook_cells": len(nb["cells"]),
+    "runtime_variables": runtime_status,
+    "checkpoint_warning": (
+        "Previous runtime checkpoint contained zero objects; "
+        "this backup preserves notebook and source, not experiment arrays."
+    )
+}
+
+manifest_path = os.path.join(
+    SAVE_DIR, "week6_recovery_manifest.json"
+)
+
+with open(manifest_path, "w", encoding="utf-8") as f:
+    json.dump(manifest, f, indent=2)
+
+print("=" * 70)
+print("WEEK 6 BACKUP VERIFICATION")
+print("=" * 70)
+
+print("Notebook backup:", os.path.exists(backup_path))
+print("Source backup:", os.path.exists(source_path))
+print("Notebook cells:", len(nb["cells"]))
+print("Source size:", round(os.path.getsize(source_path)/1024, 2), "KB")
+
+print("\nRUNTIME VARIABLES")
+
+for name, available in runtime_status.items():
+    print(f"{name:25s}: {'AVAILABLE' if available else 'MISSING'}")
+
+print("\nBACKUP DIRECTORY:", SAVE_DIR)
+print("\nBACKUP COMPLETED")

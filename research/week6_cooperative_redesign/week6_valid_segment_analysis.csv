@@ -1,0 +1,6 @@
+branch,valid_frames,segment_count,longest_segment,median_segment_length,segments_ge_5,frames_in_segments_ge_5,frames_in_segments_ge_5_pct,translation_norm_median,translation_norm_p10,translation_norm_p90,ratio_count,ratio_gap_median_frames,ratio_gap_p90_frames,ratio_gap_max_frames
+rgb_clean,2557,431,153,3.0,142,1967,54.068169323804284,1.0,0.9999999999999999,1.0,904,1.0,7.0,487
+rgb_fog,2524,439,97,3.0,139,1931,53.07861462341946,1.0,0.9999999999999999,1.0,899,1.0,7.300000000000068,246
+rgb_smoke,2388,504,73,2.0,133,1652,45.40956569543705,1.0,0.9999999999999999,1.0,799,1.0,7.0,494
+rgb_low_light,2457,575,128,2.0,145,1616,44.42001099505223,1.0,0.9999999999999999,1.0,613,1.0,11.0,254
+pseudo_thermal,2740,438,185,2.0,149,2222,61.077515118196814,1.0,0.9999999999999999,1.0,875,1.0,7.0,258

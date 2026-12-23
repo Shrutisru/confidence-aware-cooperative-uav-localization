@@ -1,0 +1,2 @@
+experiment_id,title,dataset,frames,status,markdown_file,metadata_file
+EXP_STEREO_001,Full-Sequence Stereo Depth Evaluation,EuRoC MH_01_easy,3682,Completed and documented,/content/drive/MyDrive/academic_research_results/research_experiment_log/EXP_STEREO_001_full_sequence.md,/content/drive/MyDrive/academic_research_results/research_experiment_log/EXP_STEREO_001_metadata.json

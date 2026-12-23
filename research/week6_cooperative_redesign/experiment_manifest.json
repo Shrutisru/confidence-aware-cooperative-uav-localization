@@ -1,0 +1,23 @@
+{
+  "experiment": "WEEK6_COOPERATIVE_REDESIGN",
+  "dataset": "EuRoC MH_01_easy",
+  "source_cache": "/content/gdrive/MyDrive/academic_research_results/week5_deterministic/week5_deterministic_five_branch_cache.pkl",
+  "source_metadata": "/content/gdrive/MyDrive/academic_research_results/week5_deterministic/week5_deterministic_five_branch_metadata.json",
+  "ground_truth": "/content/euroc_dataset/mav0/state_groundtruth_estimate0/data.csv",
+  "camera_timestamps": "/content/euroc_dataset/mav0/cam0/data.csv",
+  "gt_rows": 36382,
+  "camera_frames": 3682,
+  "gt_position_shape": [
+    36382,
+    3
+  ],
+  "cache_top_level_type": "dict",
+  "cache_top_level_keys": [
+    "rgb_clean",
+    "rgb_fog",
+    "rgb_smoke",
+    "rgb_low_light",
+    "pseudo_thermal"
+  ],
+  "status": "DATA_LOADED"
+}

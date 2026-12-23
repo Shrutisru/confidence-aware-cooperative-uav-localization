@@ -1,0 +1,9 @@
+{
+  "experiment": "WEEK6_FIXED_CALIBRATION_SCALE_HOLDOUT",
+  "calibration_fraction": 0.25,
+  "calibration_end_frame": 909,
+  "scale_anchor_method": "median GT step over valid consecutive calibration intervals",
+  "holdout_used_for_fitting": false,
+  "evaluation": "fixed metric step-length error",
+  "important_limitation": "This evaluates metric step-length consistency only; it is not trajectory ATE or cooperative localization accuracy."
+}

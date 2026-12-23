@@ -1,0 +1,195 @@
+{
+    "experiment_id": "EXP_STEREO_001",
+    "title": "Full-Sequence Stereo Depth Evaluation",
+    "date_recorded": "2026-12-23T05:37:53.128552",
+    "dataset": {
+        "name": "EuRoC MAV Dataset",
+        "sequence": "MH_01_easy",
+        "camera_resolution": "752x480",
+        "left_camera_frames": 3682,
+        "right_camera_frames": 3682,
+        "timestamp_synchronization": "Perfect synchronization",
+        "maximum_timestamp_difference_ns": 0
+    },
+    "objective": "Evaluate stereo-derived depth estimation over the complete MH_01_easy sequence and analyze temporal stability using left-right consistency and sparse-dense depth agreement.",
+    "calibration": {
+        "baseline_m": 0.110077842,
+        "focal_length_px": 436.2442956471028,
+        "opencv_extrinsic_correction": "The relative transform initially used the wrong direction for OpenCV stereoRectify. The corrected convention was R_cv = R.T and T_cv = -R.T @ T.",
+        "rectification_validation": {
+            "sampled_frames": 5,
+            "overall_median_of_frame_median_vertical_error_px": 0.5284,
+            "mean_vertical_error_px": 0.7596,
+            "mean_matches_within_1px_percent": 76.48,
+            "mean_matches_within_2px_percent": 95.79
+        }
+    },
+    "stereo_matching": {
+        "algorithm": "StereoSGBM",
+        "min_disparity_left": 0,
+        "min_disparity_right": -128,
+        "num_disparities": 128,
+        "block_size": 5,
+        "P1": 200,
+        "P2": 800,
+        "disp12_max_diff": 1,
+        "uniqueness_ratio": 10,
+        "speckle_window_size": 100,
+        "speckle_range": 2,
+        "pre_filter_cap": 31,
+        "mode": "STEREO_SGBM_MODE_SGBM_3WAY"
+    },
+    "depth_estimation": {
+        "formula": "Depth = focal_length * baseline / disparity",
+        "minimum_depth_m": 0.2,
+        "maximum_depth_m": 30.0,
+        "left_right_consistency_threshold_px": 2.0
+    },
+    "full_sequence_results": {
+        "total_frames": 3682,
+        "successful_frames": 3682,
+        "failed_frames": 0,
+        "duplicate_frame_ids": 0,
+        "mean_original_disparity_coverage_percent": 70.6321,
+        "mean_lrc_1px_coverage_percent": 55.3488,
+        "mean_lrc_2px_coverage_percent": 56.0005,
+        "mean_valid_depth_coverage_percent": 55.9971,
+        "mean_frame_median_depth_m": 4.6913,
+        "median_frame_median_depth_m": 5.2989,
+        "frame_median_depth_distribution_m": {
+            "P10": 2.1582,
+            "P50": 5.2989,
+            "P90": 6.0026,
+            "minimum": 0.531,
+            "maximum": 7.921
+        },
+        "sparse_dense_comparison": {
+            "total_comparisons": 4056372,
+            "total_mutual_orb_matches": 4743645,
+            "total_geometric_matches": 4624340,
+            "median_comparisons_per_frame": 1242,
+            "minimum_comparisons_per_frame": 63,
+            "maximum_comparisons_per_frame": 2171,
+            "mean_median_relative_difference_percent": 4.5554,
+            "median_of_frame_median_relative_difference_percent": 4.6008,
+            "mean_within_10_percent_agreement": 76.9737,
+            "median_within_10_percent_agreement": 76.6115,
+            "mean_within_20_percent_agreement": 93.1962,
+            "median_within_20_percent_agreement": 93.937
+        },
+        "mean_processing_time_seconds_per_frame": 0.6794
+    },
+    "temporal_stability": {
+        "number_of_sections": 10,
+        "section_metrics": [
+            {
+                "section": 1,
+                "coverage": 53.875,
+                "relative_difference": 2.575,
+                "within_10_percent": 88.336,
+                "within_20_percent": 96.361
+            },
+            {
+                "section": 2,
+                "coverage": 25.799,
+                "relative_difference": 4.149,
+                "within_10_percent": 85.488,
+                "within_20_percent": 97.992
+            },
+            {
+                "section": 3,
+                "coverage": 44.093,
+                "relative_difference": 4.716,
+                "within_10_percent": 79.53,
+                "within_20_percent": 94.534
+            },
+            {
+                "section": 4,
+                "coverage": 64.302,
+                "relative_difference": 4.743,
+                "within_10_percent": 75.078,
+                "within_20_percent": 93.743
+            },
+            {
+                "section": 5,
+                "coverage": 59.655,
+                "relative_difference": 4.133,
+                "within_10_percent": 78.912,
+                "within_20_percent": 93.507
+            },
+            {
+                "section": 6,
+                "coverage": 62.528,
+                "relative_difference": 4.461,
+                "within_10_percent": 76.872,
+                "within_20_percent": 94.63
+            },
+            {
+                "section": 7,
+                "coverage": 62.97,
+                "relative_difference": 4.671,
+                "within_10_percent": 70.282,
+                "within_20_percent": 91.049
+            },
+            {
+                "section": 8,
+                "coverage": 63.73,
+                "relative_difference": 4.432,
+                "within_10_percent": 75.529,
+                "within_20_percent": 92.922
+            },
+            {
+                "section": 9,
+                "coverage": 65.496,
+                "relative_difference": 6.129,
+                "within_10_percent": 66.294,
+                "within_20_percent": 87.291
+            },
+            {
+                "section": 10,
+                "coverage": 57.482,
+                "relative_difference": 5.545,
+                "within_10_percent": 73.439,
+                "within_20_percent": 89.937
+            }
+        ],
+        "spearman_correlations": {
+            "coverage_vs_relative_difference": 0.531,
+            "coverage_vs_within_10_percent": -0.742,
+            "coverage_vs_within_20_percent": -0.733,
+            "comparisons_vs_coverage": 0.781,
+            "comparisons_vs_relative_difference": 0.614,
+            "relative_difference_vs_within_10_percent": -0.819,
+            "relative_difference_vs_within_20_percent": -0.734,
+            "within_10_vs_within_20": 0.937
+        }
+    },
+    "important_findings": [
+        "Stereo depth was successfully estimated for all 3682 frames.",
+        "Mean valid depth coverage was approximately 56%.",
+        "Sparse-dense median relative disagreement averaged approximately 4.56%.",
+        "Depth coverage varied substantially over time.",
+        "Section 2 showed low coverage, while Section 9 showed relatively high coverage but poorer sparse-dense agreement.",
+        "Depth coverage alone is insufficient as a reliability indicator.",
+        "Sparse-dense disagreement may provide complementary reliability information."
+    ],
+    "negative_findings_and_caveats": [
+        "EuRoC MH_01_easy does not provide ground-truth depth maps for this evaluation.",
+        "Sparse ORB depth and dense SGBM depth use the same stereo images and calibration.",
+        "Therefore, sparse-dense agreement demonstrates internal consistency, not independent absolute depth accuracy.",
+        "Some frames have low valid depth coverage, particularly around the middle and end portions of the sequence.",
+        "Some frames show elevated sparse-dense disagreement.",
+        "The temporal correlations are descriptive and do not establish causation.",
+        "This is a stereo-derived supplementary experiment, not the RGB-only monocular primary baseline.",
+        "These results must not be described as genuine thermal sensing or independent depth ground truth."
+    ],
+    "visual_outputs": {
+        "depth_coverage_plot": "/content/drive/MyDrive/academic_research_results/stereo_full_sequence/depth_coverage_temporal.png",
+        "sparse_dense_disagreement_plot": "/content/drive/MyDrive/academic_research_results/stereo_full_sequence/sparse_dense_disagreement_temporal.png"
+    },
+    "data_outputs": {
+        "full_results_csv": "/content/drive/MyDrive/academic_research_results/stereo_full_sequence/stereo_full_sequence_results.csv",
+        "checkpoint_csv": "/content/drive/MyDrive/academic_research_results/stereo_full_sequence/stereo_full_sequence_checkpoint.csv"
+    },
+    "research_decision": "Retain this experiment as supplementary evidence for stereo-derived depth reliability and temporal stability. Do not use sparse-dense agreement as a substitute for ground-truth depth accuracy."
+}

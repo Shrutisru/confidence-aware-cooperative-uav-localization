@@ -1,0 +1,19 @@
+{
+  "saved_at": "2026-12-23T08:36:08.051144",
+  "notebook_backup": "/content/gdrive/MyDrive/academic_research_results/week6_recovery/week6_improved_backup.ipynb",
+  "source_backup": "/content/gdrive/MyDrive/academic_research_results/week6_recovery/week6_relevant_source_audit.txt",
+  "notebook_cells": 368,
+  "runtime_variables": {
+    "agents": false,
+    "raw_runs": false,
+    "raw_confidences": false,
+    "alignment_records": false,
+    "fusion_data": false,
+    "rgb_branches": false,
+    "thermal_branch": false,
+    "grid_s": false,
+    "states0": false,
+    "truth0": false
+  },
+  "checkpoint_warning": "Previous runtime checkpoint contained zero objects; this backup preserves notebook and source, not experiment arrays."
+}

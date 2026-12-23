@@ -1,0 +1,11 @@
+{
+  "method": "batch_temporal_factor_graph",
+  "odometry_sigma_m": 0.03,
+  "relative_sigma_m": 0.1,
+  "anchor_sigma_m": 0.0001,
+  "variables": 17790,
+  "factors": 24767,
+  "solver": "scipy_lsqr",
+  "calibration_end": 889,
+  "holdout_used_for_optimization": false
+}

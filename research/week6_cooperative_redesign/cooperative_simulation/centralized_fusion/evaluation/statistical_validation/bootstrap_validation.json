@@ -1,0 +1,157 @@
+{
+  "experiment": "WEEK6_COOPERATIVE_PAIRED_BLOCK_BOOTSTRAP",
+  "bootstrap_replicates": 2000,
+  "ate_temporal_block_bootstrap": {
+    "5": {
+      "mean_gain_m": 0.15676704876790698,
+      "ci_95_low_m": 0.14279641941842175,
+      "ci_95_high_m": 0.17148622691688975,
+      "bootstrap_probability_positive": 1.0
+    },
+    "10": {
+      "mean_gain_m": 0.15676704876790698,
+      "ci_95_low_m": 0.13817515816452244,
+      "ci_95_high_m": 0.17783172142969494,
+      "bootstrap_probability_positive": 1.0
+    },
+    "20": {
+      "mean_gain_m": 0.15676704876790698,
+      "ci_95_low_m": 0.1317958545785284,
+      "ci_95_high_m": 0.18721203044725307,
+      "bootstrap_probability_positive": 1.0
+    },
+    "50": {
+      "mean_gain_m": 0.15676704876790698,
+      "ci_95_low_m": 0.12012556944754092,
+      "ci_95_high_m": 0.2034729370707981,
+      "bootstrap_probability_positive": 1.0
+    },
+    "100": {
+      "mean_gain_m": 0.15676704876790698,
+      "ci_95_low_m": 0.1113645260345075,
+      "ci_95_high_m": 0.22100569270752435,
+      "bootstrap_probability_positive": 1.0
+    }
+  },
+  "measurement_event_analysis": {
+    "measurement_frames": {
+      "frame_count": 534,
+      "independent_mean_ate_m": 4.493696830155296,
+      "cooperative_mean_ate_m": 4.336327011918536,
+      "mean_ate_gain_m": 0.15736981823676002
+    },
+    "no_measurement_frames": {
+      "frame_count": 2135,
+      "independent_mean_ate_m": 4.4953686771552945,
+      "cooperative_mean_ate_m": 4.338752391336506,
+      "mean_ate_gain_m": 0.1566162858187887
+    }
+  },
+  "rpe_temporal_block_bootstrap": {
+    "1": {
+      "5": {
+        "mean_gain_m": -0.004108227498846916,
+        "ci_95_low_m": -0.004295287091267386,
+        "ci_95_high_m": -0.003935836319248542,
+        "bootstrap_probability_positive": 0.0
+      },
+      "10": {
+        "mean_gain_m": -0.004108227498846916,
+        "ci_95_low_m": -0.004346472706002771,
+        "ci_95_high_m": -0.0039014086100604578,
+        "bootstrap_probability_positive": 0.0
+      },
+      "20": {
+        "mean_gain_m": -0.004108227498846916,
+        "ci_95_low_m": -0.0044125445844455345,
+        "ci_95_high_m": -0.0038446293426430897,
+        "bootstrap_probability_positive": 0.0
+      },
+      "50": {
+        "mean_gain_m": -0.004108227498846916,
+        "ci_95_low_m": -0.004532586827300873,
+        "ci_95_high_m": -0.003741109012072012,
+        "bootstrap_probability_positive": 0.0
+      }
+    },
+    "5": {
+      "5": {
+        "mean_gain_m": 0.0008458747991642758,
+        "ci_95_low_m": -0.0001394353246163038,
+        "ci_95_high_m": 0.0017930188856826877,
+        "bootstrap_probability_positive": 0.952
+      },
+      "10": {
+        "mean_gain_m": 0.0008458747991642758,
+        "ci_95_low_m": -0.0003478265028371081,
+        "ci_95_high_m": 0.0021432455874354508,
+        "bootstrap_probability_positive": 0.912
+      },
+      "20": {
+        "mean_gain_m": 0.0008458747991642758,
+        "ci_95_low_m": -0.0006063664363987402,
+        "ci_95_high_m": 0.0026204780795302113,
+        "bootstrap_probability_positive": 0.846
+      },
+      "50": {
+        "mean_gain_m": 0.0008458747991642758,
+        "ci_95_low_m": -0.001204300750684692,
+        "ci_95_high_m": 0.003494202843827119,
+        "bootstrap_probability_positive": 0.7395
+      }
+    },
+    "10": {
+      "5": {
+        "mean_gain_m": 0.007206497666470385,
+        "ci_95_low_m": 0.005523584391570972,
+        "ci_95_high_m": 0.00902878841530399,
+        "bootstrap_probability_positive": 1.0
+      },
+      "10": {
+        "mean_gain_m": 0.007206497666470385,
+        "ci_95_low_m": 0.0050066308589792234,
+        "ci_95_high_m": 0.009716619922174794,
+        "bootstrap_probability_positive": 1.0
+      },
+      "20": {
+        "mean_gain_m": 0.007206497666470385,
+        "ci_95_low_m": 0.004283640224731071,
+        "ci_95_high_m": 0.010585036696319782,
+        "bootstrap_probability_positive": 1.0
+      },
+      "50": {
+        "mean_gain_m": 0.007206497666470385,
+        "ci_95_low_m": 0.0031487609841688827,
+        "ci_95_high_m": 0.012044873965384789,
+        "bootstrap_probability_positive": 1.0
+      }
+    },
+    "20": {
+      "5": {
+        "mean_gain_m": 0.019344378240139615,
+        "ci_95_low_m": 0.016200949744248964,
+        "ci_95_high_m": 0.02291337666329511,
+        "bootstrap_probability_positive": 1.0
+      },
+      "10": {
+        "mean_gain_m": 0.019344378240139615,
+        "ci_95_low_m": 0.015096712289840747,
+        "ci_95_high_m": 0.02426337101511888,
+        "bootstrap_probability_positive": 1.0
+      },
+      "20": {
+        "mean_gain_m": 0.019344378240139615,
+        "ci_95_low_m": 0.013797708383094189,
+        "ci_95_high_m": 0.026496682267300002,
+        "bootstrap_probability_positive": 1.0
+      },
+      "50": {
+        "mean_gain_m": 0.019344378240139615,
+        "ci_95_low_m": 0.011682602047586829,
+        "ci_95_high_m": 0.029463658243880825,
+        "bootstrap_probability_positive": 1.0
+      }
+    }
+  },
+  "interpretation": "Positive gain means cooperative error is lower. Confidence intervals are temporal block-bootstrap intervals."
+}

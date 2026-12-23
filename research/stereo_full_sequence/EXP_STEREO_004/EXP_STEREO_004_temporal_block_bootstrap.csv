@@ -1,0 +1,7 @@
+indicator,outcome,N,observed_spearman,bootstrap_CI_lower,bootstrap_CI_upper,valid_bootstrap_samples,CI_excludes_zero
+A_inlier_ratio_pct,B_median_relative_difference_pct,3682,0.4047926700527416,0.25937494117580345,0.5334136502538164,2000,True
+A_inlier_ratio_pct,B_within_10pct_pct,3682,-0.35578184571338717,-0.497064886709318,-0.20971548565321993,2000,True
+A_inlier_ratio_pct,B_within_20pct_pct,3682,-0.3427026206313706,-0.4713838029984552,-0.19859482215659174,2000,True
+A_spatial_cells,B_median_relative_difference_pct,3682,0.39368747587495667,0.25038047008304737,0.5105749105317726,2000,True
+A_spatial_cells,B_within_10pct_pct,3682,-0.640183183071616,-0.7267978183002611,-0.49645985241196955,2000,True
+A_spatial_cells,B_within_20pct_pct,3682,-0.6161891336105524,-0.7071668571990233,-0.4704834541915655,2000,True

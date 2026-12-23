@@ -1,0 +1,12 @@
+{
+  "experiment": "WEEK6_CALIBRATION_MOTION_AUDIT",
+  "calibration_fraction": 0.25,
+  "calibration_frames": 909,
+  "holdout_frames_not_used": 2729,
+  "translation_direction_convention_tested": [
+    "same_direction",
+    "opposite_direction"
+  ],
+  "ratio_definition": "GT step[i-1] / GT step[i-2]",
+  "holdout_used_for_selection": false
+}

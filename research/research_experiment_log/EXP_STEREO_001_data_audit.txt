@@ -1,0 +1,70 @@
+STEREO CONFIDENCE DATA AUDIT
+======================================================================
+
+Rows: 3682
+Columns: 19
+
+COLUMNS AND TYPES
+frame                               int64
+original_coverage_pct             float64
+lrc_1px_coverage_pct              float64
+lrc_2px_coverage_pct              float64
+valid_depth_coverage_pct          float64
+median_depth_m                    float64
+mean_depth_m                      float64
+mutual_matches                      int64
+geometric_matches                   int64
+depth_comparisons                   int64
+median_vertical_error_px          float64
+median_sparse_depth_m             float64
+median_dense_feature_depth_m      float64
+median_absolute_difference_m      float64
+median_relative_difference_pct    float64
+within_10pct_agreement_pct        float64
+within_20pct_agreement_pct        float64
+processing_time_sec               float64
+status                             object
+dtype: object
+
+MISSING VALUES
+frame                             0
+original_coverage_pct             0
+lrc_1px_coverage_pct              0
+lrc_2px_coverage_pct              0
+valid_depth_coverage_pct          0
+median_depth_m                    0
+mean_depth_m                      0
+mutual_matches                    0
+geometric_matches                 0
+depth_comparisons                 0
+median_vertical_error_px          0
+median_sparse_depth_m             0
+median_dense_feature_depth_m      0
+median_absolute_difference_m      0
+median_relative_difference_pct    0
+within_10pct_agreement_pct        0
+within_20pct_agreement_pct        0
+processing_time_sec               0
+status                            0
+dtype: int64
+
+NUMERIC SUMMARY
+                                 count         mean          std        min         25%          50%          75%          max
+frame                           3682.0  1840.500000  1063.046173   0.000000  920.250000  1840.500000  2760.750000  3681.000000
+original_coverage_pct           3682.0    70.632067    15.923377  31.030031   69.714234    78.604416    80.978640    82.539340
+lrc_1px_coverage_pct            3682.0    55.348839    14.284576  19.085217   56.038550    61.952848    64.324994    66.658078
+lrc_2px_coverage_pct            3682.0    56.000492    14.107105  20.690104   56.794243    62.539340    64.767980    66.873338
+valid_depth_coverage_pct        3682.0    55.997071    14.110304  20.684840   56.792165    62.537677    64.767010    66.872507
+median_depth_m                  3682.0     4.691321     1.612822   0.530984    4.221611     5.298851     5.527578     7.920962
+mean_depth_m                    3682.0     5.199856     1.588109   0.821465    4.629368     5.467187     6.014236     8.858801
+mutual_matches                  3682.0  1288.333786   560.314926  76.000000  647.000000  1484.000000  1733.000000  2374.000000
+geometric_matches               3682.0  1255.931559   546.207418  71.000000  638.250000  1444.000000  1687.000000  2323.000000
+depth_comparisons               3682.0  1101.676263   475.623473  63.000000  615.000000  1242.000000  1478.000000  2171.000000
+median_vertical_error_px        3682.0     0.000000     0.000000   0.000000    0.000000     0.000000     0.000000     0.000000
+median_sparse_depth_m           3682.0     5.484235     1.855740   0.521060    4.763970     5.360696     6.669549    10.362879
+median_dense_feature_depth_m    3682.0     5.575831     1.945590   0.521966    4.802083     5.335648     6.645284    11.641414
+median_absolute_difference_m    3682.0     0.256257     0.137656   0.002358    0.191726     0.234247     0.307993     0.800347
+median_relative_difference_pct  3682.0     4.555395     1.438996   0.462529    4.000006     4.600775     5.263160     8.474574
+within_10pct_agreement_pct      3682.0    76.973695     9.367849  56.521739   70.863867    76.611536    83.838796   100.000000
+within_20pct_agreement_pct      3682.0    93.196249     4.582109  79.407713   91.176160    93.936983    96.938883   100.000000
+processing_time_sec             3682.0     0.679433     0.204530   0.235736    0.563073     0.614144     0.722111     2.208659

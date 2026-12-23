@@ -1,0 +1,38 @@
+{
+  "experiment": "WEEK6_FIVE_AGENT_COOPERATIVE_SIMULATION",
+  "agents": 5,
+  "frames_per_agent": 3558,
+  "temporal_offsets_frames": [
+    0,
+    20,
+    40,
+    60,
+    80
+  ],
+  "communication_range_m": 5.0,
+  "relative_measurement_noise_std_m": 0.1,
+  "measurement_interval_frames": 5,
+  "measurement_frames": 712,
+  "total_relative_measurements": 6981,
+  "total_possible_scheduled_measurements": 7120,
+  "mean_active_edges_per_frame": 1.9620573355817876,
+  "mean_active_edges_when_scheduled": 9.804775280898877,
+  "frames_with_zero_relative_edges": 2846,
+  "pair_measurement_counts": {
+    "0-1": 712,
+    "0-2": 712,
+    "0-3": 712,
+    "0-4": 712,
+    "1-2": 712,
+    "1-3": 649,
+    "1-4": 712,
+    "2-3": 712,
+    "2-4": 636,
+    "3-4": 712
+  },
+  "relative_measurements_generated_from_ground_truth": true,
+  "communication_range_uses_ground_truth": true,
+  "simulation_type": "oracle-assisted synthetic simulation",
+  "odometry_source": "Stereo Metric VO",
+  "random_seed": 20261223
+}

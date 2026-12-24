@@ -1,0 +1,11 @@
+Component,Claim,Evidence,Status,Required qualification
+Week 2,RGB monocular VO baseline,ATE RMSE 4.4151 m; success 77.38%; calibration-only scale,Provisional,Cross-check authoritative source report and evaluation protocol
+Week 3,Degraded visibility VO,Clean/fog/smoke ATE and low-light complete tracking failure,Supported with limitations,Keep original notebook pipeline separate from improved pipeline
+Week 4,Feature indicators and motion error,Inlier-ratio negative correlations in all four conditions; Friedman p=0.113535,Supported,Association is not calibrated confidence
+Week 5,RGB/pseudo-thermal ratio fusion,Fusion mean ratio errors 0.15461-0.16034 vs RGB 0.20921,Supported for ratio metric only,No trajectory-localization claim; no confidence superiority
+Week 6 Stereo,Stereo-assisted metric VO,Holdout ATE RMSE 4.5680 m; calibration-only rigid SE3,Supported,Keep separate from monocular VO
+Week 6 A,Synthetic cooperative fusion,Aggregate ATE RMSE improvement about 3.52%; mixed RPE results,Supported with major limitations,Oracle-assisted simulation; separate bootstrap unit
+Week 6 B,Temporal smoothing comparison,Independent odometry best ATE RMSE; batch smoothing worst,Supported negative/mixed result,Do not merge with Experiment A
+Overall,Validated confidence-weighted localization,No calibrated confidence estimator established,Unsupported,Do not claim
+Overall,Genuine thermal sensor fusion,Pseudo-thermal generated from RGB,Unsupported,Do not claim physical thermal sensing
+Overall,Real multi-UAV validation,Five synthetic agents from one EuRoC trajectory,Unsupported,Do not claim real multi-UAV flight validation

@@ -1,0 +1,56 @@
+{
+  "audit_date": "2026-12-24T04:46:07.656291",
+  "items": [
+    {
+      "id": "D001",
+      "issue": "Week2/Week3 marked unavailable in earlier Week7 synthesis",
+      "current_status": "Original evidence recovered",
+      "action": "Update synthesis; preserve original and improved pipeline distinctions"
+    },
+    {
+      "id": "D002",
+      "issue": "Week6 Experiment A and Experiment B may be conflated",
+      "current_status": "Separate result sets identified",
+      "action": "Report in separate subsections and tables"
+    },
+    {
+      "id": "D003",
+      "issue": "Week6 mean active edges metadata mismatch",
+      "current_status": "Partially resolved: simulation-wide value verified; fusion metadata calculation remains unexplained",
+      "values": {
+        "simulation_metadata": 1.9620573356,
+        "fusion_metadata": 1.9592467678
+      },
+      "action": "Do not overwrite original metadata. Recover the original fusion calculation source before reconciling the second value.",
+      "verified_calculation": {
+        "total_relative_measurements": 6981,
+        "simulation_frame_count": 3558,
+        "verified_simulation_mean_edges_per_frame": 1.9620573355817876
+      },
+      "reported_values": {
+        "simulation_metadata": 1.9620573355817876,
+        "fusion_metadata": 1.959246767847105
+      },
+      "decision": "Use 1.962057 as the simulation-wide mean. Preserve 1.959247 as an unresolved fusion metadata value."
+    },
+    {
+      "id": "D004",
+      "issue": "Week2 headline metrics need final source-file cross-check",
+      "current_status": "Recovered but provisional",
+      "action": "Verify report, configuration, frame counts and calibration/holdout indices"
+    },
+    {
+      "id": "D005",
+      "issue": "Week5 full-GT Sim3 ATE evaluation leakage",
+      "current_status": "Known invalid headline evidence",
+      "action": "Exclude contaminated ATE values from paper"
+    },
+    {
+      "id": "D006",
+      "issue": "Week5 confidence-weighted vs equal geometric fusion",
+      "current_status": "No significant superiority established",
+      "action": "Do not claim confidence-weighting advantage"
+    }
+  ],
+  "last_updated": "2026-12-24T04:47:47.967657"
+}

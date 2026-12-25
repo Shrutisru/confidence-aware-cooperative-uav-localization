@@ -1,0 +1,20 @@
+{
+  "artifact": "FINAL_UAV_LOCALIZATION_MANUSCRIPT",
+  "created": "20261225_174652",
+  "title": "An Experimental Evaluation of Confidence-Aware Visual Localization and Cooperative Fusion Under Degraded Visibility",
+  "files": {
+    "FINAL_MANUSCRIPT.docx": {
+      "size_bytes": 64196,
+      "sha256": "b40826ae131236f21058409d5715fdb40a51449ebdeb78bc0ebf362f9dc4b6c7"
+    },
+    "FINAL_MANUSCRIPT.pdf": {
+      "size_bytes": 474144,
+      "sha256": "7344e28e767194617c1ca6a0500926ef507ab1b6c6b82e5f4b6cc3827ec2ca16"
+    }
+  },
+  "pdf_pages": 30,
+  "word_count": 7555,
+  "tables": 17,
+  "references": 11,
+  "validation": "PASS"
+}

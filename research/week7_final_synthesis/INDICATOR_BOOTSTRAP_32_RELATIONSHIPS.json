@@ -1,0 +1,753 @@
+{
+  "analysis": "Indicator correlation robustness classification",
+  "input": "/content/drive/MyDrive/academic_research_results/task4_mh02_generalization_20261225/temporal_block_bootstrap_correlations_v1.csv",
+  "block_lengths": [
+    10,
+    20,
+    50
+  ],
+  "classification_rule": "Robust requires the 95% bootstrap CI to exclude zero at all three block lengths and the observed correlation direction to remain consistent.",
+  "total_relationships": 32,
+  "robust_all_blocks": 26,
+  "sensitive_to_block_length": 4,
+  "not_robust": 2,
+  "results": [
+    {
+      "sequence": "MH_01",
+      "condition": "clean",
+      "indicator": "feature_count",
+      "method": "Pearson",
+      "observed_correlation": -0.3203178462694697,
+      "block10_CI": [
+        -0.3916599734589275,
+        -0.2557930525188266
+      ],
+      "block20_CI": [
+        -0.4151830478079291,
+        -0.2265844973881194
+      ],
+      "block50_CI": [
+        -0.4552617628811456,
+        -0.2257572103711778
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_01",
+      "condition": "clean",
+      "indicator": "feature_count",
+      "method": "Spearman",
+      "observed_correlation": -0.4575172006200946,
+      "block10_CI": [
+        -0.5336992873242768,
+        -0.3798817540486608
+      ],
+      "block20_CI": [
+        -0.5583324701125424,
+        -0.3604533584900901
+      ],
+      "block50_CI": [
+        -0.5912044812707459,
+        -0.3374826274537733
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_01",
+      "condition": "clean",
+      "indicator": "inlier_ratio",
+      "method": "Pearson",
+      "observed_correlation": 0.1832439340062191,
+      "block10_CI": [
+        0.1319002265561857,
+        0.2418929278587923
+      ],
+      "block20_CI": [
+        0.1216910564052087,
+        0.2555859660213827
+      ],
+      "block50_CI": [
+        0.1160077499157945,
+        0.2720202744612348
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_01",
+      "condition": "clean",
+      "indicator": "inlier_ratio",
+      "method": "Spearman",
+      "observed_correlation": 0.1797075875812195,
+      "block10_CI": [
+        0.124888629578095,
+        0.243463561945625
+      ],
+      "block20_CI": [
+        0.1171314561965167,
+        0.2466318299719609
+      ],
+      "block50_CI": [
+        0.1055875757108129,
+        0.2727231510581342
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_01",
+      "condition": "fog",
+      "indicator": "feature_count",
+      "method": "Pearson",
+      "observed_correlation": -0.4134427437554535,
+      "block10_CI": [
+        -0.4789429817057644,
+        -0.3452119267373298
+      ],
+      "block20_CI": [
+        -0.5011253091834017,
+        -0.333411010878961
+      ],
+      "block50_CI": [
+        -0.5187585532239566,
+        -0.3032800093539957
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_01",
+      "condition": "fog",
+      "indicator": "feature_count",
+      "method": "Spearman",
+      "observed_correlation": -0.4444242872120125,
+      "block10_CI": [
+        -0.5237876016543123,
+        -0.3580923886699835
+      ],
+      "block20_CI": [
+        -0.5477891268868487,
+        -0.3301658107460549
+      ],
+      "block50_CI": [
+        -0.5751383931097359,
+        -0.3140614711593475
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_01",
+      "condition": "fog",
+      "indicator": "inlier_ratio",
+      "method": "Pearson",
+      "observed_correlation": 0.2091168786735673,
+      "block10_CI": [
+        0.1601077211645978,
+        0.2651153487683533
+      ],
+      "block20_CI": [
+        0.149694712546568,
+        0.276160324662212
+      ],
+      "block50_CI": [
+        0.1458728916541161,
+        0.2868161037432056
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_01",
+      "condition": "fog",
+      "indicator": "inlier_ratio",
+      "method": "Spearman",
+      "observed_correlation": 0.2095683416865456,
+      "block10_CI": [
+        0.1537115529824596,
+        0.2670234290535984
+      ],
+      "block20_CI": [
+        0.1501136622368119,
+        0.273763561848189
+      ],
+      "block50_CI": [
+        0.1404342961676792,
+        0.2921296551421155
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_01",
+      "condition": "low_light",
+      "indicator": "feature_count",
+      "method": "Pearson",
+      "observed_correlation": -0.4181051482793596,
+      "block10_CI": [
+        -0.469055879641128,
+        -0.3427952010708664
+      ],
+      "block20_CI": [
+        -0.4771503767384401,
+        -0.3066628002817774
+      ],
+      "block50_CI": [
+        -0.4789972653474433,
+        -0.2722980032303443
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_01",
+      "condition": "low_light",
+      "indicator": "feature_count",
+      "method": "Spearman",
+      "observed_correlation": -0.4442308071208219,
+      "block10_CI": [
+        -0.5114913047277229,
+        -0.3591768692502567
+      ],
+      "block20_CI": [
+        -0.518174717833324,
+        -0.3286435392234801
+      ],
+      "block50_CI": [
+        -0.5201306207848662,
+        -0.2786951027883942
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_01",
+      "condition": "low_light",
+      "indicator": "inlier_ratio",
+      "method": "Pearson",
+      "observed_correlation": 0.1329614513110933,
+      "block10_CI": [
+        0.0715462703968486,
+        0.1820329183416332
+      ],
+      "block20_CI": [
+        0.0574745034904932,
+        0.1918330084582014
+      ],
+      "block50_CI": [
+        0.0626274456944549,
+        0.2107090452524761
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_01",
+      "condition": "low_light",
+      "indicator": "inlier_ratio",
+      "method": "Spearman",
+      "observed_correlation": 0.1468956830174765,
+      "block10_CI": [
+        0.0781412438486742,
+        0.1934056158366729
+      ],
+      "block20_CI": [
+        0.0665497119332966,
+        0.2057601414736366
+      ],
+      "block50_CI": [
+        0.0655570145720551,
+        0.2229157303158315
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_01",
+      "condition": "smoke",
+      "indicator": "feature_count",
+      "method": "Pearson",
+      "observed_correlation": -0.3758344215067011,
+      "block10_CI": [
+        -0.4450874893220294,
+        -0.3092890295331449
+      ],
+      "block20_CI": [
+        -0.4616937386024951,
+        -0.2916072099241862
+      ],
+      "block50_CI": [
+        -0.4839299964044569,
+        -0.2711690452720779
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_01",
+      "condition": "smoke",
+      "indicator": "feature_count",
+      "method": "Spearman",
+      "observed_correlation": -0.4291584452390437,
+      "block10_CI": [
+        -0.50294866072336,
+        -0.3548870522527967
+      ],
+      "block20_CI": [
+        -0.533786346811285,
+        -0.3318677760145053
+      ],
+      "block50_CI": [
+        -0.5538579145409999,
+        -0.2988481886130195
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_01",
+      "condition": "smoke",
+      "indicator": "inlier_ratio",
+      "method": "Pearson",
+      "observed_correlation": 0.1760443454411332,
+      "block10_CI": [
+        0.1249257700648258,
+        0.2286825369081412
+      ],
+      "block20_CI": [
+        0.1162560030536301,
+        0.2374624796362427
+      ],
+      "block50_CI": [
+        0.1169413464083386,
+        0.2600895433830283
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_01",
+      "condition": "smoke",
+      "indicator": "inlier_ratio",
+      "method": "Spearman",
+      "observed_correlation": 0.1728956891225606,
+      "block10_CI": [
+        0.1228003506781913,
+        0.2290245708473352
+      ],
+      "block20_CI": [
+        0.1093841595335623,
+        0.2384641610761357
+      ],
+      "block50_CI": [
+        0.1043204791158323,
+        0.2591732511108021
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_02",
+      "condition": "clean",
+      "indicator": "feature_count",
+      "method": "Pearson",
+      "observed_correlation": -0.1221846504403879,
+      "block10_CI": [
+        -0.2183441212366873,
+        -0.0274589503803482
+      ],
+      "block20_CI": [
+        -0.2619256217636991,
+        -0.0052241166329494
+      ],
+      "block50_CI": [
+        -0.3012769866177164,
+        0.0417522108984335
+      ],
+      "significant_all_blocks": false,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "SENSITIVE_TO_BLOCK_LENGTH"
+    },
+    {
+      "sequence": "MH_02",
+      "condition": "clean",
+      "indicator": "feature_count",
+      "method": "Spearman",
+      "observed_correlation": -0.2116440122577273,
+      "block10_CI": [
+        -0.3142079506778981,
+        -0.0907268517286096
+      ],
+      "block20_CI": [
+        -0.3515354275941237,
+        -0.059849442859934
+      ],
+      "block50_CI": [
+        -0.3892675840817928,
+        0.0092273519624915
+      ],
+      "significant_all_blocks": false,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "SENSITIVE_TO_BLOCK_LENGTH"
+    },
+    {
+      "sequence": "MH_02",
+      "condition": "clean",
+      "indicator": "inlier_ratio",
+      "method": "Pearson",
+      "observed_correlation": 0.1769338041471585,
+      "block10_CI": [
+        0.1088969782199236,
+        0.2331919421683972
+      ],
+      "block20_CI": [
+        0.085136839403378,
+        0.2396283869848275
+      ],
+      "block50_CI": [
+        0.0759815348822412,
+        0.2503503401408292
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_02",
+      "condition": "clean",
+      "indicator": "inlier_ratio",
+      "method": "Spearman",
+      "observed_correlation": 0.1732314566373773,
+      "block10_CI": [
+        0.106847750325044,
+        0.2274852859666072
+      ],
+      "block20_CI": [
+        0.0951438424670813,
+        0.2314409658019088
+      ],
+      "block50_CI": [
+        0.0962379037223072,
+        0.2475837762004981
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_02",
+      "condition": "fog",
+      "indicator": "feature_count",
+      "method": "Pearson",
+      "observed_correlation": -0.1543051430029232,
+      "block10_CI": [
+        -0.2595561465398712,
+        -0.0569309102046019
+      ],
+      "block20_CI": [
+        -0.3120468018906406,
+        -0.0409951955185608
+      ],
+      "block50_CI": [
+        -0.3721359109639812,
+        -0.0325756539418355
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_02",
+      "condition": "fog",
+      "indicator": "feature_count",
+      "method": "Spearman",
+      "observed_correlation": -0.170943068512757,
+      "block10_CI": [
+        -0.2856984656068426,
+        -0.068665409519606
+      ],
+      "block20_CI": [
+        -0.3357970710670277,
+        -0.0545992318894006
+      ],
+      "block50_CI": [
+        -0.4144032144943846,
+        -0.0410386009121378
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_02",
+      "condition": "fog",
+      "indicator": "inlier_ratio",
+      "method": "Pearson",
+      "observed_correlation": 0.2179725119990553,
+      "block10_CI": [
+        0.1411315890261877,
+        0.2836893876415595
+      ],
+      "block20_CI": [
+        0.1235690563030416,
+        0.2953373660024815
+      ],
+      "block50_CI": [
+        0.1209460437563574,
+        0.3197870456899543
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_02",
+      "condition": "fog",
+      "indicator": "inlier_ratio",
+      "method": "Spearman",
+      "observed_correlation": 0.2048740669238722,
+      "block10_CI": [
+        0.1298406598820569,
+        0.2629345987258539
+      ],
+      "block20_CI": [
+        0.1186395143897076,
+        0.2695568870114492
+      ],
+      "block50_CI": [
+        0.1254246328076016,
+        0.2959233534844382
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_02",
+      "condition": "low_light",
+      "indicator": "feature_count",
+      "method": "Pearson",
+      "observed_correlation": -0.1537454213840001,
+      "block10_CI": [
+        -0.2484686471938911,
+        -0.041041786109324
+      ],
+      "block20_CI": [
+        -0.2775684946181229,
+        0.0032974495159979
+      ],
+      "block50_CI": [
+        -0.3070659678884213,
+        0.0866197692255175
+      ],
+      "significant_all_blocks": false,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "SENSITIVE_TO_BLOCK_LENGTH"
+    },
+    {
+      "sequence": "MH_02",
+      "condition": "low_light",
+      "indicator": "feature_count",
+      "method": "Spearman",
+      "observed_correlation": -0.1963420271492231,
+      "block10_CI": [
+        -0.3033832134434558,
+        -0.0750076324338993
+      ],
+      "block20_CI": [
+        -0.3261301699781069,
+        -0.0122495418598474
+      ],
+      "block50_CI": [
+        -0.3676440080942321,
+        0.0849687919016292
+      ],
+      "significant_all_blocks": false,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "SENSITIVE_TO_BLOCK_LENGTH"
+    },
+    {
+      "sequence": "MH_02",
+      "condition": "low_light",
+      "indicator": "inlier_ratio",
+      "method": "Pearson",
+      "observed_correlation": 0.2454946537329683,
+      "block10_CI": [
+        0.1865120265903869,
+        0.2987795863677817
+      ],
+      "block20_CI": [
+        0.1812848508071775,
+        0.3129355570273958
+      ],
+      "block50_CI": [
+        0.1787544372977864,
+        0.3301454990696646
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_02",
+      "condition": "low_light",
+      "indicator": "inlier_ratio",
+      "method": "Spearman",
+      "observed_correlation": 0.2228817595338527,
+      "block10_CI": [
+        0.1641668346970264,
+        0.2758183599122188
+      ],
+      "block20_CI": [
+        0.1564777325949831,
+        0.2864198999437006
+      ],
+      "block50_CI": [
+        0.1599786083932742,
+        0.3031706156949538
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_02",
+      "condition": "smoke",
+      "indicator": "feature_count",
+      "method": "Pearson",
+      "observed_correlation": -0.0824997616457254,
+      "block10_CI": [
+        -0.1725765058207113,
+        0.030373157278561
+      ],
+      "block20_CI": [
+        -0.1855496033209353,
+        0.0671354791808142
+      ],
+      "block50_CI": [
+        -0.1935771101384207,
+        0.131634646745836
+      ],
+      "significant_all_blocks": false,
+      "significant_any_block": false,
+      "consistent_direction": true,
+      "robustness_status": "NOT_ROBUST"
+    },
+    {
+      "sequence": "MH_02",
+      "condition": "smoke",
+      "indicator": "feature_count",
+      "method": "Spearman",
+      "observed_correlation": -0.1013707925824092,
+      "block10_CI": [
+        -0.1981709089033744,
+        0.0178592587936815
+      ],
+      "block20_CI": [
+        -0.2188788293880743,
+        0.0547988127236546
+      ],
+      "block50_CI": [
+        -0.2514209286422342,
+        0.1460622613249793
+      ],
+      "significant_all_blocks": false,
+      "significant_any_block": false,
+      "consistent_direction": true,
+      "robustness_status": "NOT_ROBUST"
+    },
+    {
+      "sequence": "MH_02",
+      "condition": "smoke",
+      "indicator": "inlier_ratio",
+      "method": "Pearson",
+      "observed_correlation": 0.1906485839992955,
+      "block10_CI": [
+        0.1089268037391234,
+        0.2511772541397168
+      ],
+      "block20_CI": [
+        0.101422485238229,
+        0.2648501612723183
+      ],
+      "block50_CI": [
+        0.0825075666839326,
+        0.2929969500025519
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    },
+    {
+      "sequence": "MH_02",
+      "condition": "smoke",
+      "indicator": "inlier_ratio",
+      "method": "Spearman",
+      "observed_correlation": 0.1804908690163706,
+      "block10_CI": [
+        0.1025728580362581,
+        0.2374386908201418
+      ],
+      "block20_CI": [
+        0.092855769737122,
+        0.2481553910282282
+      ],
+      "block50_CI": [
+        0.079414377116065,
+        0.2660713773355787
+      ],
+      "significant_all_blocks": true,
+      "significant_any_block": true,
+      "consistent_direction": true,
+      "robustness_status": "ROBUST_ACROSS_ALL_BLOCK_LENGTHS"
+    }
+  ],
+  "generated_utc": "2026-12-25T10:59:12.584526+00:00"
+}

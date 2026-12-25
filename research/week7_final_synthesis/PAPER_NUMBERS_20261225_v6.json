@@ -1,0 +1,635 @@
+{
+  "metadata": {
+    "artifact": "PAPER_NUMBERS",
+    "version": "20261225_v5",
+    "created_utc": "2026-12-25T11:26:53.845928+00:00",
+    "purpose": "Consolidated quantitative evidence for manuscript preparation",
+    "policy": "Preserve experiment distinctions. Do not combine exploratory full-sequence metrics with corrected holdout metrics."
+  },
+  "week2_monocular_baseline": {
+    "status": "verified_limited_performance",
+    "dataset": "EuRoC MH_01_easy",
+    "frames": 3638,
+    "successful_frames": 2815,
+    "success_rate_percent": 77.38,
+    "failed_frames": 823,
+    "failure_segments": 315,
+    "longest_failure_segment": 125,
+    "calibration_fraction": 0.25,
+    "holdout_fraction": 0.75,
+    "calibration_scale": 0.01257,
+    "holdout_ate_mean_m": 3.9058,
+    "holdout_ate_rmse_m": 4.4151,
+    "holdout_ate_median_m": 3.7966,
+    "holdout_ate_p90_m": 6.908,
+    "holdout_ate_p95_m": 7.2468,
+    "holdout_ate_max_m": 7.7092,
+    "holdout_rpe_1_rmse_m": 0.02484,
+    "direction_error_raw_median_deg": 107.2,
+    "direction_error_corrected_median_deg": 30.94,
+    "direction_within_30deg_percent": 48.91,
+    "source_note": "Week2 source report and evaluation report",
+    "caveat": "Different pipeline from the later Task 3 degradation experiments. Do not make direct numerical comparisons."
+  },
+  "week3_original_exploratory": {
+    "status": "source_verified_original_notebook",
+    "source": "week3_original.ipynb",
+    "evaluation_type": "full_sequence_exploratory",
+    "frames": 3638,
+    "conditions": {
+      "clean": {
+        "ate_rmse_m": 3.1467,
+        "ate_mean_m": 2.5699,
+        "ate_max_m": 7.3664,
+        "rpe_rmse_m": 0.7779,
+        "failed_frames_percent": 28.68,
+        "mean_features": 2453.1,
+        "mean_inliers": 1522.4
+      },
+      "fog": {
+        "ate_rmse_m": 3.7962,
+        "ate_mean_m": 3.2807,
+        "ate_max_m": 8.2992,
+        "rpe_rmse_m": 0.7611,
+        "failed_frames_percent": 30.08,
+        "mean_features": 1907.2,
+        "mean_inliers": 1187.5
+      },
+      "smoke": {
+        "ate_rmse_m": 4.1806,
+        "ate_mean_m": 3.7314,
+        "ate_max_m": 6.9704,
+        "rpe_rmse_m": 0.6951,
+        "failed_frames_percent": 34.01,
+        "mean_features": 1140.0,
+        "mean_inliers": 714.6
+      },
+      "low_light": {
+        "ate_rmse_m": null,
+        "rpe_rmse_m": null,
+        "failed_frames_percent": 100.0,
+        "mean_features": 95.9,
+        "mean_inliers": 7.2,
+        "failure_reason": "Trajectory evaluation produced NaN"
+      }
+    },
+    "ate_change_vs_clean_percent": {
+      "fog": 20.64,
+      "smoke": 32.86
+    },
+    "caveat": "Original exploratory full-sequence evaluation. Not a calibration-only holdout result. Low-light metrics are undefined, not zero."
+  },
+  "week3_4_improved_exploratory": {
+    "status": "source_verified_not_primary_holdout_evidence",
+    "source": "week3_4_improved.ipynb",
+    "cell": 96,
+    "evaluation_type": "full_sequence",
+    "frames": 3638,
+    "conditions": {
+      "clean": {
+        "ate_rmse_m": 1.359469,
+        "rpe_rmse_m": 0.320624,
+        "alignment_scale": 0.02499,
+        "failure_rate_percent": 0.0
+      },
+      "fog": {
+        "ate_rmse_m": 1.767284,
+        "rpe_rmse_m": 0.385005,
+        "alignment_scale": 0.021971,
+        "failure_rate_percent": 0.0
+      },
+      "smoke": {
+        "ate_rmse_m": 1.569327,
+        "rpe_rmse_m": 0.380862,
+        "alignment_scale": 0.024311,
+        "failure_rate_percent": 0.0
+      },
+      "low_light": {
+        "ate_rmse_m": 1.584693,
+        "rpe_rmse_m": 0.382649,
+        "alignment_scale": 0.025211,
+        "failure_rate_percent": 0.0
+      }
+    },
+    "caveat": "Separate notebook experiment and full-sequence evaluation. Do not substitute these values for corrected Task 3 holdout results."
+  },
+  "task3_mh01_corrected_holdout": {
+    "status": "verified",
+    "dataset": "EuRoC MH_01_easy",
+    "total_frames": 3638,
+    "calibration_frames": 909,
+    "holdout_frames": 2729,
+    "attempted_transitions": 3637,
+    "alignment": "Sim3 fitted on calibration data only",
+    "conditions": {
+      "clean": {
+        "ate_rmse_m": 6.030453688,
+        "rpe_1_m": 0.0260547,
+        "rpe_5_m": 0.1274802,
+        "rpe_10_m": 0.2516914,
+        "rpe_20_m": 0.4898979,
+        "success": 3637,
+        "failed": 0,
+        "failure_rate_percent": 0.0,
+        "alignment_scale": 0.00789524,
+        "mean_features": 3222.8719,
+        "mean_inlier_ratio": 0.6051294
+      },
+      "fog": {
+        "ate_rmse_m": 6.514006418,
+        "rpe_1_m": 0.0265702,
+        "rpe_5_m": 0.1310578,
+        "rpe_10_m": 0.2592511,
+        "rpe_20_m": 0.505351,
+        "success": 3637,
+        "failed": 0,
+        "failure_rate_percent": 0.0,
+        "alignment_scale": 0.00614796,
+        "mean_features": 2697.4985,
+        "mean_inlier_ratio": 0.6161397
+      },
+      "smoke": {
+        "ate_rmse_m": 5.328664658,
+        "rpe_1_m": 0.0249438,
+        "rpe_5_m": 0.1210493,
+        "rpe_10_m": 0.2386688,
+        "rpe_20_m": 0.4638193,
+        "success": 3637,
+        "failed": 0,
+        "failure_rate_percent": 0.0,
+        "alignment_scale": 0.00917097,
+        "mean_features": 2938.0509,
+        "mean_inlier_ratio": 0.6078658
+      },
+      "low_light": {
+        "ate_rmse_m": 5.324042926,
+        "rpe_1_m": 0.0243744,
+        "rpe_5_m": 0.1155224,
+        "rpe_10_m": 0.2266706,
+        "rpe_20_m": 0.438182986,
+        "success": 3187,
+        "failed": 450,
+        "failure_rate_percent": 12.3728348,
+        "alignment_scale": 0.01251112,
+        "mean_features": 2673.0195,
+        "mean_inlier_ratio": 0.69494
+      }
+    },
+    "ate_change_vs_clean_percent": {
+      "fog": 8.0185,
+      "smoke": -11.6374,
+      "low_light": -11.7141
+    },
+    "caveat": "Synthetic image degradations. The ATE improvement under smoke and low-light does not establish improved physical robustness."
+  },
+  "task4_mh02_generalization": {
+    "status": "verified",
+    "dataset": "EuRoC MH_02_easy",
+    "total_frames": 2999,
+    "calibration_frames": 749,
+    "holdout_frames": 2250,
+    "attempted_transitions": 2998,
+    "alignment": "Sim3 fitted on calibration data only",
+    "conditions": {
+      "clean": {
+        "ate_rmse_m": 4.8786505,
+        "ate_mean_m": 4.28022519,
+        "ate_median_m": 4.21877376,
+        "ate_p90_m": 7.26074632,
+        "ate_p95_m": 7.85182825,
+        "ate_max_m": 8.56045288,
+        "rpe_1_m": 0.02586637,
+        "rpe_5_m": 0.12411207,
+        "rpe_10_m": 0.24490576,
+        "rpe_20_m": 0.47940051,
+        "success": 2754,
+        "failed": 244,
+        "failure_rate_percent": 8.138759,
+        "mean_features": 2940.591866,
+        "mean_inlier_ratio": 0.700121044
+      },
+      "fog": {
+        "ate_rmse_m": 5.72919911,
+        "ate_mean_m": 5.22355062,
+        "ate_median_m": 5.18886697,
+        "ate_p90_m": 8.21650687,
+        "ate_p95_m": 8.6751304,
+        "ate_max_m": 9.42263011,
+        "rpe_1_m": 0.02624007,
+        "rpe_5_m": 0.12702383,
+        "rpe_10_m": 0.25096305,
+        "rpe_20_m": 0.4915331,
+        "success": 2769,
+        "failed": 229,
+        "failure_rate_percent": 7.6384256,
+        "mean_features": 2379.745395,
+        "mean_inlier_ratio": 0.710684094
+      },
+      "smoke": {
+        "ate_rmse_m": 5.65967161,
+        "ate_mean_m": 5.22413112,
+        "ate_median_m": 5.18984236,
+        "ate_p90_m": 7.96548107,
+        "ate_p95_m": 8.33807408,
+        "ate_max_m": 9.01781443,
+        "rpe_1_m": 0.02649713,
+        "rpe_5_m": 0.1267962,
+        "rpe_10_m": 0.2501018,
+        "rpe_20_m": 0.48938938,
+        "success": 2753,
+        "failed": 245,
+        "failure_rate_percent": 8.1721147,
+        "mean_features": 2612.594261,
+        "mean_inlier_ratio": 0.707381213
+      },
+      "low_light": {
+        "ate_rmse_m": 5.989211,
+        "ate_mean_m": 5.435284,
+        "ate_median_m": 5.29482,
+        "ate_p90_m": 8.65711,
+        "ate_p95_m": 9.14153,
+        "ate_max_m": 9.86808,
+        "rpe_1_m": 0.029113,
+        "rpe_5_m": 0.14138,
+        "rpe_10_m": 0.279958,
+        "rpe_20_m": 0.550691,
+        "success": 2762,
+        "failed": 236,
+        "failure_rate_percent": 7.8719146,
+        "mean_features": 2525.916365,
+        "mean_inlier_ratio": 0.711255753
+      }
+    },
+    "ate_change_vs_clean_percent": {
+      "fog": 17.4341,
+      "smoke": 16.00896,
+      "low_light": 22.763673
+    },
+    "caveat": "Compare relative changes within each sequence. Absolute ATE values between MH01 and MH02 are not a controlled generalization comparison."
+  },
+  "indicator_error_correlations": {
+    "status": "verified_transition_level_analysis",
+    "error_definition": "Euclidean error between aligned estimated and ground-truth translation increments; not absolute position error or ATE.",
+    "mh01": {
+      "clean": {
+        "n": 2729,
+        "mean_local_error_m": 0.023314,
+        "feature_pearson_r": -0.32032,
+        "feature_spearman_rho": -0.45752,
+        "inlier_pearson_r": 0.18324,
+        "inlier_spearman_rho": 0.17971
+      },
+      "fog": {
+        "n": 2729,
+        "mean_local_error_m": 0.02387,
+        "feature_pearson_r": -0.41344,
+        "feature_spearman_rho": -0.44442,
+        "inlier_pearson_r": 0.20912,
+        "inlier_spearman_rho": 0.20957
+      },
+      "smoke": {
+        "n": 2729,
+        "mean_local_error_m": 0.022199,
+        "feature_pearson_r": -0.37583,
+        "feature_spearman_rho": -0.42916,
+        "inlier_pearson_r": 0.17604,
+        "inlier_spearman_rho": 0.1729
+      },
+      "low_light": {
+        "n": 2709,
+        "mean_local_error_m": 0.021856,
+        "feature_pearson_r": -0.41811,
+        "feature_spearman_rho": -0.44423,
+        "inlier_pearson_r": 0.13296,
+        "inlier_spearman_rho": 0.1469
+      }
+    },
+    "mh02": {
+      "clean": {
+        "n": 2232,
+        "mean_local_error_m": 0.023385,
+        "feature_pearson_r": -0.12218,
+        "feature_spearman_rho": -0.21164,
+        "inlier_pearson_r": 0.17693,
+        "inlier_spearman_rho": 0.17323
+      },
+      "fog": {
+        "n": 2240,
+        "mean_local_error_m": 0.023801,
+        "feature_pearson_r": -0.15431,
+        "feature_spearman_rho": -0.17094,
+        "inlier_pearson_r": 0.21797,
+        "inlier_spearman_rho": 0.20487
+      },
+      "smoke": {
+        "n": 2232,
+        "mean_local_error_m": 0.024015,
+        "feature_pearson_r": -0.0825,
+        "feature_spearman_rho": -0.10137,
+        "inlier_pearson_r": 0.19065,
+        "inlier_spearman_rho": 0.18049
+      },
+      "low_light": {
+        "n": 2240,
+        "mean_local_error_m": 0.026252,
+        "feature_pearson_r": -0.15375,
+        "feature_spearman_rho": -0.19634,
+        "inlier_pearson_r": 0.24549,
+        "inlier_spearman_rho": 0.22288
+      }
+    },
+    "interpretation": "Feature count is negatively associated with local translation error. Inlier ratio is positively associated in these experiments and should not be interpreted as a direct confidence score.",
+    "caveat": "Associations do not establish causality or learned confidence."
+  },
+  "temporal_block_bootstrap": {
+    "status": "verified",
+    "method": "Gap-aware non-wrapping moving-block bootstrap",
+    "block_lengths_transitions": [
+      10,
+      20,
+      50
+    ],
+    "repetitions_per_group": 1000,
+    "confidence_interval_percent": 95,
+    "total_result_rows": 96,
+    "ci_excludes_zero": {
+      "block_10": "30/32",
+      "block_20": "29/32",
+      "block_50": "26/32"
+    },
+    "robustness_classification": {
+      "robust_across_all_block_lengths": 26,
+      "sensitive_to_block_length": 4,
+      "not_robust": 2
+    },
+    "mh01": {
+      "feature_count_robust": 8,
+      "inlier_ratio_robust": 8
+    },
+    "mh02": {
+      "feature_count_robust": 2,
+      "feature_count_sensitive": 4,
+      "feature_count_not_robust": 2,
+      "inlier_ratio_robust": 8
+    },
+    "caveat": "Bootstrap intervals are not multiplicity-adjusted hypothesis tests. The implementation samples contiguous blocks within uninterrupted runs and does not wrap around endpoints."
+  },
+  "task1_ratio_fusion": {
+    "status": "corrected_paired_evaluation",
+    "calibration_frames": 727,
+    "holdout_frames": 2911,
+    "paired_calibration_samples": 221,
+    "paired_holdout_samples": 334,
+    "paired_holdout_coverage_percent": 11.5,
+    "metric": "Median absolute log ratio error; lower is better",
+    "p1_results": {
+      "constant_1": {
+        "median_abs_log_error": 0.018055,
+        "mean_abs_log_error": 0.026779,
+        "rmse_log_error": 0.042918
+      },
+      "calibration_median": {
+        "median_abs_log_error": 0.019459,
+        "mean_abs_log_error": 0.027034,
+        "rmse_log_error": 0.042926
+      },
+      "rgb_only": {
+        "median_abs_log_error": 0.117523,
+        "mean_abs_log_error": 0.208788,
+        "rmse_log_error": 0.323523
+      },
+      "pseudo_thermal_only": {
+        "median_abs_log_error": 0.108955,
+        "mean_abs_log_error": 0.199218,
+        "rmse_log_error": 0.323498
+      },
+      "equal_arithmetic": {
+        "median_abs_log_error": 0.095441,
+        "mean_abs_log_error": 0.160069,
+        "rmse_log_error": 0.246976
+      },
+      "equal_geometric": {
+        "median_abs_log_error": 0.097946,
+        "mean_abs_log_error": 0.15439,
+        "rmse_log_error": 0.227511
+      },
+      "confidence_weighted_geometric": {
+        "median_abs_log_error": 0.101969,
+        "mean_abs_log_error": 0.155055,
+        "rmse_log_error": 0.228468
+      }
+    },
+    "bootstrap": {
+      "repetitions": 2000,
+      "block_sizes": [
+        5,
+        10,
+        20,
+        50
+      ],
+      "constant_1_vs_rgb": "Constant-1 strongly better; positive CI at all block sizes",
+      "calibration_median_vs_rgb": "Calibration median strongly better",
+      "pseudo_thermal_vs_rgb": "No reliable improvement; all CIs cross zero",
+      "arithmetic_vs_rgb": "Improvement; positive CI at all block sizes",
+      "geometric_vs_rgb": "Improvement; positive CI at all block sizes",
+      "confidence_weighted_vs_rgb": "Improvement; positive CI at all block sizes",
+      "geometric_minus_confidence_weighted": "No significant evidence that confidence weighting outperforms equal geometric fusion; all CIs cross zero."
+    },
+    "ground_truth_ratio": {
+      "median": 1.0003604666,
+      "mean": 1.0379913118,
+      "log_standard_deviation": 0.2622108982,
+      "calibration_median": 1.0100656235122274
+    },
+    "conclusion": "Constant ratio outperformed the visual ratio methods on this paired evaluation. Confidence weighting did not demonstrate superiority over equal geometric fusion.",
+    "caveat": "This evaluates ratio estimation, not trajectory localization. Only 334 of 2911 holdout frames had paired valid estimates.",
+    "ground_truth_ratio_audit": {
+      "corrected_field": "calibration_median",
+      "previous_value_v3": 1.0021466516,
+      "corrected_value": 1.0100656235122274,
+      "authoritative_source": "task1_ratio_fusion_analysis_v1.json",
+      "source_key": "calibration_median_gt_ratio",
+      "reason": "V3 value did not match the directly reported source statistic."
+    }
+  },
+  "stereo_metric_vo": {
+    "status": "verified_separate_pipeline",
+    "dataset": "EuRoC MH_01_easy",
+    "holdout_ate_rmse_m": 4.568,
+    "holdout_ate_mean_m": 4.329,
+    "holdout_ate_median_m": 4.548,
+    "rpe_1_m": 0.016632,
+    "rpe_5_m": 0.074367,
+    "rpe_10_m": 0.140042,
+    "rpe_20_m": 0.254622,
+    "mean_depth_coverage_percent": 56.0,
+    "mean_processing_time_seconds_per_frame": 0.679,
+    "baseline_m": 0.110077842,
+    "image_synchronization_max_difference_ns": 0,
+    "rectification_vertical_error_px": 0.548,
+    "caveat": "EXP001 coverage is a separate experiment and must not be conflated with the 56 percent mean coverage in the metric VO evaluation. Stereo pipeline is separate from RGB monocular VO.",
+    "exp_stereo_001": {
+      "experiment_id": "EXP_STEREO_001",
+      "title": "Full-Sequence Stereo Depth Evaluation",
+      "dataset": "MH_01_easy",
+      "frames": 3682,
+      "successful_frames": 3682,
+      "failed_frames": 0,
+      "mean_original_disparity_coverage_percent": 70.6321,
+      "mean_lrc_1px_coverage_percent": 55.3488,
+      "mean_lrc_2px_coverage_percent": 56.0005,
+      "mean_valid_depth_coverage_percent": 55.9971,
+      "mean_frame_median_depth_m": 4.6913,
+      "median_frame_median_depth_m": 5.2989,
+      "mean_median_relative_difference_percent": 4.5554,
+      "median_of_frame_median_relative_difference_percent": 4.6008,
+      "mean_within_10_percent_agreement": 76.9737,
+      "mean_within_20_percent_agreement": 93.1962,
+      "total_sparse_dense_comparisons": 4056372,
+      "mean_processing_time_seconds_per_frame": 0.6794,
+      "interpretation": "Supplementary stereo-derived depth evaluation. Sparse-dense agreement is internal consistency, not independent absolute depth accuracy.",
+      "ground_truth_depth_available": false,
+      "source_files": [
+        "research_experiment_log/EXP_STEREO_001_metadata.json",
+        "research_experiment_log/EXP_STEREO_001_full_sequence.md",
+        "research_experiment_log/EXP_STEREO_001_data_audit.txt"
+      ]
+    },
+    "depth_coverage_interpretation": {
+      "EXP_STEREO_001": "70.6321% original disparity coverage; 55.9971% valid-depth coverage after LRC filtering.",
+      "EXP_STEREO_004": "55.99707% mean dense-depth coverage; separate experiment.",
+      "warning": "Do not report original disparity coverage as valid-depth coverage. Do not merge EXP_STEREO_001 and EXP_STEREO_004."
+    }
+  },
+  "cooperative_experiment_a": {
+    "status": "verified_synthetic_oracle_assisted",
+    "agents": 5,
+    "temporal_offsets_frames": [
+      0,
+      20,
+      40,
+      60,
+      80
+    ],
+    "formation_offsets_m": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        -2,
+        0,
+        0
+      ],
+      [
+        0,
+        -2,
+        0
+      ]
+    ],
+    "relative_measurement_noise_m": 0.1,
+    "independent_ate_rmse_m": 4.729098757,
+    "cooperative_mean_ate_rmse_m": 4.562550339,
+    "mean_ate_improvement_percent": 3.521779,
+    "empirical_seed_interval_percent": [
+      3.521263,
+      3.522437
+    ],
+    "positive_improvement_seeds": 50,
+    "total_seeds": 50,
+    "rpe_comparison_m": {
+      "lag_1": {
+        "independent": 0.0167963119407583,
+        "cooperative": 0.023191489582946614
+      },
+      "lag_5": {
+        "independent": 0.07512865726547252,
+        "cooperative": 0.06944434196625464
+      },
+      "lag_10": {
+        "independent": 0.14152719166147584,
+        "cooperative": 0.12568608907343004
+      },
+      "lag_20": {
+        "independent": 0.2573455589600999,
+        "cooperative": 0.2230340730163111
+      }
+    },
+    "caveat": "Agents are temporal shifts of one EuRoC trajectory with formation offsets. Relative measurements and communication eligibility are derived from ground truth. This is not a real multi-UAV experiment."
+  },
+  "cooperative_independent_noisy_copies_control": {
+    "status": "verified_synthetic_control",
+    "seeds": 50,
+    "original_mean_cross_agent_error_correlation": 0.396223,
+    "decorrelated_mean_cross_agent_error_correlation": 0.00111,
+    "independent_mean_ate_rmse_m": 3.953237,
+    "cooperative_mean_ate_rmse_m": 2.98908,
+    "mean_ate_gain_percent": 24.699888,
+    "gain_std_percent": 9.847498,
+    "gain_min_percent": 10.702942,
+    "gain_median_percent": 22.827638,
+    "gain_max_percent": 43.423111,
+    "rpe_m": {
+      "lag_1": {
+        "independent": 0.014518664855218402,
+        "cooperative": 0.023514131760048716
+      },
+      "lag_5": {
+        "independent": 0.06458564855579196,
+        "cooperative": 0.05201558114193925
+      },
+      "lag_10": {
+        "independent": 0.12133098693338314,
+        "cooperative": 0.08838516846160294
+      },
+      "lag_20": {
+        "independent": 0.21985747970781908,
+        "cooperative": 0.1424117840450986
+      }
+    },
+    "caveat": "Controlled decorrelation using circularly shifted residual sequences. Synthetic odometry is built from ground-truth increments plus shifted residuals; relative measurements and communication eligibility remain ground-truth-derived. Not evidence from independent real flights."
+  },
+  "global_scientific_limitations": [
+    "EuRoC MH01 and MH02 are single-UAV datasets.",
+    "Cooperative agents are synthetic temporal shifts of one trajectory.",
+    "Cooperative relative measurements and communication eligibility are oracle-assisted.",
+    "Pseudo-thermal images are derived from RGB, not physical thermal sensor data.",
+    "No learned confidence estimator was established.",
+    "Confidence weighting did not outperform equal geometric fusion.",
+    "The constant ratio baseline outperformed visual ratio methods in the corrected paired evaluation.",
+    "Synthetic degradations are not physical environmental sensor models.",
+    "Correlation does not establish causality or calibrated confidence.",
+    "Local translation error is a step-level metric, not ATE.",
+    "Full-sequence Umeyama results are exploratory and must not be described as holdout-only results."
+  ],
+  "overall_conclusion": "The evidence supports an evaluation-oriented study of visual indicators, RGB-derived pseudo-thermal representations, stereo visual odometry, and synthetic cooperative fusion under degraded visibility. It does not establish generally reliable confidence-weighted cooperative UAV localization.",
+  "source_verification_status": {
+    "week2": "verified",
+    "week3_original": "source_verified_exploratory",
+    "week3_improved": "source_verified_exploratory",
+    "task3_mh01": "verified",
+    "task4_mh02": "verified",
+    "ratio_fusion": "verified",
+    "stereo_exp_stereo_004": "verified",
+    "stereo_exp001_separate_coverage": "verified_from_original_EXP_STEREO_001_metadata_and_data_audit",
+    "cooperative_experiment_a": "verified_synthetic_oracle_assisted"
+  },
+  "cooperative_rpe_source_audit": {
+    "table_10_source": "/content/drive/MyDrive/academic_research_results/week6_cooperative_redesign/cooperative_simulation/centralized_fusion/evaluation/cooperative_evaluation_report.json",
+    "table_10_method": "Original evaluation report aggregate mean-agent translation RPE RMSE",
+    "table_11_source": "/content/drive/MyDrive/academic_research_results/week6_cooperative_redesign/task2_cooperative_robustness_20261225/independent_copies_rpe_v1.csv",
+    "table_11_method": "Arithmetic mean across 50 independent-noisy-copies seeds at each lag",
+    "status": "source_verified"
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "rgb_clean": {
+    "valid": {
+      "shape": [
+        3638
+      ],
+      "dtype": "bool"
+    },
+    "R": {
+      "shape": [
+        3638,
+        3,
+        3
+      ],
+      "dtype": "float64"
+    },
+    "t": {
+      "shape": [
+        3638,
+        3
+      ],
+      "dtype": "float64"
+    },
+    "ratio": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "inlier_ratio": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "feat": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "entropy": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "conf_raw": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "conf": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    }
+  },
+  "rgb_fog": {
+    "valid": {
+      "shape": [
+        3638
+      ],
+      "dtype": "bool"
+    },
+    "R": {
+      "shape": [
+        3638,
+        3,
+        3
+      ],
+      "dtype": "float64"
+    },
+    "t": {
+      "shape": [
+        3638,
+        3
+      ],
+      "dtype": "float64"
+    },
+    "ratio": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "inlier_ratio": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "feat": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "entropy": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "conf_raw": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "conf": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    }
+  },
+  "rgb_smoke": {
+    "valid": {
+      "shape": [
+        3638
+      ],
+      "dtype": "bool"
+    },
+    "R": {
+      "shape": [
+        3638,
+        3,
+        3
+      ],
+      "dtype": "float64"
+    },
+    "t": {
+      "shape": [
+        3638,
+        3
+      ],
+      "dtype": "float64"
+    },
+    "ratio": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "inlier_ratio": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "feat": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "entropy": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "conf_raw": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "conf": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    }
+  },
+  "rgb_low_light": {
+    "valid": {
+      "shape": [
+        3638
+      ],
+      "dtype": "bool"
+    },
+    "R": {
+      "shape": [
+        3638,
+        3,
+        3
+      ],
+      "dtype": "float64"
+    },
+    "t": {
+      "shape": [
+        3638,
+        3
+      ],
+      "dtype": "float64"
+    },
+    "ratio": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "inlier_ratio": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "feat": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "entropy": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "conf_raw": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "conf": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    }
+  },
+  "pseudo_thermal": {
+    "valid": {
+      "shape": [
+        3638
+      ],
+      "dtype": "bool"
+    },
+    "R": {
+      "shape": [
+        3638,
+        3,
+        3
+      ],
+      "dtype": "float64"
+    },
+    "t": {
+      "shape": [
+        3638,
+        3
+      ],
+      "dtype": "float64"
+    },
+    "ratio": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "inlier_ratio": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "feat": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "entropy": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "conf_raw": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    },
+    "conf": {
+      "shape": [
+        3638
+      ],
+      "dtype": "float64"
+    }
+  }
+}

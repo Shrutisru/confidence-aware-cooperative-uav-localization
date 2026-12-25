@@ -1,0 +1,90 @@
+[
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/corrected_confidence_dataset.csv",
+    "size_kb": 16.13
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/matched_confidence_dataset.csv",
+    "size_kb": 22.91
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/matched_confidence_statistics.csv",
+    "size_kb": 0.76
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week2_rgb_monocular/week2_aligned_trajectory.csv",
+    "size_kb": 577.39
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week2_rgb_monocular/week2_holdout_ate.png",
+    "size_kb": 98.7
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week2_rgb_monocular/week2_raw_monocular_trajectory.csv",
+    "size_kb": 271.63
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week2_rgb_monocular/week2_trajectory_comparison.png",
+    "size_kb": 404.4
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week4_final/confidence_correlation_heatmap.png",
+    "size_kb": 191.31
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week4_final/confidence_dataset.csv",
+    "size_kb": 16.13
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week4_final/confidence_error_correlations.csv",
+    "size_kb": 1.4
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week5_deterministic/lowlight_deterministic_evaluation.npz",
+    "size_kb": 64.84
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week5_deterministic/lowlight_deterministic_metadata.json",
+    "size_kb": 0.7
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week6_cooperative_redesign/cooperative_simulation/centralized_fusion/evaluation/per_agent_ate_comparison.csv",
+    "size_kb": 0.58
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week6_cooperative_redesign/cooperative_simulation/centralized_fusion/evaluation/per_agent_ate_comparison.png",
+    "size_kb": 45.24
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week6_cooperative_redesign/cooperative_simulation/temporal_smoothing/evaluation/final_ate_comparison.png",
+    "size_kb": 68.2
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week6_cooperative_redesign/cooperative_simulation/temporal_smoothing/evaluation/final_rpe_comparison.png",
+    "size_kb": 125.34
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week6_cooperative_redesign/stereo_metric_vo/evaluation/holdout_ate_per_frame.csv",
+    "size_kb": 428.17
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week6_cooperative_redesign/stereo_metric_vo/evaluation/stereo_metric_vo_trajectory.png",
+    "size_kb": 364.27
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week6_cooperative_redesign/stereo_metric_vo/stereo_vo_trajectory.csv",
+    "size_kb": 297.21
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week7_final_synthesis/week4_confidence_correlation_heatmap.png",
+    "size_kb": 191.31
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week7_final_synthesis/week6_cooperative_ate_comparison.png",
+    "size_kb": 45.24
+  },
+  {
+    "path": "/content/gdrive/MyDrive/academic_research_results/week7_final_synthesis/week6_stereo_metric_vo_trajectory.png",
+    "size_kb": 364.27
+  }
+]

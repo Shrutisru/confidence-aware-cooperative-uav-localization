@@ -1,0 +1,138 @@
+{
+  "project_title": "Confidence-Weighted Cooperative Position Fusion for Multi-UAV Localization Under Degraded Visibility",
+  "synthesis_date": "2026-12-23T10:20:00.219989",
+  "week2": {
+    "status": "Quantitative results not found in expected results root",
+    "decision": "Do not report unverified RGB-only VO metrics"
+  },
+  "week3": {
+    "status": "Quantitative results not found in expected results root",
+    "decision": "Do not report unverified degradation metrics"
+  },
+  "week4": {
+    "status": "Statistical analysis available",
+    "sample_count_per_condition": 84,
+    "inlier_ratio_error_correlation": {
+      "clean": {
+        "spearman_rho": -0.3696030800640122,
+        "holm_adjusted_p": 0.0064799378939431
+      },
+      "fog": {
+        "spearman_rho": -0.4832672019825521,
+        "holm_adjusted_p": 4.507742277693415e-05
+      },
+      "smoke": {
+        "spearman_rho": -0.3140274979056636,
+        "holm_adjusted_p": 0.0290112589821216
+      },
+      "low_light": {
+        "spearman_rho": -0.5767657542086425,
+        "holm_adjusted_p": 1.403588607522594e-07
+      }
+    },
+    "friedman_results": [
+      {
+        "metric": "good_match_count",
+        "statistic": 171.1411764705883,
+        "p_value": 7.2160377610575145e-37,
+        "significant": true
+      },
+      {
+        "metric": "inlier_count",
+        "statistic": 10.505376344086164,
+        "p_value": 0.0147244706223267,
+        "significant": true
+      },
+      {
+        "metric": "inlier_ratio",
+        "statistic": 5.9607609988110335,
+        "p_value": 0.1135349724616944,
+        "significant": false
+      },
+      {
+        "metric": "image_entropy",
+        "statistic": 250.3411764705884,
+        "p_value": 5.521218980531545e-54,
+        "significant": true
+      }
+    ],
+    "interpretation": "Inlier ratio is associated with motion error across conditions, but its overall condition difference is not statistically significant. It is not an established calibrated confidence estimator."
+  },
+  "week5": {
+    "status": "Deterministic five-branch ratio evaluation completed",
+    "holdout_frames_common": 334,
+    "calibration_frames": 221,
+    "mean_ratio_error": {
+      "RGB_only": 0.20921,
+      "pseudo_only": 0.19945,
+      "arithmetic_fusion": 0.16034,
+      "geometric_fusion": 0.15461,
+      "confidence_weighted": 0.15531
+    },
+    "interpretation": "Fusion methods improved the ratio metric over RGB-only. However, confidence weighting did not demonstrate a reliable improvement over equal geometric fusion. These are ratio metrics, not trajectory localization metrics."
+  },
+  "week6": {
+    "status": "Final comparison verified from authoritative Week 6 report",
+    "agents": 5,
+    "simulation_type": "Synthetic multi-agent simulation from one EuRoC trajectory",
+    "holdout_protocol": "First 25% calibration, remaining 75% evaluation",
+    "methods": [
+      {
+        "method": "Independent odometry",
+        "ATE_mean_m": 4.374818726127704,
+        "ATE_RMSE_m": 4.598226160445406,
+        "ATE_median_m": 4.575312724111111,
+        "RPE_1_RMSE_m": 0.0170349546020053,
+        "RPE_5_RMSE_m": 0.0764449341580195,
+        "RPE_10_RMSE_m": 0.1442422165273292,
+        "RPE_20_RMSE_m": 0.2628986692784203
+      },
+      {
+        "method": "Frame-wise fusion",
+        "ATE_mean_m": 4.425559804212576,
+        "ATE_RMSE_m": 4.668986623094118,
+        "ATE_median_m": 4.5925923744268085,
+        "RPE_1_RMSE_m": 0.023737697073516,
+        "RPE_5_RMSE_m": 0.0735592375793307,
+        "RPE_10_RMSE_m": 0.1345479028655157,
+        "RPE_20_RMSE_m": 0.2419185112347727
+      },
+      {
+        "method": "Batch temporal smoothing",
+        "ATE_mean_m": 5.00189618545835,
+        "ATE_RMSE_m": 5.43203046923371,
+        "ATE_median_m": 4.482065209619707,
+        "RPE_1_RMSE_m": 0.0245395317778487,
+        "RPE_5_RMSE_m": 0.1135584380398263,
+        "RPE_10_RMSE_m": 0.2174659559665457,
+        "RPE_20_RMSE_m": 0.4165713758415786
+      }
+    ],
+    "main_findings": [
+      "Independent odometry achieved the lowest holdout ATE RMSE.",
+      "Frame-wise fusion improved 5, 10 and 20-frame RPE but worsened ATE and 1-frame RPE.",
+      "Batch temporal smoothing did not improve the evaluated metrics.",
+      "No overall cooperative localization improvement was established."
+    ],
+    "limitations": [
+      "Agents were synthetically generated from one EuRoC trajectory.",
+      "Relative-position measurements were generated from ground truth with Gaussian noise.",
+      "Communication range decisions used ground truth.",
+      "The simulation is oracle-assisted and is not real multi-UAV experimental validation.",
+      "Batch smoothing is offline, not a real-time method.",
+      "Results from one EuRoC sequence do not establish generalization."
+    ],
+    "decision": "Retain independent odometry as the strongest evaluated baseline; report cooperative fusion and batch smoothing as investigated methods with mixed or negative results."
+  },
+  "critical_limitations": [
+    "EuRoC MH_01_easy does not provide genuine thermal images.",
+    "Pseudo-thermal images are derived from RGB.",
+    "Cooperative agents are synthetic, not independently recorded UAVs.",
+    "Relative-position measurements use ground truth plus noise.",
+    "Communication range decisions use ground truth.",
+    "Stereo metric VO must not be presented as monocular RGB-only VO.",
+    "Full-GT alignment results must not be used as unbiased holdout evaluation.",
+    "Week 2 and Week 3 quantitative outputs remain unverified."
+  ],
+  "overall_conclusion": "The current evidence supports an evaluation-oriented research study of visual indicators, RGB-derived pseudo-thermal representations, and synthetic cooperative fusion under degraded visibility. It does not yet establish a generally reliable confidence-weighted cooperative UAV localization method."
+}

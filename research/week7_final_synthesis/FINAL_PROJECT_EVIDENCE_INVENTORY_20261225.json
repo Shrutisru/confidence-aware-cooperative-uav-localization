@@ -1,0 +1,1364 @@
+{
+  "created": "2026-12-25T11:08:46.557671",
+  "root": "/content/drive/MyDrive/academic_research_results",
+  "total_files": 221,
+  "total_size_bytes": 90663066,
+  "folder_counts": {
+    "(root)": 8,
+    "FINAL_RESEARCH_AUDIT": 5,
+    "final_research_backup": 5,
+    "research_experiment_log": 12,
+    "source_archive": 7,
+    "stereo_full_sequence": 16,
+    "task1_ratio_baseline_audit_20261225": 10,
+    "task3_degradation_holdout_20261225": 11,
+    "task4_mh02_generalization_20261225": 29,
+    "week2_rgb_monocular": 13,
+    "week4_final": 8,
+    "week5_corrected": 1,
+    "week5_deterministic": 4,
+    "week5_trackfixed": 1,
+    "week6_cooperative_redesign": 66,
+    "week6_recovery": 9,
+    "week7_final_synthesis": 16
+  },
+  "extension_counts": {
+    ".backup_20261223_115754": 2,
+    ".csv": 81,
+    ".ipynb": 10,
+    ".json": 68,
+    ".md": 10,
+    ".npz": 22,
+    ".pkl": 4,
+    ".png": 15,
+    ".txt": 9
+  },
+  "files": [
+    {
+      "relative_path": "matched_confidence_dataset.csv",
+      "top_folder": "(root)",
+      "extension": ".csv",
+      "size_bytes": 23464
+    },
+    {
+      "relative_path": "matched_confidence_statistics.csv",
+      "top_folder": "(root)",
+      "extension": ".csv",
+      "size_bytes": 783
+    },
+    {
+      "relative_path": "holm_corrected_statistics.csv",
+      "top_folder": "(root)",
+      "extension": ".csv",
+      "size_bytes": 1877
+    },
+    {
+      "relative_path": "corrected_confidence_dataset.csv",
+      "top_folder": "(root)",
+      "extension": ".csv",
+      "size_bytes": 16522
+    },
+    {
+      "relative_path": "corrected_friedman_results.csv",
+      "top_folder": "(root)",
+      "extension": ".csv",
+      "size_bytes": 276
+    },
+    {
+      "relative_path": "corrected_holm_results.csv",
+      "top_folder": "(root)",
+      "extension": ".csv",
+      "size_bytes": 1872
+    },
+    {
+      "relative_path": "task3_original_degradation_notebook_audit.txt",
+      "top_folder": "(root)",
+      "extension": ".txt",
+      "size_bytes": 321533
+    },
+    {
+      "relative_path": "full_output.txt",
+      "top_folder": "(root)",
+      "extension": ".txt",
+      "size_bytes": 0
+    },
+    {
+      "relative_path": "week4_final/confidence_dataset.csv",
+      "top_folder": "week4_final",
+      "extension": ".csv",
+      "size_bytes": 16522
+    },
+    {
+      "relative_path": "week4_final/motion_error_evaluation.csv",
+      "top_folder": "week4_final",
+      "extension": ".csv",
+      "size_bytes": 22536
+    },
+    {
+      "relative_path": "week4_final/confidence_error_correlations.csv",
+      "top_folder": "week4_final",
+      "extension": ".csv",
+      "size_bytes": 1434
+    },
+    {
+      "relative_path": "week4_final/friedman_results.csv",
+      "top_folder": "week4_final",
+      "extension": ".csv",
+      "size_bytes": 276
+    },
+    {
+      "relative_path": "week4_final/pairwise_wilcoxon_results.csv",
+      "top_folder": "week4_final",
+      "extension": ".csv",
+      "size_bytes": 1872
+    },
+    {
+      "relative_path": "week4_final/condition_motion_error_summary.csv",
+      "top_folder": "week4_final",
+      "extension": ".csv",
+      "size_bytes": 447
+    },
+    {
+      "relative_path": "week4_final/condition_motion_error.png",
+      "top_folder": "week4_final",
+      "extension": ".png",
+      "size_bytes": 98474
+    },
+    {
+      "relative_path": "week4_final/confidence_correlation_heatmap.png",
+      "top_folder": "week4_final",
+      "extension": ".png",
+      "size_bytes": 195906
+    },
+    {
+      "relative_path": "week5_corrected/week5_corrected_scale_cache.pkl",
+      "top_folder": "week5_corrected",
+      "extension": ".pkl",
+      "size_bytes": 2639943
+    },
+    {
+      "relative_path": "week5_trackfixed/week5_trackfixed_scale_cache.pkl",
+      "top_folder": "week5_trackfixed",
+      "extension": ".pkl",
+      "size_bytes": 2639985
+    },
+    {
+      "relative_path": "week5_deterministic/lowlight_deterministic_evaluation.npz",
+      "top_folder": "week5_deterministic",
+      "extension": ".npz",
+      "size_bytes": 66394
+    },
+    {
+      "relative_path": "week5_deterministic/lowlight_deterministic_metadata.json",
+      "top_folder": "week5_deterministic",
+      "extension": ".json",
+      "size_bytes": 713
+    },
+    {
+      "relative_path": "week5_deterministic/week5_deterministic_five_branch_cache.pkl",
+      "top_folder": "week5_deterministic",
+      "extension": ".pkl",
+      "size_bytes": 2639521
+    },
+    {
+      "relative_path": "week5_deterministic/week5_deterministic_five_branch_metadata.json",
+      "top_folder": "week5_deterministic",
+      "extension": ".json",
+      "size_bytes": 1146
+    },
+    {
+      "relative_path": "stereo_full_sequence/stereo_full_sequence_results.csv",
+      "top_folder": "stereo_full_sequence",
+      "extension": ".csv",
+      "size_bytes": 985184
+    },
+    {
+      "relative_path": "stereo_full_sequence/stereo_full_sequence_checkpoint.csv",
+      "top_folder": "stereo_full_sequence",
+      "extension": ".csv",
+      "size_bytes": 985184
+    },
+    {
+      "relative_path": "stereo_full_sequence/depth_coverage_temporal.png",
+      "top_folder": "stereo_full_sequence",
+      "extension": ".png",
+      "size_bytes": 187492
+    },
+    {
+      "relative_path": "stereo_full_sequence/sparse_dense_disagreement_temporal.png",
+      "top_folder": "stereo_full_sequence",
+      "extension": ".png",
+      "size_bytes": 241367
+    },
+    {
+      "relative_path": "stereo_full_sequence/EXP_STEREO_004/EXP_STEREO_004_config.txt",
+      "top_folder": "stereo_full_sequence",
+      "extension": ".txt",
+      "size_bytes": 1102
+    },
+    {
+      "relative_path": "stereo_full_sequence/EXP_STEREO_004/EXP_STEREO_004_checkpoint_backup_before_opencv_restore.csv",
+      "top_folder": "stereo_full_sequence",
+      "extension": ".csv",
+      "size_bytes": 442193
+    },
+    {
+      "relative_path": "stereo_full_sequence/EXP_STEREO_004/EXP_STEREO_004_results.csv",
+      "top_folder": "stereo_full_sequence",
+      "extension": ".csv",
+      "size_bytes": 774905
+    },
+    {
+      "relative_path": "stereo_full_sequence/EXP_STEREO_004/EXP_STEREO_004_checkpoint.csv",
+      "top_folder": "stereo_full_sequence",
+      "extension": ".csv",
+      "size_bytes": 775758
+    },
+    {
+      "relative_path": "stereo_full_sequence/EXP_STEREO_004/EXP_STEREO_004_overall_correlations.csv",
+      "top_folder": "stereo_full_sequence",
+      "extension": ".csv",
+      "size_bytes": 1356
+    },
+    {
+      "relative_path": "stereo_full_sequence/EXP_STEREO_004/EXP_STEREO_004_section_correlations.csv",
+      "top_folder": "stereo_full_sequence",
+      "extension": ".csv",
+      "size_bytes": 7917
+    },
+    {
+      "relative_path": "stereo_full_sequence/EXP_STEREO_004/EXP_STEREO_004_temporal_block_bootstrap.csv",
+      "top_folder": "stereo_full_sequence",
+      "extension": ".csv",
+      "size_bytes": 813
+    },
+    {
+      "relative_path": "stereo_full_sequence/EXP_STEREO_004/EXP_STEREO_004_A_residuals.csv",
+      "top_folder": "stereo_full_sequence",
+      "extension": ".csv",
+      "size_bytes": 581571
+    },
+    {
+      "relative_path": "stereo_full_sequence/EXP_STEREO_004/EXP_STEREO_004_A_residuals_checkpoint.csv",
+      "top_folder": "stereo_full_sequence",
+      "extension": ".csv",
+      "size_bytes": 584782
+    },
+    {
+      "relative_path": "stereo_full_sequence/EXP_STEREO_004/EXP_STEREO_004_residual_correlations.csv",
+      "top_folder": "stereo_full_sequence",
+      "extension": ".csv",
+      "size_bytes": 2063
+    },
+    {
+      "relative_path": "stereo_full_sequence/EXP_STEREO_004/EXP_STEREO_004_residual_section_correlations.csv",
+      "top_folder": "stereo_full_sequence",
+      "extension": ".csv",
+      "size_bytes": 11830
+    },
+    {
+      "relative_path": "stereo_full_sequence/EXP_STEREO_004/EXP_STEREO_004_residual_block_bootstrap.csv",
+      "top_folder": "stereo_full_sequence",
+      "extension": ".csv",
+      "size_bytes": 1931
+    },
+    {
+      "relative_path": "research_experiment_log/EXP_STEREO_001_metadata.json",
+      "top_folder": "research_experiment_log",
+      "extension": ".json",
+      "size_bytes": 8485
+    },
+    {
+      "relative_path": "research_experiment_log/EXP_STEREO_001_full_sequence.md",
+      "top_folder": "research_experiment_log",
+      "extension": ".md",
+      "size_bytes": 3205
+    },
+    {
+      "relative_path": "research_experiment_log/experiment_index.csv",
+      "top_folder": "research_experiment_log",
+      "extension": ".csv",
+      "size_bytes": 379
+    },
+    {
+      "relative_path": "research_experiment_log/EXP_STEREO_001_data_audit.txt",
+      "top_folder": "research_experiment_log",
+      "extension": ".txt",
+      "size_bytes": 4097
+    },
+    {
+      "relative_path": "research_experiment_log/EXP_STEREO_002_spearman.csv",
+      "top_folder": "research_experiment_log",
+      "extension": ".csv",
+      "size_bytes": 1181
+    },
+    {
+      "relative_path": "research_experiment_log/EXP_STEREO_002_pearson.csv",
+      "top_folder": "research_experiment_log",
+      "extension": ".csv",
+      "size_bytes": 1189
+    },
+    {
+      "relative_path": "research_experiment_log/EXP_STEREO_002_coverage_groups.csv",
+      "top_folder": "research_experiment_log",
+      "extension": ".csv",
+      "size_bytes": 636
+    },
+    {
+      "relative_path": "research_experiment_log/EXP_STEREO_002_support_groups.csv",
+      "top_folder": "research_experiment_log",
+      "extension": ".csv",
+      "size_bytes": 508
+    },
+    {
+      "relative_path": "research_experiment_log/EXP_STEREO_002_indicator_summary.csv",
+      "top_folder": "research_experiment_log",
+      "extension": ".csv",
+      "size_bytes": 1450
+    },
+    {
+      "relative_path": "research_experiment_log/EXP_STEREO_003_overall_correlations.csv",
+      "top_folder": "research_experiment_log",
+      "extension": ".csv",
+      "size_bytes": 492
+    },
+    {
+      "relative_path": "research_experiment_log/EXP_STEREO_003_section_correlations.csv",
+      "top_folder": "research_experiment_log",
+      "extension": ".csv",
+      "size_bytes": 6599
+    },
+    {
+      "relative_path": "research_experiment_log/EXP_STEREO_003_temporal_summary.csv",
+      "top_folder": "research_experiment_log",
+      "extension": ".csv",
+      "size_bytes": 964
+    },
+    {
+      "relative_path": "week6_recovery/week6_runtime_checkpoint.pkl",
+      "top_folder": "week6_recovery",
+      "extension": ".pkl",
+      "size_bytes": 5
+    },
+    {
+      "relative_path": "week6_recovery/week6_improved_backup.ipynb",
+      "top_folder": "week6_recovery",
+      "extension": ".ipynb",
+      "size_bytes": 9810038
+    },
+    {
+      "relative_path": "week6_recovery/week6_relevant_source_audit.txt",
+      "top_folder": "week6_recovery",
+      "extension": ".txt",
+      "size_bytes": 33195
+    },
+    {
+      "relative_path": "week6_recovery/week6_recovery_manifest.json",
+      "top_folder": "week6_recovery",
+      "extension": ".json",
+      "size_bytes": 733
+    },
+    {
+      "relative_path": "week6_recovery/week6_branch_failure_audit.csv",
+      "top_folder": "week6_recovery",
+      "extension": ".csv",
+      "size_bytes": 850578
+    },
+    {
+      "relative_path": "week6_recovery/original_fusion_function_source.txt",
+      "top_folder": "week6_recovery",
+      "extension": ".txt",
+      "size_bytes": 0
+    },
+    {
+      "relative_path": "week6_recovery/fusion_scale_source_search.txt",
+      "top_folder": "week6_recovery",
+      "extension": ".txt",
+      "size_bytes": 94014
+    },
+    {
+      "relative_path": "week6_recovery/recovered_fusion_source.txt",
+      "top_folder": "week6_recovery",
+      "extension": ".txt",
+      "size_bytes": 51692
+    },
+    {
+      "relative_path": "week6_recovery/exact_function_definitions.txt",
+      "top_folder": "week6_recovery",
+      "extension": ".txt",
+      "size_bytes": 17949
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/experiment_manifest.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 785
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/week6_aligned_visual_gt_data.npz",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".npz",
+      "size_bytes": 124218
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/week6_branch_validation.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 634
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/week6_alignment_metadata.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 621
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/week6_calibration_motion_audit.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 1565
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/week6_calibration_motion_audit.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 339
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/week6_valid_segment_analysis.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 789
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/week6_valid_segment_analysis.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 2569
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/week6_motion_split_statistics.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 284
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/week6_branch_scale_anchors.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 495
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/week6_motion_split_summary.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 701
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/week6_fixed_scale_holdout_summary.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 1226
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/week6_fixed_scale_holdout_per_frame.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 985054
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/week6_fixed_scale_holdout_metadata.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 442
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/stereo_metric_vo/stereo_vo_trajectory.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 304347
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/stereo_metric_vo/stereo_vo_frame_log.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 230909
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/stereo_metric_vo/stereo_vo_metadata.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 410
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/stereo_metric_vo/stereo_vo_checkpoint.npz",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".npz",
+      "size_bytes": 888160
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/stereo_metric_vo/evaluation/holdout_ate_per_frame.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 438444
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/stereo_metric_vo/evaluation/stereo_metric_vo_trajectory.png",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".png",
+      "size_bytes": 373008
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/stereo_metric_vo/evaluation/evaluation_report.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 2345
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/simulation_metadata.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 993
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/five_agent_simulation.npz",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".npz",
+      "size_bytes": 963228
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/centralized_fusion/centralized_fusion_trajectories.npz",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".npz",
+      "size_bytes": 1196966
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/centralized_fusion/centralized_fusion_trajectories.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 1506310
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/centralized_fusion/fusion_metadata.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 561
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/centralized_fusion/evaluation/per_agent_ate_comparison.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 590
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/centralized_fusion/evaluation/per_frame_holdout_errors.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 845097
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/centralized_fusion/evaluation/per_agent_ate_comparison.png",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".png",
+      "size_bytes": 46327
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/centralized_fusion/evaluation/holdout_error_over_time.png",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".png",
+      "size_bytes": 110513
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/centralized_fusion/evaluation/cooperative_evaluation_report.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 3687
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/centralized_fusion/evaluation/statistical_validation/bootstrap_validation.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 5094
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/temporal_smoothing/batch_smoothed_trajectories.npz",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".npz",
+      "size_bytes": 424810
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/temporal_smoothing/method_metadata.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 264
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/temporal_smoothing/evaluation/final_method_comparison.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 559
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/temporal_smoothing/evaluation/final_method_comparison.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 975
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/temporal_smoothing/evaluation/final_ate_comparison.png",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".png",
+      "size_bytes": 69832
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/temporal_smoothing/evaluation/final_rpe_comparison.png",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".png",
+      "size_bytes": 128349
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/temporal_smoothing/evaluation/WEEK6_FINAL_RESEARCH_REPORT.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 2404
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/cooperative_simulation/temporal_smoothing/evaluation/WEEK6_FINAL_RESEARCH_REPORT.md",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".md",
+      "size_bytes": 2065
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/odometry_cross_agent_correlations_v1.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 1531
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/odometry_error_statistics_v1.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 1434
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/odometry_temporal_correlations_v1.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 2324
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/odometry_correlation_diagnostic_v1.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 687
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/relative_noise_sweep_per_agent_ate_v1.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 2906
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/relative_noise_sweep_rpe_v1.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 1556
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/relative_noise_sweep_summary_v1.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 659
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/relative_noise_sweep_trajectories_v1.npz",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".npz",
+      "size_bytes": 2411728
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/relative_noise_sweep_metadata_v1.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 729
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/communication_range_per_agent_ate_v1.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 2251
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/communication_range_rpe_v1.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 747
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/communication_range_network_statistics_v1.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 295
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/communication_range_summary_v1.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 528
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/communication_range_trajectories_v1.npz",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".npz",
+      "size_bytes": 2013622
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/communication_range_metadata_v1.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 647
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/repeated_seed_ate_v1.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 3274
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/repeated_seed_per_agent_ate_v1.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 7272
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/repeated_seed_rpe_v1.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 10355
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/repeated_seed_summary_v1.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 1564
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/repeated_seed_ate_v2_corrected.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 3248
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/repeated_seed_summary_v2_corrected.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 2102
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/independent_copies_ate_v1.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 3291
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/independent_copies_per_agent_v1.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 12010
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/independent_copies_rpe_v1.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 10405
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/independent_copies_correlations_v1.csv",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".csv",
+      "size_bytes": 1534
+    },
+    {
+      "relative_path": "week6_cooperative_redesign/task2_cooperative_robustness_20261225/independent_copies_summary_v1.json",
+      "top_folder": "week6_cooperative_redesign",
+      "extension": ".json",
+      "size_bytes": 725
+    },
+    {
+      "relative_path": "week7_final_synthesis/week6_stereo_metric_vo_trajectory.png",
+      "top_folder": "week7_final_synthesis",
+      "extension": ".png",
+      "size_bytes": 373008
+    },
+    {
+      "relative_path": "week7_final_synthesis/week6_cooperative_ate_comparison.png",
+      "top_folder": "week7_final_synthesis",
+      "extension": ".png",
+      "size_bytes": 46327
+    },
+    {
+      "relative_path": "week7_final_synthesis/week4_confidence_correlation_heatmap.png",
+      "top_folder": "week7_final_synthesis",
+      "extension": ".png",
+      "size_bytes": 195906
+    },
+    {
+      "relative_path": "week7_final_synthesis/week4_condition_motion_error.png",
+      "top_folder": "week7_final_synthesis",
+      "extension": ".png",
+      "size_bytes": 98474
+    },
+    {
+      "relative_path": "week7_final_synthesis/MASTER_RESEARCH_SYNTHESIS.json.backup_20261223_115754",
+      "top_folder": "week7_final_synthesis",
+      "extension": ".backup_20261223_115754",
+      "size_bytes": 5866
+    },
+    {
+      "relative_path": "week7_final_synthesis/MASTER_RESEARCH_SYNTHESIS.md.backup_20261223_115754",
+      "top_folder": "week7_final_synthesis",
+      "extension": ".backup_20261223_115754",
+      "size_bytes": 3047
+    },
+    {
+      "relative_path": "week7_final_synthesis/FINAL_SCIENTIFIC_AUDIT.md",
+      "top_folder": "week7_final_synthesis",
+      "extension": ".md",
+      "size_bytes": 12611
+    },
+    {
+      "relative_path": "week7_final_synthesis/FINAL_SCIENTIFIC_AUDIT.json",
+      "top_folder": "week7_final_synthesis",
+      "extension": ".json",
+      "size_bytes": 965
+    },
+    {
+      "relative_path": "week7_final_synthesis/INITIAL_LITERATURE_REVIEW.md",
+      "top_folder": "week7_final_synthesis",
+      "extension": ".md",
+      "size_bytes": 4749
+    },
+    {
+      "relative_path": "week7_final_synthesis/RESEARCH_GAP_AND_CONTRIBUTION_ANALYSIS.md",
+      "top_folder": "week7_final_synthesis",
+      "extension": ".md",
+      "size_bytes": 11457
+    },
+    {
+      "relative_path": "week7_final_synthesis/RESEARCH_GAP_AND_CONTRIBUTION_ANALYSIS.json",
+      "top_folder": "week7_final_synthesis",
+      "extension": ".json",
+      "size_bytes": 1228
+    },
+    {
+      "relative_path": "week7_final_synthesis/WEEK3_EVIDENCE_INVENTORY.json",
+      "top_folder": "week7_final_synthesis",
+      "extension": ".json",
+      "size_bytes": 3479
+    },
+    {
+      "relative_path": "week7_final_synthesis/WEEK3_CACHE_VALIDATION.json",
+      "top_folder": "week7_final_synthesis",
+      "extension": ".json",
+      "size_bytes": 4144
+    },
+    {
+      "relative_path": "week7_final_synthesis/WEEK3_WEEK4_EVIDENCE_CONSOLIDATION.md",
+      "top_folder": "week7_final_synthesis",
+      "extension": ".md",
+      "size_bytes": 415
+    },
+    {
+      "relative_path": "week7_final_synthesis/MASTER_RESEARCH_SYNTHESIS.json",
+      "top_folder": "week7_final_synthesis",
+      "extension": ".json",
+      "size_bytes": 10389
+    },
+    {
+      "relative_path": "week7_final_synthesis/MASTER_RESEARCH_SYNTHESIS.md",
+      "top_folder": "week7_final_synthesis",
+      "extension": ".md",
+      "size_bytes": 4916
+    },
+    {
+      "relative_path": "final_research_backup/week6_primary.ipynb",
+      "top_folder": "final_research_backup",
+      "extension": ".ipynb",
+      "size_bytes": 11031701
+    },
+    {
+      "relative_path": "final_research_backup/WEEK6_FINAL_RESEARCH_REPORT.json",
+      "top_folder": "final_research_backup",
+      "extension": ".json",
+      "size_bytes": 2404
+    },
+    {
+      "relative_path": "final_research_backup/BACKUP_MANIFEST.json",
+      "top_folder": "final_research_backup",
+      "extension": ".json",
+      "size_bytes": 1251
+    },
+    {
+      "relative_path": "final_research_backup/week6_recovery_backup.ipynb",
+      "top_folder": "final_research_backup",
+      "extension": ".ipynb",
+      "size_bytes": 9810038
+    },
+    {
+      "relative_path": "final_research_backup/week6_previous_copy.ipynb",
+      "top_folder": "final_research_backup",
+      "extension": ".ipynb",
+      "size_bytes": 2725620
+    },
+    {
+      "relative_path": "week2_rgb_monocular/experiment_config.json",
+      "top_folder": "week2_rgb_monocular",
+      "extension": ".json",
+      "size_bytes": 425
+    },
+    {
+      "relative_path": "week2_rgb_monocular/week2_raw_monocular_trajectory.csv",
+      "top_folder": "week2_rgb_monocular",
+      "extension": ".csv",
+      "size_bytes": 278147
+    },
+    {
+      "relative_path": "week2_rgb_monocular/week2_frame_log.csv",
+      "top_folder": "week2_rgb_monocular",
+      "extension": ".csv",
+      "size_bytes": 367808
+    },
+    {
+      "relative_path": "week2_rgb_monocular/week2_vo_checkpoint.npz",
+      "top_folder": "week2_rgb_monocular",
+      "extension": ".npz",
+      "size_bytes": 161129
+    },
+    {
+      "relative_path": "week2_rgb_monocular/week2_evaluation_report.json",
+      "top_folder": "week2_rgb_monocular",
+      "extension": ".json",
+      "size_bytes": 1110
+    },
+    {
+      "relative_path": "week2_rgb_monocular/week2_aligned_trajectory.csv",
+      "top_folder": "week2_rgb_monocular",
+      "extension": ".csv",
+      "size_bytes": 591252
+    },
+    {
+      "relative_path": "week2_rgb_monocular/week2_trajectory_comparison.png",
+      "top_folder": "week2_rgb_monocular",
+      "extension": ".png",
+      "size_bytes": 414110
+    },
+    {
+      "relative_path": "week2_rgb_monocular/week2_holdout_ate.png",
+      "top_folder": "week2_rgb_monocular",
+      "extension": ".png",
+      "size_bytes": 101071
+    },
+    {
+      "relative_path": "week2_rgb_monocular/week2_quality_audit.json",
+      "top_folder": "week2_rgb_monocular",
+      "extension": ".json",
+      "size_bytes": 992
+    },
+    {
+      "relative_path": "week2_rgb_monocular/week2_motion_diagnostic.json",
+      "top_folder": "week2_rgb_monocular",
+      "extension": ".json",
+      "size_bytes": 1161
+    },
+    {
+      "relative_path": "week2_rgb_monocular/week2_corrected_motion_audit.json",
+      "top_folder": "week2_rgb_monocular",
+      "extension": ".json",
+      "size_bytes": 903
+    },
+    {
+      "relative_path": "week2_rgb_monocular/WEEK2_FINAL_RESEARCH_REPORT.json",
+      "top_folder": "week2_rgb_monocular",
+      "extension": ".json",
+      "size_bytes": 4796
+    },
+    {
+      "relative_path": "week2_rgb_monocular/WEEK2_FINAL_RESEARCH_REPORT.md",
+      "top_folder": "week2_rgb_monocular",
+      "extension": ".md",
+      "size_bytes": 1614
+    },
+    {
+      "relative_path": "source_archive/original_notebooks/week3_4_improved.ipynb",
+      "top_folder": "source_archive",
+      "extension": ".ipynb",
+      "size_bytes": 4549160
+    },
+    {
+      "relative_path": "source_archive/original_notebooks/week6_improved.ipynb",
+      "top_folder": "source_archive",
+      "extension": ".ipynb",
+      "size_bytes": 11846553
+    },
+    {
+      "relative_path": "source_archive/original_notebooks/week4_original.ipynb",
+      "top_folder": "source_archive",
+      "extension": ".ipynb",
+      "size_bytes": 661758
+    },
+    {
+      "relative_path": "source_archive/original_notebooks/week6_original.ipynb",
+      "top_folder": "source_archive",
+      "extension": ".ipynb",
+      "size_bytes": 1799142
+    },
+    {
+      "relative_path": "source_archive/original_notebooks/week5_original.ipynb",
+      "top_folder": "source_archive",
+      "extension": ".ipynb",
+      "size_bytes": 1799142
+    },
+    {
+      "relative_path": "source_archive/original_notebooks/week3_original.ipynb",
+      "top_folder": "source_archive",
+      "extension": ".ipynb",
+      "size_bytes": 678726
+    },
+    {
+      "relative_path": "source_archive/original_notebooks/SOURCE_MANIFEST.json",
+      "top_folder": "source_archive",
+      "extension": ".json",
+      "size_bytes": 2394
+    },
+    {
+      "relative_path": "FINAL_RESEARCH_AUDIT/CLAIM_EVIDENCE_MATRIX.csv",
+      "top_folder": "FINAL_RESEARCH_AUDIT",
+      "extension": ".csv",
+      "size_bytes": 1640
+    },
+    {
+      "relative_path": "FINAL_RESEARCH_AUDIT/CLAIM_EVIDENCE_MATRIX.md",
+      "top_folder": "FINAL_RESEARCH_AUDIT",
+      "extension": ".md",
+      "size_bytes": 1227
+    },
+    {
+      "relative_path": "FINAL_RESEARCH_AUDIT/UPDATED_MASTER_RESEARCH_SYNTHESIS.md",
+      "top_folder": "FINAL_RESEARCH_AUDIT",
+      "extension": ".md",
+      "size_bytes": 5274
+    },
+    {
+      "relative_path": "FINAL_RESEARCH_AUDIT/AUDIT_MANIFEST.json",
+      "top_folder": "FINAL_RESEARCH_AUDIT",
+      "extension": ".json",
+      "size_bytes": 407
+    },
+    {
+      "relative_path": "FINAL_RESEARCH_AUDIT/DISCREPANCY_LOG.json",
+      "top_folder": "FINAL_RESEARCH_AUDIT",
+      "extension": ".json",
+      "size_bytes": 2208
+    },
+    {
+      "relative_path": "task1_ratio_baseline_audit_20261225/TASK1_DRIVE_INVENTORY.json",
+      "top_folder": "task1_ratio_baseline_audit_20261225",
+      "extension": ".json",
+      "size_bytes": 2682
+    },
+    {
+      "relative_path": "task1_ratio_baseline_audit_20261225/TASK1_CACHE_NOTEBOOK_FORENSIC_AUDIT.json",
+      "top_folder": "task1_ratio_baseline_audit_20261225",
+      "extension": ".json",
+      "size_bytes": 523492
+    },
+    {
+      "relative_path": "task1_ratio_baseline_audit_20261225/TASK1_GT_ALIGNMENT_CHECK.json",
+      "top_folder": "task1_ratio_baseline_audit_20261225",
+      "extension": ".json",
+      "size_bytes": 504
+    },
+    {
+      "relative_path": "task1_ratio_baseline_audit_20261225/TASK1_ORIGINAL_GT_FUSION_CELL_SOURCE.json",
+      "top_folder": "task1_ratio_baseline_audit_20261225",
+      "extension": ".json",
+      "size_bytes": 55700
+    },
+    {
+      "relative_path": "task1_ratio_baseline_audit_20261225/TASK1_GT_INTERPOLATION_SOURCE.json",
+      "top_folder": "task1_ratio_baseline_audit_20261225",
+      "extension": ".json",
+      "size_bytes": 407890
+    },
+    {
+      "relative_path": "task1_ratio_baseline_audit_20261225/task1_unified_gt_ratio_20261225_v1.npz",
+      "top_folder": "task1_ratio_baseline_audit_20261225",
+      "extension": ".npz",
+      "size_bytes": 178611
+    },
+    {
+      "relative_path": "task1_ratio_baseline_audit_20261225/task1_unified_gt_ratio_20261225_v1.json",
+      "top_folder": "task1_ratio_baseline_audit_20261225",
+      "extension": ".json",
+      "size_bytes": 763
+    },
+    {
+      "relative_path": "task1_ratio_baseline_audit_20261225/task1_ratio_baseline_summary_v1.csv",
+      "top_folder": "task1_ratio_baseline_audit_20261225",
+      "extension": ".csv",
+      "size_bytes": 659
+    },
+    {
+      "relative_path": "task1_ratio_baseline_audit_20261225/task1_paired_temporal_bootstrap_v1.csv",
+      "top_folder": "task1_ratio_baseline_audit_20261225",
+      "extension": ".csv",
+      "size_bytes": 3203
+    },
+    {
+      "relative_path": "task1_ratio_baseline_audit_20261225/task1_ratio_fusion_analysis_v1.json",
+      "top_folder": "task1_ratio_baseline_audit_20261225",
+      "extension": ".json",
+      "size_bytes": 1102
+    },
+    {
+      "relative_path": "task3_degradation_holdout_20261225/clean_holdout_v1.npz",
+      "top_folder": "task3_degradation_holdout_20261225",
+      "extension": ".npz",
+      "size_bytes": 278487
+    },
+    {
+      "relative_path": "task3_degradation_holdout_20261225/clean_holdout_v1.json",
+      "top_folder": "task3_degradation_holdout_20261225",
+      "extension": ".json",
+      "size_bytes": 1068
+    },
+    {
+      "relative_path": "task3_degradation_holdout_20261225/fog_holdout_v1.npz",
+      "top_folder": "task3_degradation_holdout_20261225",
+      "extension": ".npz",
+      "size_bytes": 276892
+    },
+    {
+      "relative_path": "task3_degradation_holdout_20261225/fog_holdout_v1.json",
+      "top_folder": "task3_degradation_holdout_20261225",
+      "extension": ".json",
+      "size_bytes": 1135
+    },
+    {
+      "relative_path": "task3_degradation_holdout_20261225/smoke_holdout_v1.npz",
+      "top_folder": "task3_degradation_holdout_20261225",
+      "extension": ".npz",
+      "size_bytes": 278126
+    },
+    {
+      "relative_path": "task3_degradation_holdout_20261225/smoke_holdout_v1.json",
+      "top_folder": "task3_degradation_holdout_20261225",
+      "extension": ".json",
+      "size_bytes": 1278
+    },
+    {
+      "relative_path": "task3_degradation_holdout_20261225/low_light_holdout_v1.npz",
+      "top_folder": "task3_degradation_holdout_20261225",
+      "extension": ".npz",
+      "size_bytes": 259760
+    },
+    {
+      "relative_path": "task3_degradation_holdout_20261225/low_light_holdout_v1.json",
+      "top_folder": "task3_degradation_holdout_20261225",
+      "extension": ".json",
+      "size_bytes": 1141
+    },
+    {
+      "relative_path": "task3_degradation_holdout_20261225/task3_four_condition_checkpoint_audit_v1.csv",
+      "top_folder": "task3_degradation_holdout_20261225",
+      "extension": ".csv",
+      "size_bytes": 523
+    },
+    {
+      "relative_path": "task3_degradation_holdout_20261225/mh01_indicator_error_transition_data_v1.csv",
+      "top_folder": "task3_degradation_holdout_20261225",
+      "extension": ".csv",
+      "size_bytes": 663732
+    },
+    {
+      "relative_path": "task3_degradation_holdout_20261225/mh01_indicator_error_correlations_v1.json",
+      "top_folder": "task3_degradation_holdout_20261225",
+      "extension": ".json",
+      "size_bytes": 4432
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_timestamp_overlap_v1.npz",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".npz",
+      "size_bytes": 79615
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_timestamp_overlap_v1.json",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".json",
+      "size_bytes": 565
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_monocular_preflight_v1.json",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".json",
+      "size_bytes": 608
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_clean_monocular_baseline_v1.npz",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".npz",
+      "size_bytes": 237803
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_clean_monocular_baseline_v1.json",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".json",
+      "size_bytes": 981
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_fog_raw_v1.npz",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".npz",
+      "size_bytes": 90105
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_fog_raw_v1.json",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".json",
+      "size_bytes": 704
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_fog_holdout_metrics_v1.npz",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".npz",
+      "size_bytes": 180003
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_fog_holdout_metrics_v1.json",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".json",
+      "size_bytes": 832
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_smoke_raw_v1.npz",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".npz",
+      "size_bytes": 89963
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_smoke_raw_v1.json",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".json",
+      "size_bytes": 741
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_smoke_holdout_metrics_v1.npz",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".npz",
+      "size_bytes": 180047
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_smoke_holdout_metrics_v1.json",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".json",
+      "size_bytes": 838
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_low_light_raw_v1.npz",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".npz",
+      "size_bytes": 89437
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_low_light_raw_v1.json",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".json",
+      "size_bytes": 726
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_low_light_holdout_metrics_v1.json",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".json",
+      "size_bytes": 1951
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_low_light_holdout_metrics_v1.npz",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".npz",
+      "size_bytes": 143866
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_four_condition_summary_v2.csv",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".csv",
+      "size_bytes": 1332
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_four_condition_summary_v2.json",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".json",
+      "size_bytes": 3160
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_indicator_error_transition_data_v1.csv",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".csv",
+      "size_bytes": 560928
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/mh02_indicator_error_correlations_v1.json",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".json",
+      "size_bytes": 4464
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/cross_sequence_generalization_audit_v1.csv",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".csv",
+      "size_bytes": 869
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/cross_sequence_generalization_audit_v1.json",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".json",
+      "size_bytes": 8634
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/temporal_block_bootstrap_correlations_v1.csv",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".csv",
+      "size_bytes": 11734
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/temporal_block_bootstrap_correlations_v1.json",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".json",
+      "size_bytes": 45886
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/indicator_robustness_decision_v1.csv",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".csv",
+      "size_bytes": 7539
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/indicator_robustness_decision_v1.json",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".json",
+      "size_bytes": 20200
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/final_evidence_inventory_v1.csv",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".csv",
+      "size_bytes": 3822
+    },
+    {
+      "relative_path": "task4_mh02_generalization_20261225/final_evidence_inventory_v1.json",
+      "top_folder": "task4_mh02_generalization_20261225",
+      "extension": ".json",
+      "size_bytes": 6663
+    }
+  ]
+}

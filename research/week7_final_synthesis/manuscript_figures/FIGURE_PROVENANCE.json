@@ -1,0 +1,28 @@
+{
+  "figures": [
+    {
+      "file": "Figure_09_monocular_aligned_trajectory.png",
+      "source": "week2_aligned_trajectory.csv",
+      "description": "Ground truth and calibration-aligned monocular VO; XY and 3D."
+    },
+    {
+      "file": "Figure_10_monocular_ATE_over_sequence.png",
+      "source": "week2_aligned_trajectory.csv",
+      "description": "Per-frame aligned translation error, split labels preserved."
+    },
+    {
+      "file": "Figure_11_stereo_metric_trajectory.png",
+      "source": "stereo_vo_trajectory.csv",
+      "description": "Standalone stereo metric VO trajectory; not directly overlaid with monocular."
+    },
+    {
+      "file": "Figure_12_indicator_bootstrap_forest_plot.png",
+      "source": "FIGURE_32_BOOTSTRAP_FOREST_PLOT.png",
+      "description": "Existing 32-relationship bootstrap forest plot."
+    }
+  ],
+  "monocular_rows": 3638,
+  "stereo_rows": 3682,
+  "drive_image_count": 15,
+  "important_caveat": "Stereo trajectory is shown in its own coordinate frame. No cross-sensor alignment is implied."
+}
